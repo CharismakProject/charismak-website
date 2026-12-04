@@ -22,7 +22,7 @@ import {
 import { company } from "./site-data";
 import { CxSection, Eyebrow, Stat } from "@/components/ui/cx";
 import ProjectStatusBadge from "@/components/projects/project-status-badge";
-import SiteUpdatesSlider, { type SiteUpdateSlide } from "@/components/home/site-updates-slider";
+import HeroSlider, { type HeroSlide } from "@/components/home/hero-slider";
 import { selectSliderPictures } from "@/lib/content/site-pictures";
 import { createSeoMetadata } from "@/lib/seo";
 import {
@@ -144,48 +144,44 @@ export default async function HomePage() {
   const companySlugs = new Set(directProjects.map((project) => project.slug));
   const projectBySlug = new Map(directProjects.map((project) => [project.slug, project]));
   const sliderPictures = selectSliderPictures(sitePictures, companySlugs);
-  const hasSiteUpdates = sliderPictures.length > 0;
-  const siteSlides: SiteUpdateSlide[] = hasSiteUpdates
-    ? sliderPictures.map((picture) => {
-        const project = projectBySlug.get(picture.projectSlug);
-        return {
-          id: picture.id,
-          image: picture.imageUrl,
-          alt: picture.altText || `${picture.title} — ${project?.title ?? picture.projectTitle}`,
-          projectTitle: project?.title ?? picture.projectTitle,
-          location: project?.location ?? picture.projectLocation,
-          title: picture.title,
-          summary: picture.summary,
-          date: formatUpdateDate(picture.updateDate),
-          href: `/projects/${picture.projectSlug}`,
-        };
-      })
-    : // Honest fallback: portfolio photos of Charismak projects, labelled with
-      // their recorded status and no invented dates or activity.
-      directProjects
-        .flatMap((project) =>
-          [project.cover, ...(project.heroImages || [])].filter(Boolean).slice(0, 2).map((image) => ({
-            id: `${project.slug}-${image}`,
-            image,
-            alt: project.title,
-            projectTitle: `Charismak project · ${project.status}`,
-            location: project.location,
-            title: project.title,
-            summary: "",
-            date: "",
-            href: `/projects/${project.slug}`,
-          })),
-        )
-        .slice(0, 6);
+  // Header slider: every Charismak project's main picture (one opens the slider at random
+  // on each visit), then admin-published site photos and videos.
+  const mainSlides: HeroSlide[] = directProjects
+    .map((project) => ({ project, image: project.heroImages?.[0] || project.cover }))
+    .filter(({ image }) => Boolean(image))
+    .map(({ project, image }) => ({
+      id: `main-${project.slug}`,
+      image: image as string,
+      alt: project.title,
+      projectTitle: project.title,
+      location: project.location,
+      title: [project.role, project.status].filter(Boolean).join(" · "),
+      href: `/projects/${project.slug}`,
+      main: true,
+    }));
+  const siteSlides: HeroSlide[] = sliderPictures.map((picture) => {
+    const project = projectBySlug.get(picture.projectSlug);
+    return {
+      id: picture.id,
+      image: picture.imageUrl,
+      video: picture.mediaType === "video" ? picture.videoUrl : undefined,
+      alt: picture.altText || `${picture.title} — ${project?.title ?? picture.projectTitle}`,
+      projectTitle: project?.title ?? picture.projectTitle,
+      location: picture.projectLocation || project?.location || "",
+      title: picture.title,
+      date: formatUpdateDate(picture.updateDate),
+      href: `/projects/${picture.projectSlug}`,
+    };
+  });
+  const heroSlides: HeroSlide[] = [...mainSlides, ...siteSlides];
+  if (!heroSlides.length) heroSlides.push({ id: "fallback", image: heroImage, alt: "Charismak construction project", projectTitle: "Charismak Project", location: "Abuja", title: "Construction, renovation and project management", href: "/projects", main: true });
 
   return (
     <main className="cx-page overflow-hidden pt-20">
       {/* ===== HERO ===== */}
       <section className="relative overflow-hidden bg-[var(--cx-void)] text-white">
-        {/* Project photo shown clear, with no dark overlay; the headline sits on the solid background below it. */}
-        <div className="relative h-[44vh] min-h-[260px] w-full md:h-[58vh]">
-          <Image src={heroImage} alt={heroProject?.title || "Charismak construction project"} fill priority sizes="100vw" className="object-cover" />
-        </div>
+        {/* Header slider: project pictures and site videos shown clear, with no dark overlay; captions sit on the solid band below. */}
+        <HeroSlider slides={heroSlides} />
 
         <div className="relative mx-auto flex max-w-7xl flex-col justify-between px-5 pb-10 pt-12 md:px-8 md:pt-16">
           <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_0.5fr]">
@@ -342,22 +338,6 @@ export default async function HomePage() {
           </div>
         </div>
       </CxSection>
-
-      {/* ===== SITE UPDATES ===== */}
-      {siteSlides.length > 0 ? (
-        <CxSection alt>
-          <div>
-            <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-              <div>
-                <Eyebrow>{hasSiteUpdates ? "Site Progress & Project Updates" : "Project Portfolio"}</Eyebrow>
-                <h2 className="cx-title text-4xl md:text-5xl">{hasSiteUpdates ? "Latest photographs from our sites." : "Photos from Charismak projects."}</h2>
-              </div>
-              <Link href="/projects" className="cx-link">All projects <ArrowRight className="h-4 w-4" /></Link>
-            </div>
-            <SiteUpdatesSlider slides={siteSlides} />
-          </div>
-        </CxSection>
-      ) : null}
 
       {/* ===== SERVICES ===== */}
       <CxSection>

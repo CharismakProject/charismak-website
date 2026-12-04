@@ -140,7 +140,7 @@ const cachedPublishedSitePictures = unstable_cache(async (): Promise<SitePicture
   try {
     const extended = await publicClient()
       .from("website_project_updates")
-      .select("id, project_slug, project_title, project_location, title, summary, image_url, alt_text, update_date, featured, display_order, published, archived")
+      .select("*") // all columns, so video fields appear once their migration is applied
       .eq("published", true)
       .eq("archived", false)
       .order("update_date", { ascending: false })

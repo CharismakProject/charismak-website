@@ -49,6 +49,7 @@
     "framer-motion": "^12.40.0",
     "jspdf": "^2.5.2",
     "lucide-react": "^1.17.0",
+    "mediabunny": "1.66.0",
     "next": "16.2.7",
     "nodemailer": "^9.0.3",
     "pdfjs-dist": "6.5.438",

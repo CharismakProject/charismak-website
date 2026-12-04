@@ -202,3 +202,10 @@ main article[class*="border-[#0D3B66]/10"]:hover { border-color: rgba(13, 59, 10
 .cx-skin [class~="text-[#52606D]"], .cx-skin [class~="text-[#44515E]"], .cx-skin [class~="text-[#6B7784]"], .cx-skin [class~="text-[#7A8793]"] { color: var(--cx-muted) !important; }
 .cx-skin [class~="text-[#C09543]"], .cx-skin [class~="text-[#A77B28]"] { color: var(--cx-gold) !important; }
 .cx-skin [class~="border-[#0D3B66]/12"], .cx-skin [class~="border-[#0D3B66]/8"], .cx-skin [class~="border-[#D9C49C]"] { border-color: var(--cx-line) !important; }
+
+/* Homepage header slider: slow zoom on the active photo, caption slide-in. */
+@keyframes cx-kenburns { from { transform: scale(1) translate3d(0, 0, 0); } to { transform: scale(1.09) translate3d(-1.2%, -1%, 0); } }
+.cx-kenburns { animation: cx-kenburns 8s ease-out both; will-change: transform; }
+@keyframes cx-caption-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.cx-caption-in { animation: cx-caption-in 600ms ease-out both; }
+@media (prefers-reduced-motion: reduce) { .cx-kenburns, .cx-caption-in { animation: none; } }

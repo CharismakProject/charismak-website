@@ -12,6 +12,9 @@ export type SitePicture = {
   title: string;
   summary: string;
   imageUrl: string;
+  /** "video" rows: imageUrl is the poster frame and videoUrl the compressed MP4. */
+  mediaType: "image" | "video";
+  videoUrl: string;
   altText: string;
   updateDate: string;
   featured: boolean;
@@ -23,6 +26,11 @@ export type SitePicture = {
 export const SLIDER_LIMIT = 12;
 export const MAX_SITE_PICTURE_BYTES = 25 * 1024 * 1024;
 export const SITE_PICTURE_TYPES = ["image/jpeg", "image/png", "image/webp"];
+/** Phone and camera videos accepted before compression. */
+export const SITE_VIDEO_TYPES = ["video/mp4", "video/quicktime", "video/webm", "video/x-m4v", "video/3gpp"];
+export const MAX_SITE_VIDEO_SOURCE_BYTES = 600 * 1024 * 1024;
+/** Longest clip kept in the slider; longer videos are trimmed to this. */
+export const MAX_SITE_VIDEO_SECONDS = 40;
 
 export const pictureStatus = (picture: Pick<SitePicture, "published" | "archived">): SitePictureStatus =>
   picture.archived ? "archived" : picture.published ? "published" : "draft";
@@ -60,6 +68,8 @@ export const rowToSitePicture = (row: Record<string, unknown>): SitePicture => (
   title: String(row.title ?? ""),
   summary: String(row.summary ?? ""),
   imageUrl: String(row.image_url ?? ""),
+  mediaType: row.media_type === "video" && row.video_url ? "video" : "image",
+  videoUrl: String(row.video_url ?? ""),
   altText: String(row.alt_text ?? ""),
   updateDate: String(row.update_date ?? ""),
   featured: Boolean(row.featured),
