@@ -3,11 +3,15 @@
 import { useEffect, useMemo, useState } from "react";
 import { Archive, Eye, ImagePlus, Loader2, RefreshCw, RotateCcw, Send, Star, Trash2, Upload, X } from "lucide-react";
 
-import SiteUpdatesSlider from "@/components/home/site-updates-slider";
+import HeroSlider from "@/components/home/hero-slider";
 import { isAdminEmail } from "@/lib/auth/admin";
+import { compressVideo } from "@/lib/media/compress-video";
 import {
   MAX_SITE_PICTURE_BYTES,
+  MAX_SITE_VIDEO_SECONDS,
+  MAX_SITE_VIDEO_SOURCE_BYTES,
   SITE_PICTURE_TYPES,
+  SITE_VIDEO_TYPES,
   pictureStatus,
   rowToSitePicture,
   statusFlags,
@@ -71,9 +75,6 @@ const extensionForImageType = (mimeType: string) =>
 /** Camera/WhatsApp file names are not real captions. */
 const needsCaption = (title: string) => !title.trim() || /^(whatsapp image|img|pxl|dsc|photo|image|screenshot)[\s_-]?\d/i.test(title.trim());
 
-const titleFromFile = (name: string) =>
-  name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 120) || "Site photo";
-
 export default function SitePicturesManager() {
   const client = useMemo(() => getSupabaseBrowserClient(), []);
   const [auth, setAuth] = useState<"checking" | "forbidden" | "ready">("checking");
@@ -91,6 +92,8 @@ export default function SitePicturesManager() {
   const [uploadProject, setUploadProject] = useState("");
   const [uploadDate, setUploadDate] = useState(today());
   const [uploadFeatured, setUploadFeatured] = useState(false);
+  const [uploadLocation, setUploadLocation] = useState("");
+  const [uploadCaption, setUploadCaption] = useState("");
   const [uploads, setUploads] = useState<Upload[]>([]);
 
   // Filters
@@ -182,15 +185,69 @@ export default function SitePicturesManager() {
   const uploadFiles = async (fileList: FileList | null) => {
     if (!client || !fileList?.length) return;
     const project = projectBySlug.get(uploadProject);
-    if (!project) return fail("Choose the project these photographs belong to before uploading.");
+    if (!project) return fail("Choose the project these photographs or videos belong to before uploading.");
+    const location = uploadLocation.trim();
+    const caption = uploadCaption.trim();
+    if (!location) return fail("Enter the project location before uploading.");
+    if (!caption) return fail("Say what the photo or video shows (a short sentence or a few words) before uploading.");
     const files = Array.from(fileList);
     setUploads(files.map((file) => ({ name: file.name, state: "waiting" })));
     let done = 0;
     for (const [index, file] of files.entries()) {
       const setState = (state: Upload["state"], text?: string) =>
         setUploads((current) => current.map((item, i) => (i === index ? { ...item, state, message: text } : item)));
+      const isVideo = SITE_VIDEO_TYPES.includes(file.type) || /\.(mp4|mov|m4v|webm|3gp)$/i.test(file.name);
+      const base = {
+        project_slug: project.slug,
+        project_title: project.title,
+        project_location: location.slice(0, 160),
+        title: caption.slice(0, 160),
+        summary: "",
+        alt_text: `${caption} — ${project.title}, ${location}`.slice(0, 200),
+        update_date: new Date(`${uploadDate}T12:00:00Z`).toISOString(),
+        featured: uploadFeatured,
+        display_order: 100,
+        published: false,
+        archived: false,
+        created_by: email,
+        updated_by: email,
+      };
+      if (isVideo) {
+        if (file.size > MAX_SITE_VIDEO_SOURCE_BYTES) {
+          setState("error", "Video larger than 600 MB. Trim it on your phone first.");
+          continue;
+        }
+        const paths: string[] = [];
+        try {
+          setState("uploading", "Compressing video… 0%");
+          const out = await compressVideo(file, { maxSeconds: MAX_SITE_VIDEO_SECONDS, onProgress: (f) => setState("uploading", `Compressing video… ${Math.round(f * 100)}%`) });
+          setState("uploading", `Uploading ${(out.video.size / 1048576).toFixed(1)} MB video…`);
+          const stem = `site-pictures/${project.slug}/${uploadDate.slice(0, 7)}/${crypto.randomUUID()}`;
+          for (const [suffix, blob] of [[".mp4", out.video], ["-poster.jpg", out.poster]] as const) {
+            const { error: storageError } = await client.storage.from(BUCKET).upload(stem + suffix, blob, { contentType: blob.type, upsert: false });
+            if (storageError) throw storageError;
+            paths.push(stem + suffix);
+          }
+          const url = (path: string) => client.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+          const { error: insertError } = await client.from("website_project_updates").insert({
+            ...base,
+            media_type: "video",
+            video_url: url(paths[0]),
+            video_storage_path: paths[0],
+            image_url: url(paths[1]),
+            storage_path: paths[1],
+          });
+          if (insertError) throw insertError.message.includes("media_type") || insertError.message.includes("video_") ? new Error("Database update required for videos: apply migration 20261204120000_site_media_videos.sql.") : insertError;
+          done += 1;
+          setState("done", `${out.seconds.toFixed(0)} s · ${(out.video.size / 1048576).toFixed(1)} MB${out.seconds >= MAX_SITE_VIDEO_SECONDS ? " (trimmed)" : ""}`);
+        } catch (caught) {
+          if (paths.length) await client.storage.from(BUCKET).remove(paths);
+          setState("error", caught instanceof Error ? caught.message : "Video upload failed.");
+        }
+        continue;
+      }
       if (!SITE_PICTURE_TYPES.includes(file.type)) {
-        setState("error", "Use JPEG, PNG or WebP. iPhone HEIC photos must be exported as JPEG first.");
+        setState("error", "Use JPEG, PNG or WebP photos, or MP4/MOV videos. iPhone HEIC photos must be exported as JPEG first.");
         continue;
       }
       if (file.size > MAX_SITE_PICTURE_BYTES) {
@@ -205,24 +262,7 @@ export default function SitePicturesManager() {
         const { error: storageError } = await client.storage.from(BUCKET).upload(path, blob, { contentType: blob.type, upsert: false });
         if (storageError) throw storageError;
         const imageUrl = client.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
-        const title = titleFromFile(file.name);
-        const { error: insertError } = await client.from("website_project_updates").insert({
-          project_slug: project.slug,
-          project_title: project.title,
-          project_location: project.location,
-          title,
-          summary: "",
-          image_url: imageUrl,
-          storage_path: path,
-          alt_text: "",
-          update_date: new Date(`${uploadDate}T12:00:00Z`).toISOString(),
-          featured: uploadFeatured,
-          display_order: 100,
-          published: false,
-          archived: false,
-          created_by: email,
-          updated_by: email,
-        });
+        const { error: insertError } = await client.from("website_project_updates").insert({ ...base, image_url: imageUrl, storage_path: path });
         if (insertError) {
           await client.storage.from(BUCKET).remove([path]);
           throw insertError;
@@ -235,7 +275,7 @@ export default function SitePicturesManager() {
     }
     clearFilters();
     await load();
-    if (done) notify(`${done} picture${done === 1 ? "" : "s"} uploaded as drafts. Add a caption and alt text, then publish.`);
+    if (done) notify(`${done} picture${done === 1 ? "" : "s"} uploaded as drafts. Check them, then publish.`);
   };
 
   const update = async (picture: SitePicture, changes: Record<string, unknown>, success: string): Promise<boolean> => {
@@ -296,7 +336,8 @@ export default function SitePicturesManager() {
     if (publish && needsCaption(editing.title)) return fail("Replace the file name with a real caption before publishing.");
     const project = projectBySlug.get(editing.projectSlug);
     if (!project) return fail("Choose a valid project.");
-    if (!editing.title.trim()) return fail("A caption is required.");
+    if (!editing.title.trim()) return fail("Say what the photo or video shows.");
+    if (!editing.projectLocation.trim() && !project.location) return fail("Enter the project location.");
     if (editing.published && !editing.altText.trim()) return fail("Published pictures need alt text.");
     const saved = await update(
       editing,
@@ -307,7 +348,7 @@ export default function SitePicturesManager() {
         update_date: new Date(`${editing.updateDate.slice(0, 10)}T12:00:00Z`).toISOString(),
         project_slug: project.slug,
         project_title: project.title,
-        project_location: project.location,
+        project_location: (editing.projectLocation.trim() || project.location).slice(0, 160),
         featured: editing.featured,
         display_order: Math.max(0, Math.min(999, Math.round(editing.displayOrder) || 100)),
         ...(publish ? statusFlags("published") : {}),
@@ -341,7 +382,9 @@ export default function SitePicturesManager() {
     if (!client) return;
     if (!window.confirm(`Permanently delete "${picture.title}"? The database record and the stored image file will both be removed. This cannot be undone.`)) return;
     setBusyId(picture.id);
-    const path = (await client.from("website_project_updates").select("storage_path").eq("id", picture.id).single()).data?.storage_path as string | undefined;
+    const stored = (await client.from("website_project_updates").select("*").eq("id", picture.id).single()).data as Record<string, unknown> | null;
+    const path = stored?.storage_path as string | undefined;
+    const videoPath = stored?.video_storage_path as string | undefined;
     const { error: deleteError } = await client.from("website_project_updates").delete().eq("id", picture.id);
     if (deleteError) {
       setBusyId(null);
@@ -349,7 +392,7 @@ export default function SitePicturesManager() {
     }
     // Pictures created before Site Pictures have no storage path; their files are shared with project galleries and are kept.
     if (path) {
-      const { error: storageError } = await client.storage.from(BUCKET).remove([path]);
+      const { error: storageError } = await client.storage.from(BUCKET).remove(videoPath ? [path, videoPath] : [path]);
       if (storageError) setError(`Record deleted, but the file could not be removed: ${storageError.message}`);
     }
     setBusyId(null);
@@ -407,11 +450,11 @@ export default function SitePicturesManager() {
       {error ? <p className="rounded-xl bg-[#FDECEA] px-4 py-3 text-sm text-[#8B1E00]" role="alert">{error}</p> : null}
 
       <section className="rounded-2xl border border-[#DCE4EC] bg-white p-5">
-        <h2 className="text-lg font-black text-[#071E33]">Upload pictures</h2>
+        <h2 className="text-lg font-black text-[#071E33]">Upload photos and videos</h2>
         <div className="mt-4 grid gap-4 md:grid-cols-[2fr_1fr_auto]">
           <label className="text-sm font-bold text-[#071E33]">
             Project
-            <select value={uploadProject} onChange={(event) => setUploadProject(event.target.value)} className="mt-2 min-h-11 w-full rounded-xl border border-[#C9D5E1] bg-white px-3 font-normal">
+            <select value={uploadProject} onChange={(event) => { setUploadProject(event.target.value); setUploadLocation(projectBySlug.get(event.target.value)?.location ?? ""); }} className="mt-2 min-h-11 w-full rounded-xl border border-[#C9D5E1] bg-white px-3 font-normal">
               <option value="">Choose a project…</option>
               <optgroup label="Charismak company projects (shown in homepage slider)">
                 {companyProjects.map((project) => <option key={project.slug} value={project.slug}>{project.title} — {project.location}{project.published ? "" : " (hidden)"}</option>)}
@@ -429,11 +472,22 @@ export default function SitePicturesManager() {
             <input type="checkbox" checked={uploadFeatured} onChange={(event) => setUploadFeatured(event.target.checked)} /> Pin to homepage
           </label>
         </div>
-        <label className={`mt-4 flex min-h-24 cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed p-4 text-center text-sm ${uploadProject && !migrationMissing ? "border-[#9DB3C8] text-[#0D3B66] hover:bg-[#F5F8FB]" : "cursor-not-allowed border-[#DCE4EC] text-[#9AA9B8]"}`}>
+        <div className="mt-4 grid gap-4 md:grid-cols-[1fr_2fr]">
+          <label className="text-sm font-bold text-[#071E33]">
+            Project location <span className="text-[#A82B05]">*</span>
+            <input value={uploadLocation} maxLength={160} required placeholder="e.g. Jahi, Abuja" onChange={(event) => setUploadLocation(event.target.value)} className="mt-2 min-h-11 w-full rounded-xl border border-[#C9D5E1] px-3 font-normal" />
+          </label>
+          <label className="text-sm font-bold text-[#071E33]">
+            What the photo or video shows <span className="text-[#A82B05]">*</span>
+            <input value={uploadCaption} maxLength={160} required placeholder="e.g. First floor slab casting" onChange={(event) => setUploadCaption(event.target.value)} className="mt-2 min-h-11 w-full rounded-xl border border-[#C9D5E1] px-3 font-normal" />
+            <span className="mt-1 block text-xs font-normal text-[#617286]">A short sentence or a few words. Used for every file in this upload; you can change each one later.</span>
+          </label>
+        </div>
+        <label className={`mt-4 flex min-h-24 cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed p-4 text-center text-sm ${uploadProject && uploadLocation.trim() && uploadCaption.trim() && !migrationMissing ? "border-[#9DB3C8] text-[#0D3B66] hover:bg-[#F5F8FB]" : "cursor-not-allowed border-[#DCE4EC] text-[#9AA9B8]"}`}>
           <ImagePlus className="h-6 w-6" />
-          <span className="font-bold">Choose photos from this device</span>
-          <span className="text-xs text-[#617286]">JPEG, PNG or WebP · source up to 25 MB · full 4K pixel dimensions (4096 px long edge) · no cropping · only oversized files are compressed to fit storage</span>
-          <input type="file" multiple accept="image/jpeg,image/png,image/webp" disabled={!uploadProject || migrationMissing} className="hidden" onChange={(event) => { void uploadFiles(event.target.files); event.target.value = ""; }} />
+          <span className="font-bold">{uploadProject && uploadLocation.trim() && uploadCaption.trim() && !migrationMissing ? "Choose photos or videos from this device" : "Choose the project, location and what it shows first"}</span>
+          <span className="text-xs text-[#617286]">Photos: JPEG, PNG or WebP up to 25 MB, kept at full 4K size. Videos: MP4 or MOV, compressed on this device to 720p (under 8 MB, sound removed, longest {MAX_SITE_VIDEO_SECONDS} s). Use Chrome or Edge for videos; compression can take a minute.</span>
+          <input type="file" multiple accept="image/jpeg,image/png,image/webp,video/mp4,video/quicktime,video/webm,video/x-m4v,.mov,.mp4,.m4v" disabled={!(uploadProject && uploadLocation.trim() && uploadCaption.trim() && !migrationMissing)} className="hidden" onChange={(event) => { void uploadFiles(event.target.files); event.target.value = ""; }} />
         </label>
         {uploads.length ? (
           <ul className="mt-3 space-y-1 text-xs">
@@ -502,7 +556,12 @@ export default function SitePicturesManager() {
               return (
                 <li key={picture.id} className="overflow-hidden rounded-2xl border border-[#DCE4EC] bg-white">
                   <div className="relative aspect-[4/3] bg-[#EEF2F6]">
-                    <img src={picture.imageUrl} alt={picture.altText || picture.title} loading="lazy" className="h-full w-full object-contain" />
+                    {picture.mediaType === "video" ? (
+                      <video src={picture.videoUrl} poster={picture.imageUrl} muted playsInline controls preload="none" className="h-full w-full object-contain" />
+                    ) : (
+                      <img src={picture.imageUrl} alt={picture.altText || picture.title} loading="lazy" className="h-full w-full object-contain" />
+                    )}
+                    {picture.mediaType === "video" ? <span className="absolute bottom-2 left-2 rounded-full bg-[#071E33] px-2.5 py-1 text-[11px] font-black uppercase text-white">Video</span> : null}
                     <span className={`absolute left-2 top-2 rounded-full px-2.5 py-1 text-[10px] font-black uppercase ${statusPill[status]}`}>{status}</span>
                     {picture.featured ? <span className="absolute right-2 top-2 inline-flex items-center gap-1 rounded-full bg-[#FFF8DD] px-2.5 py-1 text-[10px] font-black text-[#7C5C08]"><Star className="h-3 w-3" /> Pinned #{picture.displayOrder}</span> : null}
                   </div>
@@ -547,10 +606,11 @@ export default function SitePicturesManager() {
             {error ? <p className="mt-4 rounded-xl border border-[#F1C9BE] bg-[#FFF1EE] px-4 py-3 text-sm font-medium text-[#8B1E00]" role="alert">{error}</p> : null}
             {message ? <p className="mt-4 rounded-xl border border-[#B9DEC9] bg-[#EAF7EF] px-4 py-3 text-sm font-medium text-[#197447]" role="status">{message}</p> : null}
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
-              <label className="text-sm font-bold text-[#071E33] sm:col-span-2">Caption / title<input value={editing.title} maxLength={160} onChange={(event) => setEditing({ ...editing, title: event.target.value })} className="mt-2 min-h-11 w-full rounded-xl border border-[#C9D5E1] px-3 font-normal" /></label>
+              <label className="text-sm font-bold text-[#071E33] sm:col-span-2">What it shows <span className="text-[#A82B05]">*</span><input value={editing.title} maxLength={160} onChange={(event) => setEditing({ ...editing, title: event.target.value })} className="mt-2 min-h-11 w-full rounded-xl border border-[#C9D5E1] px-3 font-normal" /></label>
               <label className="text-sm font-bold text-[#071E33] sm:col-span-2">Description of the work shown <span className="font-normal text-[#617286]">(optional)</span><textarea rows={3} maxLength={600} value={editing.summary} onChange={(event) => setEditing({ ...editing, summary: event.target.value })} className="mt-2 w-full rounded-xl border border-[#C9D5E1] px-3 py-2 font-normal" /></label>
               <label className="text-sm font-bold text-[#071E33] sm:col-span-2">Alt text <span className="font-normal text-[#617286]">(what the photo shows, for screen readers — required to publish)</span><input value={editing.altText} maxLength={200} onChange={(event) => setEditing({ ...editing, altText: event.target.value })} className="mt-2 min-h-11 w-full rounded-xl border border-[#C9D5E1] px-3 font-normal" /></label>
-              <label className="text-sm font-bold text-[#071E33]">Project<select value={editing.projectSlug} onChange={(event) => setEditing({ ...editing, projectSlug: event.target.value })} className="mt-2 min-h-11 w-full rounded-xl border border-[#C9D5E1] bg-white px-3 font-normal">{projects.map((project) => <option key={project.slug} value={project.slug}>{project.title} — {project.location}</option>)}</select></label>
+              <label className="text-sm font-bold text-[#071E33]">Project<select value={editing.projectSlug} onChange={(event) => setEditing({ ...editing, projectSlug: event.target.value, projectLocation: projectBySlug.get(event.target.value)?.location ?? editing.projectLocation })} className="mt-2 min-h-11 w-full rounded-xl border border-[#C9D5E1] bg-white px-3 font-normal">{projects.map((project) => <option key={project.slug} value={project.slug}>{project.title} — {project.location}</option>)}</select></label>
+              <label className="text-sm font-bold text-[#071E33]">Project location <span className="text-[#A82B05]">*</span><input value={editing.projectLocation} maxLength={160} onChange={(event) => setEditing({ ...editing, projectLocation: event.target.value })} className="mt-2 min-h-11 w-full rounded-xl border border-[#C9D5E1] px-3 font-normal" /></label>
               <label className="text-sm font-bold text-[#071E33]">Date taken<input type="date" max={today()} value={editing.updateDate.slice(0, 10)} onChange={(event) => setEditing({ ...editing, updateDate: event.target.value })} className="mt-2 min-h-11 w-full rounded-xl border border-[#C9D5E1] px-3 font-normal" /></label>
               <label className="flex items-center gap-2 text-sm font-bold text-[#071E33]"><input type="checkbox" checked={editing.featured} onChange={(event) => setEditing({ ...editing, featured: event.target.checked })} /> Pin to homepage slider</label>
               <label className="text-sm font-bold text-[#071E33]">Pinned display order<input type="number" min={0} max={999} value={editing.displayOrder} onChange={(event) => setEditing({ ...editing, displayOrder: Number(event.target.value) })} className="mt-2 min-h-11 w-full rounded-xl border border-[#C9D5E1] px-3 font-normal" /></label>
@@ -568,15 +628,17 @@ export default function SitePicturesManager() {
         <div className="fixed inset-0 z-[120] overflow-y-auto bg-[#020B16]/70 p-4" role="dialog" aria-modal="true" aria-label="Homepage preview">
           <div className="mx-auto my-8 max-w-5xl">
             <div className="mb-3 flex items-center justify-between text-white"><p className="text-sm font-bold">Homepage slide preview</p><button type="button" onClick={() => setPreview(null)} aria-label="Close preview"><X className="h-5 w-5" /></button></div>
-            <SiteUpdatesSlider
+            <HeroSlider
+              randomStart={false}
+              className="h-[50vh] min-h-[280px]"
               slides={[{
                 id: preview.id,
                 image: preview.imageUrl,
+                video: preview.mediaType === "video" ? preview.videoUrl : undefined,
                 alt: preview.altText || preview.title,
                 projectTitle: projectBySlug.get(preview.projectSlug)?.title ?? preview.projectTitle,
-                location: projectBySlug.get(preview.projectSlug)?.location ?? preview.projectLocation,
+                location: preview.projectLocation || projectBySlug.get(preview.projectSlug)?.location || "",
                 title: preview.title,
-                summary: preview.summary,
                 date: new Date(preview.updateDate).toLocaleDateString("en-NG", { day: "numeric", month: "short", year: "numeric" }),
                 href: `/projects/${preview.projectSlug}`,
               }]}

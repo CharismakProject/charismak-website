@@ -8,6 +8,8 @@ const pic = (overrides: Partial<SitePicture>): SitePicture => ({
   projectSlug: "jahi-project-development",
   projectTitle: "Jahi",
   projectLocation: "Jahi, Abuja",
+  mediaType: "image",
+  videoUrl: "",
   title: "Roof slab",
   summary: "",
   imageUrl: "https://example.test/a.webp",
@@ -60,3 +62,13 @@ assert.equal(legacy.displayOrder, 100);
 assert.equal(selectSliderPictures([legacy], company).length, 1);
 
 console.log("Site pictures verification passed.");
+
+// Video rows: a video needs its file; a row without video_url falls back to a photo.
+{
+  const v = rowToSitePicture({ id: "v", media_type: "video", video_url: "https://x/v.mp4", image_url: "https://x/p.jpg" });
+  const broken = rowToSitePicture({ id: "b", media_type: "video", video_url: null, image_url: "https://x/p.jpg" });
+  const old = rowToSitePicture({ id: "o", image_url: "https://x/o.jpg" });
+  if (v.mediaType !== "video" || v.videoUrl !== "https://x/v.mp4") throw new Error("video row not read");
+  if (broken.mediaType !== "image" || old.mediaType !== "image") throw new Error("rows without a video file must stay photos");
+  console.log("Site video rows verified.");
+}
