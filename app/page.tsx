@@ -173,21 +173,36 @@ export default async function HomePage() {
       href: `/projects/${picture.projectSlug}`,
     };
   });
-  const heroSlides: HeroSlide[] = [...mainSlides, ...siteSlides];
+  // Header slider: project main pictures only. Side slider: site photos and videos
+  // (falls back to other project photos until site media is published).
+  const heroSlides: HeroSlide[] = [...mainSlides];
+  const sideSlides: HeroSlide[] = siteSlides.length
+    ? siteSlides
+    : directProjects
+        .flatMap((project) => [...(project.heroImages || []).slice(1), ...(project.images || [])].slice(0, 2).map((image, i) => ({
+          id: `side-${project.slug}-${i}`,
+          image,
+          alt: project.title,
+          projectTitle: project.title,
+          location: project.location,
+          title: "Project photo",
+          href: `/projects/${project.slug}`,
+        })))
+        .slice(0, 8);
   if (!heroSlides.length) heroSlides.push({ id: "fallback", image: heroImage, alt: "Charismak construction project", projectTitle: "Charismak Project", location: "Abuja", title: "Construction, renovation and project management", href: "/projects", main: true });
 
   return (
     <main className="cx-page overflow-hidden pt-20">
       {/* ===== HERO ===== */}
       <section className="relative overflow-hidden bg-[var(--cx-void)] text-white">
-        {/* Header slider: project pictures and site videos shown clear, with no dark overlay; captions sit on the solid band below. */}
+        {/* Header slider: project main pictures, shown clear with no dark overlay; a different one opens on each visit. */}
         <HeroSlider slides={heroSlides} />
 
         <div className="relative mx-auto flex max-w-7xl flex-col justify-between px-5 pb-10 pt-12 md:px-8 md:pt-16">
-          <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_0.5fr]">
+          <div className="grid items-center gap-12 lg:grid-cols-[1fr_0.9fr]">
             <div className="max-w-4xl">
               <Eyebrow>Construction company · Abuja, Nigeria</Eyebrow>
-              <h1 className="cx-title text-5xl sm:text-7xl xl:text-[6.5rem]">
+              <h1 className="cx-title text-5xl sm:text-7xl xl:text-[5.5rem]">
                 Priced right.
                 <span className="block bg-gradient-to-r from-[var(--cx-gold-bright)] to-[var(--cx-gold)] bg-clip-text text-transparent">Built to last.</span>
               </h1>
@@ -211,28 +226,41 @@ export default async function HomePage() {
               ) : null}
             </div>
 
-            <div className="hidden justify-self-end lg:block">
-              <div className="cx-card w-[330px] bg-[var(--cx-void)]/60">
-                {[
-                  [ShieldCheck, "Quality supervision", "Workmanship and important details checked throughout construction."],
-                  [ClipboardCheck, "Project coordination", "Scope, procurement, programme and site communication kept together."],
-                  [Sparkles, "Practical delivery", "Solutions chosen for the way the project will be built, used and maintained."],
-                ].map(([Icon, title, text], index) => {
-                  const ItemIcon = Icon as typeof ShieldCheck;
-                  return (
-                    <div key={String(title)} className={`grid grid-cols-[40px_1fr] gap-4 p-6 ${index > 0 ? "border-t border-white/10" : ""}`}>
-                      <div className="grid h-10 w-10 place-items-center border border-[var(--cx-gold)]/40 text-[var(--cx-gold)]">
-                        <ItemIcon className="h-5 w-5" />
-                      </div>
-                      <div>
-                        <h2 className="text-sm font-semibold">{String(title)}</h2>
-                        <p className="mt-2 text-xs leading-5 text-white/75">{String(text)}</p>
-                      </div>
-                    </div>
-                  );
-                })}
+            {sideSlides.length ? (
+              <div className="w-full min-w-0">
+                <div className="mb-3 flex items-center justify-between">
+                  <p className="cx-mono flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-[var(--cx-gold)]">
+                    <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#2BB673] opacity-75 motion-reduce:animate-none" /><span className="relative inline-flex h-2 w-2 rounded-full bg-[#2BB673]" /></span>
+                    {siteSlides.length ? "From our sites" : "Project photos"}
+                  </p>
+                  <Link href="/projects" className="text-xs text-white/70 hover:text-[var(--cx-gold-bright)]">All projects →</Link>
+                </div>
+                <div className="overflow-hidden rounded-2xl border border-white/15">
+                  <HeroSlider slides={sideSlides} randomStart={false} className="aspect-[4/3]" ariaLabel="Site photos and videos" />
+                </div>
               </div>
-            </div>
+            ) : null}
+          </div>
+
+          <div className="mt-12 grid gap-px overflow-hidden border border-white/10 bg-white/10 md:grid-cols-3">
+            {[
+              [ShieldCheck, "Quality supervision", "Workmanship and important details checked throughout construction."],
+              [ClipboardCheck, "Project coordination", "Scope, procurement, programme and site communication kept together."],
+              [Sparkles, "Practical delivery", "Solutions chosen for the way the project will be built, used and maintained."],
+            ].map(([Icon, title, text]) => {
+              const ItemIcon = Icon as typeof ShieldCheck;
+              return (
+                <div key={String(title)} className="grid grid-cols-[40px_1fr] gap-4 bg-[var(--cx-void)] p-6">
+                  <div className="grid h-10 w-10 place-items-center border border-[var(--cx-gold)]/40 text-[var(--cx-gold)]">
+                    <ItemIcon className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <h2 className="text-sm font-semibold">{String(title)}</h2>
+                    <p className="mt-2 text-xs leading-5 text-white/75">{String(text)}</p>
+                  </div>
+                </div>
+              );
+            })}
           </div>
 
           <div className="mt-16 grid grid-cols-2 gap-8 border-t border-white/10 pt-8 md:grid-cols-4">
