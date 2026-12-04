@@ -209,3 +209,8 @@ main article[class*="border-[#0D3B66]/10"]:hover { border-color: rgba(13, 59, 10
 @keyframes cx-caption-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .cx-caption-in { animation: cx-caption-in 600ms ease-out both; }
 @media (prefers-reduced-motion: reduce) { .cx-kenburns, .cx-caption-in { animation: none; } }
+
+/* Homepage header picture: fade in, then a slow zoom. */
+@keyframes cx-fade-in { from { opacity: 0; } to { opacity: 1; } }
+.cx-header-in { animation: cx-fade-in 900ms ease-out both, cx-kenburns 14s ease-out both; will-change: transform; }
+@media (prefers-reduced-motion: reduce) { .cx-header-in { animation: none; } }

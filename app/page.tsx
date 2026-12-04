@@ -23,6 +23,7 @@ import { company } from "./site-data";
 import { CxSection, Eyebrow, Stat } from "@/components/ui/cx";
 import ProjectStatusBadge from "@/components/projects/project-status-badge";
 import HeroSlider, { type HeroSlide } from "@/components/home/hero-slider";
+import HeaderPictureView, { type HeaderPicture } from "@/components/home/header-picture";
 import { selectSliderPictures } from "@/lib/content/site-pictures";
 import { createSeoMetadata } from "@/lib/seo";
 import {
@@ -146,19 +147,23 @@ export default async function HomePage() {
   const sliderPictures = selectSliderPictures(sitePictures, companySlugs);
   // Header slider: every Charismak project's main picture (one opens the slider at random
   // on each visit), then admin-published site photos and videos.
-  const mainSlides: HeroSlide[] = directProjects
-    .map((project) => ({ project, image: project.heroImages?.[0] || project.cover }))
-    .filter(({ image }) => Boolean(image))
-    .map(({ project, image }) => ({
-      id: `main-${project.slug}`,
-      image: image as string,
-      alt: project.title,
-      projectTitle: project.title,
-      location: project.location,
-      title: [project.role, project.status].filter(Boolean).join(" · "),
-      href: `/projects/${project.slug}`,
-      main: true,
-    }));
+  // Header: one still picture per visit, cycling through every photo of every public
+  // project, Charismak and MD professional experience alike (tagged as on the projects
+  // page), taken in turn from each project so refreshes vary.
+  const photoLists = projects.filter((project) => project.showOnProjectsPage !== false).map((project) => ({
+    project,
+    images: [...new Set([...(project.heroImages || []), project.cover, ...(project.images || [])].filter(Boolean) as string[])],
+  }));
+  // Spread each project's photos evenly through the cycle (photo i of n sits at (i + 0.5) / n),
+  // so a project with many photos doesn't fill several refreshes in a row.
+  const headerPictures: HeaderPicture[] = photoLists
+    .flatMap(({ project, images }, p) => images.map((image, i) => ({
+      key: (i + 0.5) / images.length + p * 1e-6,
+      picture: { image, alt: `${project.title}, ${project.location}`, tag: project.publicCategory === "MD Professional Experience" ? "MD Professional Experience" : "Charismak Project", projectTitle: project.title, location: project.location, href: `/projects/${project.slug}` },
+    })))
+    .sort((x, y) => x.key - y.key)
+    .map(({ picture }) => picture);
+  if (!headerPictures.length) headerPictures.push({ image: heroImage, alt: "Charismak construction project", tag: "Charismak Project", projectTitle: "Charismak Project", location: "Abuja", href: "/projects" });
   const siteSlides: HeroSlide[] = sliderPictures.map((picture) => {
     const project = projectBySlug.get(picture.projectSlug);
     return {
@@ -173,9 +178,7 @@ export default async function HomePage() {
       href: `/projects/${picture.projectSlug}`,
     };
   });
-  // Header slider: project main pictures only. Side slider: site photos and videos
-  // (falls back to other project photos until site media is published).
-  const heroSlides: HeroSlide[] = [...mainSlides];
+  // Side slider: site photos and videos (falls back to other project photos until site media is published).
   const sideSlides: HeroSlide[] = siteSlides.length
     ? siteSlides
     : directProjects
@@ -189,14 +192,13 @@ export default async function HomePage() {
           href: `/projects/${project.slug}`,
         })))
         .slice(0, 8);
-  if (!heroSlides.length) heroSlides.push({ id: "fallback", image: heroImage, alt: "Charismak construction project", projectTitle: "Charismak Project", location: "Abuja", title: "Construction, renovation and project management", href: "/projects", main: true });
 
   return (
     <main className="cx-page overflow-hidden pt-20">
       {/* ===== HERO ===== */}
       <section className="relative overflow-hidden bg-[var(--cx-void)] text-white">
-        {/* Header slider: project main pictures, shown clear with no dark overlay; a different one opens on each visit. */}
-        <HeroSlider slides={heroSlides} />
+        {/* Header: one large still project picture, a different one on each visit; no overlay. */}
+        <HeaderPictureView pictures={headerPictures} />
 
         <div className="relative mx-auto flex max-w-7xl flex-col justify-between px-5 pb-10 pt-12 md:px-8 md:pt-16">
           <div className="grid items-center gap-12 lg:grid-cols-[1fr_0.9fr]">
