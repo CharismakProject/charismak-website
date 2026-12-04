@@ -31,7 +31,7 @@ const MAX_VIDEO_MS = 45000;
  * pictures; captions sit on the solid band below. Opens on a random project's
  * main picture each visit (picked in the browser, so cached pages still vary).
  */
-export default function HeroSlider({ slides, className = "h-[52vh] min-h-[300px] md:h-[68vh]", randomStart = true }: { slides: HeroSlide[]; className?: string; randomStart?: boolean }) {
+export default function HeroSlider({ slides, className = "h-[52vh] min-h-[300px] md:h-[68vh]", randomStart = true, ariaLabel = "Charismak project photos" }: { slides: HeroSlide[]; className?: string; randomStart?: boolean; ariaLabel?: string }) {
   const count = slides.length;
   const [active, setActive] = useState(0);
   const [ready, setReady] = useState(!randomStart);
@@ -112,12 +112,14 @@ export default function HeroSlider({ slides, className = "h-[52vh] min-h-[300px]
   if (!count) return null;
 
   return (
-    <div className="relative bg-[var(--cx-void)] text-white" aria-roledescription="carousel" aria-label="Charismak project photos and videos" tabIndex={0} onKeyDown={onKey}>
+    <div className="relative bg-[var(--cx-void)] text-white" aria-roledescription="carousel" aria-label={ariaLabel} tabIndex={0} onKeyDown={onKey}>
       <div className={`relative w-full overflow-hidden bg-[var(--cx-deep)] ${className}`} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
         {slides.map((item, index) => {
           const on = ready && index === active;
           const near = index === active || index === (active + 1) % count;
-          const fit = portrait[item.id] ? "object-contain" : "object-cover";
+          // Header (randomStart) always fills the frame; the side slider shows upright media whole.
+          const whole = !randomStart && portrait[item.id];
+          const fit = whole ? "object-contain" : "object-cover";
           return (
             <div key={item.id} aria-hidden={!on} className={`absolute inset-0 transition-[opacity,transform] duration-[1100ms] ease-out ${on ? "z-10 opacity-100" : "z-0 opacity-0"}`}>
               {item.video ? (
@@ -150,7 +152,7 @@ export default function HeroSlider({ slides, className = "h-[52vh] min-h-[300px]
                   priority={index === 0}
                   loading={index === 0 || near ? "eager" : "lazy"}
                   onLoad={(e) => { const img = e.currentTarget; if (img.naturalHeight > img.naturalWidth * 1.05) setPortrait((p) => ({ ...p, [item.id]: true })); }}
-                  className={`${fit} ${on && !reduced && !portrait[item.id] ? "cx-kenburns" : ""}`}
+                  className={`${fit} ${on && !reduced && !whole ? "cx-kenburns" : ""}`}
                   style={on && !reduced ? { animationDuration: `${PHOTO_MS + 1500}ms` } : undefined}
                 />
               )}
@@ -180,7 +182,7 @@ export default function HeroSlider({ slides, className = "h-[52vh] min-h-[300px]
       </div>
 
       {/* Caption band: solid, below the picture */}
-      <div className="mx-auto flex max-w-7xl items-center gap-4 border-b border-white/10 px-5 py-4 md:px-8">
+      <div className={`flex items-center gap-4 ${randomStart ? "mx-auto max-w-7xl border-b border-white/10 px-5 py-4 md:px-8" : "px-4 py-3"}`}>
         <Link key={slide.id} href={slide.href} className="cx-caption-in block min-w-0 flex-1 hover:text-[var(--cx-gold-bright)]">
           <p className="truncate text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--cx-gold-bright)]">
             {slide.projectTitle}{slide.location ? <><MapPin className="mb-0.5 ml-2 mr-1 inline h-3.5 w-3.5" />{slide.location}</> : null}
