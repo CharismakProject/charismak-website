@@ -57,9 +57,9 @@ export default async function Footer() {
         <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1.3fr_0.8fr_0.8fr_1fr]">
           <div>
             <h3 className="text-xl font-black tracking-[0.08em]">CHARISMAK</h3>
-            <p className="mt-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--cx-gold)]">Project Nigeria Limited</p>
+            <p className="mt-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--cx-gold)]">Project Nigeria Limited</p>
             <p className="mt-6 max-w-md text-sm leading-7 text-white/55">{about}</p>
-            <p className="mt-5 text-xs font-semibold uppercase tracking-[0.14em] text-white/35">{company.rcNumber}</p>
+            <p className="mt-5 text-xs font-semibold uppercase tracking-[0.14em] text-white/60">{company.rcNumber}</p>
           </div>
           <div>
             <h4 className="text-xs font-bold uppercase tracking-[0.22em] text-[var(--cx-gold)]">Company</h4>
@@ -105,7 +105,7 @@ export default async function Footer() {
       </section>
 
       <section className="border-t border-white/10 px-5 py-6 md:px-8">
-        <div className="mx-auto flex max-w-7xl flex-col justify-between gap-3 text-xs text-white/35 md:flex-row">
+        <div className="mx-auto flex max-w-7xl flex-col justify-between gap-3 text-xs text-white/60 md:flex-row">
           <p>© {new Date().getFullYear()} Charismak Project Nigeria Limited. All rights reserved.</p>
           <p className="cx-mono uppercase tracking-[0.2em]">Design · Cost · Build</p>
         </div>
