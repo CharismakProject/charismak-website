@@ -13,7 +13,7 @@ export default function ProjectStatusBadge({ status, tone = "light" }: { status:
     other: tone === "dark" ? "bg-white/85 text-[#3A4653]" : "bg-[#EEF2F6] text-[#3A4653]",
   }[kind];
   return (
-    <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.1em] ${styles}`}>
+    <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.1em] ${styles}`}>
       <Icon className="h-3.5 w-3.5" aria-hidden="true" />
       {value}
     </span>

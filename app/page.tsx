@@ -229,7 +229,7 @@ export default async function HomePage() {
                         <ItemIcon className="h-5 w-5" />
                       </div>
                       <div>
-                        <h3 className="text-sm font-semibold">{String(title)}</h3>
+                        <h2 className="text-sm font-semibold">{String(title)}</h2>
                         <p className="mt-2 text-xs leading-5 text-white/75">{String(text)}</p>
                       </div>
                     </div>
@@ -278,7 +278,7 @@ export default async function HomePage() {
                 <FileDown className="h-4 w-4" /> Flyer (PDF)
               </a>
             </div>
-            <p className="cx-mono mt-6 text-xs text-white/45">info@charismakproject.com · charismakprojectnigltd@gmail.com</p>
+            <p className="cx-mono mt-6 text-xs text-white/65">info@charismakproject.com · charismakprojectnigltd@gmail.com</p>
           </div>
         </div>
       </CxSection>
@@ -380,7 +380,7 @@ export default async function HomePage() {
                   <span className="absolute inset-x-0 top-0 h-px origin-left scale-x-0 bg-[var(--cx-gold)] transition duration-500 group-hover:scale-x-100" />
                   <div className="flex items-center justify-between">
                     <Icon className="h-6 w-6 text-[var(--cx-gold)]" />
-                    <span className="cx-mono text-xs text-white/30">{String(index + 1).padStart(2, "0")}</span>
+                    <span className="cx-mono text-xs text-white/60">{String(index + 1).padStart(2, "0")}</span>
                   </div>
                   <h3 className="mt-4 text-sm font-semibold text-white sm:mt-8 sm:text-base">{service.title}</h3>
                   <p className="mt-3 hidden text-sm leading-6 text-white/75 sm:block">{service.description}</p>
@@ -476,9 +476,9 @@ export default async function HomePage() {
               <div className="rounded-[22px] bg-white p-3 text-[#1C1917]">
                 <div className="mb-2 text-xs font-extrabold">Good evening, Boss 👋</div>
                 <div className="rounded-xl bg-gradient-to-br from-[#0F7A3D] to-[#084A25] p-3 text-white">
-                  <div className="text-[9px] opacity-80">Today&apos;s sales</div>
+                  <div className="text-[11px] opacity-90">Today&apos;s sales</div>
                   <div className="text-xl font-black">₦48,500</div>
-                  <div className="text-[9px] opacity-80">Profit ₦12,300</div>
+                  <div className="text-[11px] opacity-90">Profit ₦12,300</div>
                 </div>
                 <div className="my-2 grid grid-cols-4 gap-1 text-center text-sm">
                   {["🧾", "📒", "💸", "📊"].map((i) => (
@@ -489,7 +489,7 @@ export default async function HomePage() {
                   ["💵 3 Star, 1 Malt", "+₦3,700"],
                   ["📲 2 Indomie", "+₦21,000"],
                 ].map(([x, y]) => (
-                  <div key={x} className="mt-1 flex justify-between rounded-md bg-[#F3F6F4] px-2 py-1 text-[9px]">
+                  <div key={x} className="mt-1 flex justify-between rounded-md bg-[#F3F6F4] px-2 py-1 text-[11px]">
                     <span>{x}</span>
                     <b className="text-[#15803D]">{y}</b>
                   </div>

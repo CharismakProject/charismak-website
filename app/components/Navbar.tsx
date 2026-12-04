@@ -61,7 +61,7 @@ export default function Navbar() {
               <h2 className="text-xl font-black tracking-[0.12em] text-white md:text-2xl">
                 CHARISMAK
               </h2>
-              <p className="mt-1 text-[9px] font-semibold uppercase tracking-[0.24em] text-[var(--cx-gold)]">
+              <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--cx-gold)]">
                 Project Nigeria Limited
               </p>
             </div>
@@ -151,7 +151,7 @@ export default function Navbar() {
               </div>
               <div>
                 <h2 className="text-xl font-bold tracking-[0.14em]">CHARISMAK</h2>
-                <p className="mt-1 text-[9px] uppercase tracking-[0.2em] text-white/55">
+                <p className="mt-1 text-[11px] uppercase tracking-[0.18em] text-white/70">
                   Project Nigeria Limited
                 </p>
               </div>
