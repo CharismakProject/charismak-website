@@ -27,8 +27,7 @@ export default async function Footer() {
       <section className="border-b border-white/10 px-5 py-16 md:px-8 lg:py-20">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
           <div>
-            <p className="cx-eyebrow">Work With Charismak</p>
-            <h2 className="cx-title mt-6 max-w-4xl text-4xl md:text-7xl">
+            <h2 className="cx-title max-w-4xl text-4xl md:text-7xl">
               Let’s build something that works well and lasts.
             </h2>
             <p className="mt-6 max-w-2xl text-base leading-8 text-white/65">
@@ -107,7 +106,7 @@ export default async function Footer() {
       <section className="border-t border-white/10 px-5 py-6 md:px-8">
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-3 text-xs text-white/60 md:flex-row">
           <p>© {new Date().getFullYear()} Charismak Project Nigeria Limited. All rights reserved.</p>
-          <p className="cx-mono uppercase tracking-[0.2em]">Design · Cost · Build</p>
+          <p>RC 1982890 · Maitama, Abuja</p>
         </div>
       </section>
     </footer>

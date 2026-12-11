@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
 
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/react";
@@ -17,8 +17,9 @@ import Footer from "./components/Footer";
 import { loadWebsiteContent } from "@/lib/content/website-cms";
 import { cleanTheme, isDefaultTheme, themeCss } from "@/lib/theme";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
+// IBM Plex: drawn for engineering work, reads like a well-kept drawing sheet. Variable names kept to avoid touching other files.
+const geistSans = IBM_Plex_Sans({ variable: "--font-geist-sans", subsets: ["latin"], weight: ["400", "500", "600", "700"], display: "swap" });
+const geistMono = IBM_Plex_Mono({ variable: "--font-geist-mono", subsets: ["latin"], weight: ["400", "600"], display: "swap" });
 
 // Managed website content is intentionally cached and revalidated instead of
 // being fetched from Supabase for every request. This keeps the public site
