@@ -8,19 +8,15 @@ import {
   ClipboardCheck,
   DraftingCompass,
   Factory,
-  FileDown,
   Hammer,
   HardHat,
   Home,
-  Mail,
-  MessageCircle,
   ShieldCheck,
-  Sparkles,
   Wrench,
 } from "lucide-react";
 
 import { company } from "./site-data";
-import { CxSection, Eyebrow, Stat } from "@/components/ui/cx";
+import { CxSection } from "@/components/ui/cx";
 import ProjectStatusBadge from "@/components/projects/project-status-badge";
 import HeroSlider, { type HeroSlide } from "@/components/home/hero-slider";
 import HeaderPictureView, { type HeaderPicture } from "@/components/home/header-picture";
@@ -103,7 +99,7 @@ const strengths = [
   {
     title: "Practical solutions",
     text: "Decisions are made with buildability, durability, use and maintenance in mind.",
-    icon: Sparkles,
+    icon: Wrench,
   },
 ];
 
@@ -203,10 +199,9 @@ export default async function HomePage() {
         <div className="relative mx-auto flex max-w-7xl flex-col justify-between px-5 pb-10 pt-12 md:px-8 md:pt-16">
           <div className="grid items-center gap-12 lg:grid-cols-[1fr_0.9fr]">
             <div className="max-w-4xl">
-              <Eyebrow>Construction company · Abuja, Nigeria</Eyebrow>
               <h1 className="cx-title text-5xl sm:text-7xl xl:text-[5.5rem]">
                 Priced right.
-                <span className="block bg-gradient-to-r from-[var(--cx-gold-bright)] to-[var(--cx-gold)] bg-clip-text text-transparent">Built to last.</span>
+                <span className="block text-[var(--cx-gold)]">Built to last.</span>
               </h1>
               <p className="cx-lead mt-8 max-w-2xl text-base md:text-lg">
                 Charismak Project Nigeria Limited is an Abuja-based construction company handling building construction, renovation, engineering, cost planning and project management from planning through completion.
@@ -218,10 +213,7 @@ export default async function HomePage() {
               {heroProject ? (
                 <Link href={`/projects/${heroProject.slug}`} className="mt-10 inline-flex items-center gap-3 border-l border-[var(--cx-gold)] pl-4 text-sm text-white/80 hover:text-white">
                   <span>
-                    <span className="cx-mono text-xs uppercase tracking-[0.2em] text-[var(--cx-gold)]">Featured</span>{" "}
-                    <strong className="text-white">{heroProject.title}</strong>
-                    <span className="mx-2 text-white/30">·</span>
-                    {heroProject.location}
+                    Featured project: <strong className="text-white">{heroProject.title}</strong>, {heroProject.location}
                   </span>
                   <ArrowRight className="h-4 w-4" />
                 </Link>
@@ -231,9 +223,8 @@ export default async function HomePage() {
             {sideSlides.length ? (
               <div className="w-full min-w-0">
                 <div className="mb-3 flex items-center justify-between">
-                  <p className="cx-mono flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-[var(--cx-gold)]">
-                    <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#2BB673] opacity-75 motion-reduce:animate-none" /><span className="relative inline-flex h-2 w-2 rounded-full bg-[#2BB673]" /></span>
-                    {siteSlides.length ? "From our sites" : "Project photos"}
+                  <p className="text-sm font-medium text-white/85">
+                    {siteSlides.length ? "Latest photos from our sites" : "Project photos"}
                   </p>
                   <Link href="/projects" className="text-xs text-white/70 hover:text-[var(--cx-gold-bright)]">All projects →</Link>
                 </div>
@@ -243,84 +234,20 @@ export default async function HomePage() {
               </div>
             ) : null}
           </div>
-
-          <div className="mt-12 grid gap-px overflow-hidden border border-white/10 bg-white/10 md:grid-cols-3">
-            {[
-              [ShieldCheck, "Quality supervision", "Workmanship and important details checked throughout construction."],
-              [ClipboardCheck, "Project coordination", "Scope, procurement, programme and site communication kept together."],
-              [Sparkles, "Practical delivery", "Solutions chosen for the way the project will be built, used and maintained."],
-            ].map(([Icon, title, text]) => {
-              const ItemIcon = Icon as typeof ShieldCheck;
-              return (
-                <div key={String(title)} className="grid grid-cols-[40px_1fr] gap-4 bg-[var(--cx-void)] p-6">
-                  <div className="grid h-10 w-10 place-items-center border border-[var(--cx-gold)]/40 text-[var(--cx-gold)]">
-                    <ItemIcon className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <h2 className="text-sm font-semibold">{String(title)}</h2>
-                    <p className="mt-2 text-xs leading-5 text-white/75">{String(text)}</p>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          <div className="mt-16 grid grid-cols-2 gap-8 border-t border-white/10 pt-8 md:grid-cols-4">
-            <Stat value={directProjects.length || "—"} label="Projects in portfolio" />
-            <Stat value={managedServices.length || "—"} label="Services offered" />
-            <Stat value="FCT" label="Abuja head office" />
-            <Stat value={<span className="text-[var(--cx-gold)]">24/7</span>} label="Online estimator & rates" />
-          </div>
         </div>
       </section>
-
-      {/* ===== CHARISMAK ONE ===== */}
-      <CxSection id="charismak-one">
-        <div className="grid gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
-          <a href="/charismak-one/charismak-one-flyer.pdf" target="_blank" rel="noreferrer" className="group relative block">
-            <Image
-              src="/charismak-one/charismak-one-flyer.jpg"
-              alt="Charismak One flyer: construction management app, call for beta testers, book a free demo"
-              width={1080}
-              height={1350}
-              sizes="(max-width: 1024px) 100vw, 40vw"
-              className="relative h-auto w-full border border-white/10 shadow-2xl transition duration-500 group-hover:-translate-y-1"
-            />
-          </a>
-          <div>
-            <Eyebrow>Charismak One</Eyebrow>
-            <h2 className="cx-title text-4xl md:text-6xl">Our construction management app is open for beta testers.</h2>
-            <p className="cx-lead mt-7 text-base">
-              BOQ, site progress, procurement, valuations and payments in one app, built by a working contractor in Abuja. Book a free demo and see how it works for your company.
-            </p>
-            <div className="mt-10 flex flex-wrap gap-3">
-              <a href="https://wa.me/2347066619598?text=Hello%2C%20I%20would%20like%20a%20demo%20of%20Charismak%20One." target="_blank" rel="noreferrer" className="cx-btn cx-btn-primary">
-                <MessageCircle className="h-4 w-4" /> WhatsApp +234 706 661 9598
-              </a>
-              <a href="mailto:info@charismakproject.com?subject=Charismak%20One%20demo" className="cx-btn cx-btn-ghost">
-                <Mail className="h-4 w-4" /> Email us
-              </a>
-              <a href="/charismak-one/charismak-one-flyer.pdf" target="_blank" rel="noreferrer" className="cx-btn cx-btn-ghost">
-                <FileDown className="h-4 w-4" /> Flyer (PDF)
-              </a>
-            </div>
-            <p className="cx-mono mt-6 text-xs text-white/65">info@charismakproject.com · charismakprojectnigltd@gmail.com</p>
-          </div>
-        </div>
-      </CxSection>
 
       {/* ===== SELECTED PROJECTS ===== */}
       <CxSection>
         <div>
           <div className="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div className="max-w-2xl">
-              <Eyebrow>Selected Projects</Eyebrow>
               <h2 className="cx-title text-4xl md:text-6xl">A selection of projects from our portfolio.</h2>
             </div>
             <Link href="/projects" className="cx-link">View Project Portfolio <ArrowRight className="h-4 w-4" /></Link>
           </div>
           <div className={`-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 sm:grid-cols-2 ${featuredProjects.length === 3 ? "xl:grid-cols-3" : "xl:grid-cols-4"}`}>
-            {featuredProjects.map((project, index) => (
+            {featuredProjects.map((project) => (
               <Link key={project.slug} href={`/projects/${project.slug}`} className="cx-card group w-[80%] shrink-0 snap-start overflow-hidden hover:-translate-y-1 sm:w-auto">
                 <div className="relative h-48 overflow-hidden bg-[var(--cx-panel)] sm:h-64">
                   <Image
@@ -330,7 +257,6 @@ export default async function HomePage() {
                     sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 25vw"
                     className="object-cover transition duration-700 group-hover:scale-105"
                   />
-                  <span className="cx-mono absolute right-4 top-4 rounded bg-[var(--cx-void)] px-2 py-1 text-xs text-white">{String(index + 1).padStart(2, "0")}</span>
                   <span className="absolute left-4 top-4 bg-[var(--cx-void)] px-3 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-white">
                     {project.engagementTag}
                   </span>
@@ -352,7 +278,6 @@ export default async function HomePage() {
       <CxSection alt>
         <div className="grid gap-14 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
           <div>
-            <Eyebrow>About Charismak</Eyebrow>
             <h2 className="cx-title max-w-xl text-4xl md:text-5xl">Construction experience with cost and project management built in.</h2>
             <p className="cx-lead mt-7 max-w-xl text-base">{overview}</p>
             <Link href="/about" className="cx-btn cx-btn-ghost mt-9">About Charismak <ArrowRight className="h-4 w-4" /></Link>
@@ -374,7 +299,6 @@ export default async function HomePage() {
         <div>
           <div className="mb-14 grid gap-8 lg:grid-cols-[1fr_0.9fr] lg:items-end">
             <div>
-              <Eyebrow>What We Do</Eyebrow>
               <h2 className="cx-title text-4xl md:text-6xl">Construction services from planning to handover.</h2>
             </div>
             <div>
@@ -383,14 +307,13 @@ export default async function HomePage() {
             </div>
           </div>
           <div className="grid grid-cols-2 gap-px overflow-hidden border border-white/10 bg-white/10 lg:grid-cols-4">
-            {managedServices.slice(0, 8).map((service, index) => {
+            {managedServices.slice(0, 8).map((service) => {
               const Icon = serviceIconMap[service.iconKey as keyof typeof serviceIconMap] || Building2;
               return (
                 <article key={service.id} className="group relative bg-[var(--cx-void)] p-4 transition hover:bg-[var(--cx-panel)] sm:p-7">
                   <span className="absolute inset-x-0 top-0 h-px origin-left scale-x-0 bg-[var(--cx-gold)] transition duration-500 group-hover:scale-x-100" />
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center">
                     <Icon className="h-6 w-6 text-[var(--cx-gold)]" />
-                    <span className="cx-mono text-xs text-white/60">{String(index + 1).padStart(2, "0")}</span>
                   </div>
                   <h3 className="mt-4 text-sm font-semibold text-white sm:mt-8 sm:text-base">{service.title}</h3>
                   <p className="mt-3 hidden text-sm leading-6 text-white/75 sm:block">{service.description}</p>
@@ -406,7 +329,6 @@ export default async function HomePage() {
         <div>
           <div className="grid gap-8 lg:grid-cols-[1fr_0.9fr] lg:items-end">
             <div>
-              <Eyebrow>Project Delivery</Eyebrow>
               <h2 className="cx-title text-4xl md:text-6xl">From the first brief to final handover.</h2>
             </div>
             <p className="cx-lead text-base">
@@ -442,7 +364,6 @@ export default async function HomePage() {
             />
           </div>
           <div className="flex flex-col justify-center bg-[var(--cx-deep)] p-8 md:p-14">
-            <Eyebrow>Plan Before You Build</Eyebrow>
             <h2 className="cx-title text-3xl md:text-5xl">Check your budget and current prices before you start.</h2>
             <p className="cx-lead mt-6 text-base">
               Use the estimator for an early cost range, then check the price catalogue for current material and supplier references.
@@ -455,59 +376,15 @@ export default async function HomePage() {
         </div>
       </CxSection>
 
-      {/* ===== CEO APP (small banner) ===== */}
-      <section id="ceo-app" className="bg-[var(--cx-void)] px-5 pb-20 md:px-8">
-        <div className="cx-card mx-auto grid max-w-5xl items-center gap-8 p-6 md:grid-cols-[1fr_220px] md:p-8">
-          <div>
-            <p className="cx-eyebrow">Also from Charismak · Free app</p>
-            <h3 className="mt-3 text-xl font-semibold leading-snug text-white md:text-2xl">CEO – Shop Manager for traders</h3>
-            <p className="mt-2 text-sm leading-6 text-white/78">
-              Record sales, stock, expenses and debts on your phone and see your real profit every day. At close of day CEO shows any
-              missing cash or stock. Works offline, in English, Pidgin, Yorùbá, Hausa and Igbo.
-            </p>
-            <ul className="mt-3 grid gap-1 text-xs text-white/75 sm:grid-cols-2">
-              <li>✔ Snap invoices and old records</li>
-              <li>✔ Barcode scanning</li>
-              <li>✔ WhatsApp debt reminders</li>
-              <li>✔ Stock summary and Excel reports</li>
-            </ul>
-            <div className="mt-5 flex flex-wrap gap-2">
-              <a href="https://ceo.charismakproject.com/download" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 bg-[#197447] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#1f8a55]">
-                <FileDown className="h-4 w-4" />
-                Download (Android)
-              </a>
-              <a href="https://ceo.charismakproject.com" target="_blank" rel="noreferrer" className="inline-flex items-center border border-white/20 px-4 py-2.5 text-xs font-bold text-white hover:bg-white hover:text-[var(--cx-void)]">
-                Learn more
-              </a>
-            </div>
-          </div>
-          <a href="https://ceo.charismakproject.com" target="_blank" rel="noreferrer" aria-label="CEO – Shop Manager app" className="mx-auto block w-[200px]">
-            <div className="rounded-[28px] border border-white/15 bg-[#111] p-2 shadow-xl">
-              <div className="rounded-[22px] bg-white p-3 text-[#1C1917]">
-                <div className="mb-2 text-xs font-extrabold">Good evening, Boss 👋</div>
-                <div className="rounded-xl bg-gradient-to-br from-[#0F7A3D] to-[#084A25] p-3 text-white">
-                  <div className="text-[11px] opacity-90">Today&apos;s sales</div>
-                  <div className="text-xl font-black">₦48,500</div>
-                  <div className="text-[11px] opacity-90">Profit ₦12,300</div>
-                </div>
-                <div className="my-2 grid grid-cols-4 gap-1 text-center text-sm">
-                  {["🧾", "📒", "💸", "📊"].map((i) => (
-                    <div key={i} className="rounded-lg bg-[#F3F6F4] py-1">{i}</div>
-                  ))}
-                </div>
-                {[
-                  ["💵 3 Star, 1 Malt", "+₦3,700"],
-                  ["📲 2 Indomie", "+₦21,000"],
-                ].map(([x, y]) => (
-                  <div key={x} className="mt-1 flex justify-between rounded-md bg-[#F3F6F4] px-2 py-1 text-[11px]">
-                    <span>{x}</span>
-                    <b className="text-[#15803D]">{y}</b>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </a>
-        </div>
+      {/* ===== SOFTWARE (kept as a quiet link so the apps stay reachable) ===== */}
+      <section className="bg-[var(--cx-void)] px-5 pb-16 md:px-8">
+        <p className="mx-auto max-w-7xl text-sm leading-7 text-white/70">
+          We also build software for contractors and traders:{" "}
+          <a href="/charismak-one/charismak-one-flyer.pdf" target="_blank" rel="noreferrer" className="text-white underline underline-offset-4 hover:text-[var(--cx-gold-bright)]">Charismak One</a>{" "}
+          for running construction projects, and{" "}
+          <a href="https://ceo.charismakproject.com" target="_blank" rel="noreferrer" className="text-white underline underline-offset-4 hover:text-[var(--cx-gold-bright)]">CEO Shop Manager</a>{" "}
+          for shops.
+        </p>
       </section>
 
     </main>
