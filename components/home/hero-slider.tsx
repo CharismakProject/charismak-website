@@ -31,7 +31,7 @@ const MAX_VIDEO_MS = 45000;
  * pictures; captions sit on the solid band below. Opens on a random project's
  * main picture each visit (picked in the browser, so cached pages still vary).
  */
-export default function HeroSlider({ slides, className = "h-[52vh] min-h-[300px] md:h-[68vh]", randomStart = true, ariaLabel = "Charismak project photos" }: { slides: HeroSlide[]; className?: string; randomStart?: boolean; ariaLabel?: string }) {
+export default function HeroSlider({ slides, className = "h-[52vh] min-h-[300px] md:h-[68vh]", randomStart = true, alwaysCover = false, ariaLabel = "Charismak project photos" }: { slides: HeroSlide[]; className?: string; randomStart?: boolean; alwaysCover?: boolean; ariaLabel?: string }) {
   const count = slides.length;
   const [active, setActive] = useState(0);
   const [ready, setReady] = useState(!randomStart);
@@ -118,7 +118,7 @@ export default function HeroSlider({ slides, className = "h-[52vh] min-h-[300px]
           const on = ready && index === active;
           const near = index === active || index === (active + 1) % count;
           // Header (randomStart) always fills the frame; the side slider shows upright media whole.
-          const whole = !randomStart && portrait[item.id];
+          const whole = !randomStart && !alwaysCover && portrait[item.id];
           const fit = whole ? "object-contain" : "object-cover";
           return (
             <div key={item.id} aria-hidden={!on} className={`absolute inset-0 transition-[opacity,transform] duration-[1100ms] ease-out ${on ? "z-10 opacity-100" : "z-0 opacity-0"}`}>
@@ -148,7 +148,7 @@ export default function HeroSlider({ slides, className = "h-[52vh] min-h-[300px]
                   alt={item.alt || `${item.projectTitle}: ${item.title}`}
                   fill
                   sizes="100vw"
-                  quality={88}
+                  quality={85}
                   priority={index === 0}
                   loading={index === 0 || near ? "eager" : "lazy"}
                   onLoad={(e) => { const img = e.currentTarget; if (img.naturalHeight > img.naturalWidth * 1.05) setPortrait((p) => ({ ...p, [item.id]: true })); }}

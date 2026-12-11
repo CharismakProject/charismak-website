@@ -46,7 +46,7 @@ export default function HeaderPictureView({ pictures }: { pictures: HeaderPictur
             fill
             priority
             sizes="100vw"
-            quality={88}
+            quality={85}
             className="cx-header-in object-cover"
           />
         ) : null}
