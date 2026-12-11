@@ -19,7 +19,6 @@ import { company } from "./site-data";
 import { CxSection } from "@/components/ui/cx";
 import ProjectStatusBadge from "@/components/projects/project-status-badge";
 import HeroSlider, { type HeroSlide } from "@/components/home/hero-slider";
-import HeaderPictureView, { type HeaderPicture } from "@/components/home/header-picture";
 import { selectSliderPictures } from "@/lib/content/site-pictures";
 import { createSeoMetadata } from "@/lib/seo";
 import {
@@ -141,25 +140,29 @@ export default async function HomePage() {
   const companySlugs = new Set(directProjects.map((project) => project.slug));
   const projectBySlug = new Map(directProjects.map((project) => [project.slug, project]));
   const sliderPictures = selectSliderPictures(sitePictures, companySlugs);
-  // Header slider: every Charismak project's main picture (one opens the slider at random
-  // on each visit), then admin-published site photos and videos.
-  // Header: one still picture per visit, cycling through every photo of every public
-  // project, Charismak and MD professional experience alike (tagged as on the projects
-  // page), taken in turn from each project so refreshes vary.
-  const photoLists = projects.filter((project) => project.showOnProjectsPage !== false).map((project) => ({
-    project,
-    images: [...new Set([...(project.heroImages || []), project.cover, ...(project.images || [])].filter(Boolean) as string[])],
-  }));
-  // Spread each project's photos evenly through the cycle (photo i of n sits at (i + 0.5) / n),
-  // so a project with many photos doesn't fill several refreshes in a row.
-  const headerPictures: HeaderPicture[] = photoLists
-    .flatMap(({ project, images }, p) => images.map((image, i) => ({
-      key: (i + 0.5) / images.length + p * 1e-6,
-      picture: { image, alt: `${project.title}, ${project.location}`, tag: project.publicCategory === "MD Professional Experience" ? "MD Professional Experience" : "Charismak Project", projectTitle: project.title, location: project.location, href: `/projects/${project.slug}` },
-    })))
-    .sort((x, y) => x.key - y.key)
-    .map(({ picture }) => picture);
-  if (!headerPictures.length) headerPictures.push({ image: heroImage, alt: "Charismak construction project", tag: "Charismak Project", projectTitle: "Charismak Project", location: "Abuja", href: "/projects" });
+  // Header slider: only each public project's cover and hero pictures (Charismak projects first).
+  // The first slide is rendered on the server, so a picture shows as soon as the page arrives.
+  const publicProjects = projects.filter((project) => project.showOnProjectsPage !== false);
+  const headerProjects = [
+    ...featuredProjects,
+    ...directProjects.filter((project) => !featuredProjects.includes(project)),
+    ...publicProjects.filter((project) => !directProjects.includes(project)),
+  ];
+  const seenHeader = new Set<string>();
+  const headerSlides: HeroSlide[] = headerProjects.flatMap((project) =>
+    [project.cover, ...(project.heroImages || [])]
+      .filter((image): image is string => Boolean(image) && !seenHeader.has(image as string) && Boolean(seenHeader.add(image as string)))
+      .map((image, i) => ({
+        id: `header-${project.slug}-${i}`,
+        image,
+        alt: `${project.title}, ${project.location}`,
+        projectTitle: project.title,
+        location: project.location,
+        title: project.publicCategory === "MD Professional Experience" ? "MD professional experience" : "Charismak project",
+        href: `/projects/${project.slug}`,
+      })),
+  );
+  if (!headerSlides.length) headerSlides.push({ id: "header-fallback", image: heroImage, alt: "Charismak construction project", projectTitle: "Charismak Project", location: "Abuja", title: "Charismak project", href: "/projects" });
   const siteSlides: HeroSlide[] = sliderPictures.map((picture) => {
     const project = projectBySlug.get(picture.projectSlug);
     return {
@@ -174,27 +177,28 @@ export default async function HomePage() {
       href: `/projects/${picture.projectSlug}`,
     };
   });
-  // Side slider: site photos and videos (falls back to other project photos until site media is published).
-  const sideSlides: HeroSlide[] = siteSlides.length
-    ? siteSlides
-    : directProjects
-        .flatMap((project) => [...(project.heroImages || []).slice(1), ...(project.images || [])].slice(0, 2).map((image, i) => ({
-          id: `side-${project.slug}-${i}`,
-          image,
-          alt: project.title,
-          projectTitle: project.title,
-          location: project.location,
-          title: "Project photo",
-          href: `/projects/${project.slug}`,
-        })))
-        .slice(0, 8);
+  // Side slider: site photos and videos, then each Charismak project's gallery pictures.
+  const gallerySlides: HeroSlide[] = directProjects.flatMap((project) =>
+    (project.images || [])
+      .filter((image) => image && image !== project.cover && !(project.heroImages || []).includes(image))
+      .map((image, i) => ({
+        id: `gallery-${project.slug}-${i}`,
+        image,
+        alt: project.title,
+        projectTitle: project.title,
+        location: project.location,
+        title: "Project gallery",
+        href: `/projects/${project.slug}`,
+      })),
+  );
+  const sideSlides: HeroSlide[] = [...siteSlides, ...gallerySlides].slice(0, 24);
 
   return (
     <main className="cx-page overflow-hidden pt-20">
       {/* ===== HERO ===== */}
       <section className="relative overflow-hidden bg-[var(--cx-void)] text-white">
         {/* Header: one large still project picture, a different one on each visit; no overlay. */}
-        <HeaderPictureView pictures={headerPictures} />
+        <HeroSlider slides={headerSlides} randomStart={false} alwaysCover ariaLabel="Charismak project pictures" />
 
         <div className="relative mx-auto flex max-w-7xl flex-col justify-between px-5 pb-10 pt-12 md:px-8 md:pt-16">
           <div className="grid items-center gap-12 lg:grid-cols-[1fr_0.9fr]">
@@ -224,7 +228,7 @@ export default async function HomePage() {
               <div className="w-full min-w-0">
                 <div className="mb-3 flex items-center justify-between">
                   <p className="text-sm font-medium text-white/85">
-                    {siteSlides.length ? "Latest photos from our sites" : "Project photos"}
+                    Site photos and project gallery
                   </p>
                   <Link href="/projects" className="text-xs text-white/70 hover:text-[var(--cx-gold-bright)]">All projects →</Link>
                 </div>
