@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { COMPANY_PHONE_E164 } from "@/lib/company-phone";
 
 export const SITE_URL = "https://www.charismakproject.com";
 export const SITE_NAME = "Charismak Project Nigeria Limited";
@@ -73,7 +74,7 @@ export const organizationJsonLd = {
   description:
     "Nigerian construction company providing building construction, civil engineering, renovation, steel fabrication, project management, technical consultancy, facility maintenance and architectural finishing services.",
   email: "info@charismakproject.com",
-  telephone: "+2347066619598",
+  telephone: COMPANY_PHONE_E164,
   address: {
     "@type": "PostalAddress",
     streetAddress: "Sankuru Close, off El-Amin Street",
@@ -98,7 +99,7 @@ export const organizationJsonLd = {
   contactPoint: {
     "@type": "ContactPoint",
     contactType: "customer service",
-    telephone: "+2347066619598",
+    telephone: COMPANY_PHONE_E164,
     email: "info@charismakproject.com",
     areaServed: "NG",
     availableLanguage: ["English"],

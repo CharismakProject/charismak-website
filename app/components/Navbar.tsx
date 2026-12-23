@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ChevronDown, Menu, Phone, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { company } from "../site-data";
+import { COMPANY_WHATSAPP_DIGITS } from "@/lib/company-phone";
 
 const navItems = [
   { label: "About", href: "/about" },
@@ -40,7 +41,7 @@ export default function Navbar() {
   }, [toolsOpen]);
 
   const whatsappLink =
-    "https://wa.me/2347066619598?text=Hello%20Charismak%20Project%2C%20I%20would%20like%20to%20discuss%20a%20construction%20project.";
+    `https://wa.me/${COMPANY_WHATSAPP_DIGITS}?text=Hello%20Charismak%20Project%2C%20I%20would%20like%20to%20discuss%20a%20construction%20project.`;
 
   return (
     <>

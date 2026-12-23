@@ -1,6 +1,7 @@
 import { imageDataUrl } from "@/lib/projects/estimate-pdf";
 
 import type { RateBankItem, RateCalculation, RateCostLine } from "./defaults";
+import { COMPANY_PHONE } from "@/lib/company-phone";
 
 const naira = (value: number) => `NGN ${Math.round(value).toLocaleString("en-NG")}`;
 const qty = (value: number) => (Math.abs(value) >= 100 ? value.toLocaleString("en-NG", { maximumFractionDigits: 2 }) : Number(value.toFixed(4)).toString());
@@ -61,7 +62,7 @@ export async function downloadRatePdf({
   doc.setFont("helvetica", "normal");
   doc.setFontSize(7);
   doc.setTextColor(...grey);
-  doc.text("RC No. 1982890 | www.charismakproject.com | info@charismakproject.com | +234 706 661 9598", margin, 29);
+  doc.text(`RC No. 1982890 | www.charismakproject.com | info@charismakproject.com | ${COMPANY_PHONE}`, margin, 29);
   y = 35;
 
   doc.setFillColor(...navy);

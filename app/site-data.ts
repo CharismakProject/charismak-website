@@ -1,4 +1,5 @@
 import type { LucideIcon } from "lucide-react";
+import { COMPANY_PHONE } from "@/lib/company-phone";
 import {
   BadgeCheck,
   Building2,
@@ -42,7 +43,7 @@ export const company = {
     "account@charismakproject.com",
     "secretary@charismakproject.com",
   ],
-  phones: ["+234 706 661 9598"],
+  phones: [COMPANY_PHONE],
   addresses: ["Sankuru Close, off El-Amin Street, Maitama, Abuja"],
   about:
     "Charismak Project Nigeria Limited is a registered Nigerian construction company providing building construction, civil engineering, renovation, steel fabrication, project management, technical consultancy, facility maintenance and architectural finishing services.",
