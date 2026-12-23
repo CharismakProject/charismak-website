@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
 import { company } from "../site-data";
 import { loadWebsiteContent } from "@/lib/content/website-cms";
+import { COMPANY_WHATSAPP_DIGITS } from "@/lib/company-phone";
 
 const textValue = (value: unknown, fallback: string) => {
   if (typeof value === "string") return value || fallback;
@@ -19,7 +20,7 @@ export default async function Footer() {
   const email = textValue(byKey.get("company.email"), company.email);
   const phone = textValue(byKey.get("company.phone"), company.phones[0]);
   const address = textValue(byKey.get("company.address"), company.addresses[0]);
-  const whatsappDigits = phone.replace(/\D/g, "") || "2347066619598";
+  const whatsappDigits = phone.replace(/\D/g, "") || COMPANY_WHATSAPP_DIGITS;
   const whatsappLink = `https://wa.me/${whatsappDigits}?text=Hello%20Charismak%20Project%2C%20I%20would%20like%20to%20discuss%20a%20construction%20project.`;
 
   return (

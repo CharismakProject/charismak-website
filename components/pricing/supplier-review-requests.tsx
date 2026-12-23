@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { CheckCircle2, Clock3, Loader2, Mail, MessageCircle, RefreshCw, ShieldCheck, X } from "lucide-react";
 
 import type { SupplierProfile } from "@/lib/platform/supplier-profiles";
+import { COMPANY_PHONE_E164 } from "@/lib/company-phone";
 import {
   getSupplierReviewWorkspace,
   markSupplierUpdating,
@@ -93,7 +94,7 @@ export default function SupplierReviewRequests({ profile, onUpdateMyself }: { pr
       const proposalSummary = String(result.proposalSummary || "Exact proposed change recorded.");
       if (channel === "whatsapp") {
         const code = String(result.code || "");
-        const adminNumber = String(result.adminWhatsApp || "+2347066619598").replace(/\D/g, "").replace(/^0/, "234");
+        const adminNumber = String(result.adminWhatsApp || COMPANY_PHONE_E164).replace(/\D/g, "").replace(/^0/, "234");
         const text = [
           "CHARISMAK EXACT PRICE CHANGE AUTHORISATION",
           `Supplier: ${profile.businessName} (${profile.supplierCode})`,

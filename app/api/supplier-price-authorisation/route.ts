@@ -1,9 +1,10 @@
 import nodemailer from "nodemailer";
 import { NextResponse } from "next/server";
+import { COMPANY_PHONE_E164 } from "@/lib/company-phone";
 
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim() || "https://mxjtxcajzopjahzqwwvf.supabase.co";
 const SUPABASE_KEY = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY?.trim() || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim() || "sb_publishable_JizsG-ZyFofYCPFCqBTvNQ_Q98ba5Iq";
-const ADMIN_WHATSAPP = (process.env.NEXT_PUBLIC_COMPANY_WHATSAPP || "+2347066619598").trim();
+const ADMIN_WHATSAPP = (process.env.NEXT_PUBLIC_COMPANY_WHATSAPP || COMPANY_PHONE_E164).trim();
 
 async function invoke(body: Record<string, unknown>) {
   const response = await fetch(`${SUPABASE_URL}/functions/v1/supplier-review-authorisation`, {

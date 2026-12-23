@@ -4,6 +4,7 @@ import { useState } from "react";
 import { ArrowRight, KeyRound, Loader2, MessageCircle, Store, UserPlus } from "lucide-react";
 
 import SupplierCategoryPicker from "@/components/pricing/supplier-category-picker";
+import { COMPANY_WHATSAPP_DIGITS } from "@/lib/company-phone";
 import {
   createSupplierProfile,
   recoverSupplierProfile,
@@ -21,7 +22,7 @@ const supportWhatsApp = (businessName: string, phone: string) => {
     businessName.trim() ? `Business: ${businessName.trim()}` : "",
     phone.trim() ? `Registered phone: ${phone.trim()}` : "",
   ].filter(Boolean).join("\n");
-  return `https://wa.me/2347066619598?text=${encodeURIComponent(message)}`;
+  return `https://wa.me/${COMPANY_WHATSAPP_DIGITS}?text=${encodeURIComponent(message)}`;
 };
 
 export default function SupplierAccountAccess({ onReady, onGuest }: Props) {

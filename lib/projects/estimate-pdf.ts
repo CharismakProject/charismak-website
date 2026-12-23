@@ -1,4 +1,5 @@
 import type { EstimateInput, EstimateResult } from "./public-estimate-engine-v2";
+import { COMPANY_PHONE } from "@/lib/company-phone";
 import {
   buildCashFlow,
   categoryLabels,
@@ -219,7 +220,7 @@ export async function downloadEstimateBoqPdf({
   doc.setFontSize(7);
   doc.setTextColor(...grey);
   doc.setFont("helvetica", "normal");
-  doc.text("RC No. 1982890 | www.charismakproject.com | info@charismakproject.com | +234 706 661 9598", margin, 29);
+  doc.text(`RC No. 1982890 | www.charismakproject.com | info@charismakproject.com | ${COMPANY_PHONE}`, margin, 29);
   y = 36;
 
   doc.setFillColor(...navy);
@@ -415,7 +416,7 @@ export async function downloadMaterialSchedulePdf(input: MaterialScheduleInput, 
   doc.setFontSize(7);
   doc.setTextColor(...grey);
   doc.setFont("helvetica", "normal");
-  doc.text("RC No. 1982890 | www.charismakproject.com | info@charismakproject.com | +234 706 661 9598", margin, 29);
+  doc.text(`RC No. 1982890 | www.charismakproject.com | info@charismakproject.com | ${COMPANY_PHONE}`, margin, 29);
   y = 36;
 
   doc.setFillColor(...navy);
