@@ -59,13 +59,13 @@ export default function ThemeManager() {
   }
 
   if (auth === "checking") return <div className="grid min-h-[40vh] place-items-center"><Loader2 className="h-7 w-7 animate-spin text-white/60" /></div>;
-  if (auth === "forbidden") return <section className="mx-auto max-w-lg px-5 py-20 text-center"><h1 className="text-2xl font-semibold text-white">Administrator access only</h1><p className="mt-3 text-sm text-white/60">Sign in on the Control Centre with an approved admin email, then come back to this page.</p></section>;
+  if (auth === "forbidden") return <section className="cx-flip mx-auto max-w-lg px-5 py-20 text-center"><h1 className="text-2xl font-semibold text-white">Administrator access only</h1><p className="mt-3 text-sm text-white/60">Sign in on the Control Centre with an approved admin email, then come back to this page.</p></section>;
 
   const changed = THEME_FIELDS.some((f) => colors[f.key] !== saved[f.key]);
-  const previewVars = Object.fromEntries(THEME_FIELDS.map((f) => [f.cssVar, colors[f.key]])) as React.CSSProperties;
+  const previewVars = Object.fromEntries(THEME_FIELDS.map((f) => [f.cssVar, colors[f.key]]).concat([["--color-white", colors.ink]])) as React.CSSProperties;
 
   return (
-    <section className="mx-auto max-w-7xl px-4 py-10 md:px-8">
+    <section className="cx-flip mx-auto max-w-7xl px-4 py-10 md:px-8">
       <p className="cx-eyebrow">Admin · Appearance</p>
       <h1 className="cx-title mt-4 text-3xl md:text-5xl">Website colours</h1>
       <p className="cx-lead mt-3 max-w-2xl text-sm">Change the main colours of the website. Pick a ready-made style or set each colour yourself, check the preview, then save. The Estimator, Rate Bank, Prices and Marketplace keep their own colours.</p>
@@ -86,7 +86,7 @@ export default function ThemeManager() {
               <input type="color" value={colors[f.key]} onChange={(e) => set(f.key, e.target.value)} className="h-12 w-14 shrink-0 cursor-pointer border border-white/20 bg-transparent" aria-label={f.label} />
               <span className="flex-1">
                 <span className="block text-sm font-semibold text-white">{f.label}</span>
-                <span className="block text-xs text-white/50">{f.hint}</span>
+                <span className="block text-xs text-white/70">{f.hint}</span>
               </span>
               <input value={drafts[f.key] ?? colors[f.key]} onChange={(e) => set(f.key, e.target.value.trim())} maxLength={7} className="w-28 border px-3 py-2 font-mono text-sm uppercase" aria-label={`${f.label} hex code`} />
             </label>
@@ -96,8 +96,8 @@ export default function ThemeManager() {
             <button type="button" disabled={busy || !changed} onClick={() => { setColors(saved); setDrafts({}); }} className="cx-btn cx-btn-ghost disabled:opacity-40">Undo changes</button>
             <button type="button" disabled={busy} onClick={() => { if (confirm("Reset the website to the original Charismak colours?")) void save(DEFAULT_THEME); }} className="cx-btn cx-btn-ghost"><RotateCcw className="h-4 w-4" /> Reset to default</button>
           </div>
-          {message ? <p className="flex items-center gap-2 text-sm text-emerald-300"><Check className="h-4 w-4" /> {message}</p> : null}
-          {error ? <p className="text-sm text-red-300">{error}</p> : null}
+          {message ? <p className="flex items-center gap-2 text-sm text-emerald-600"><Check className="h-4 w-4" /> {message}</p> : null}
+          {error ? <p className="text-sm text-red-600">{error}</p> : null}
         </div>
 
         {/* Live preview using the chosen colours */}

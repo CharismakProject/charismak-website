@@ -61,7 +61,7 @@ export default function EstimatorPage() {
           </div>
 
           <div className="mt-14 grid gap-px overflow-hidden border border-white/12 bg-white/10 shadow-[0_32px_90px_rgba(0,0,0,0.28)] md:grid-cols-3">
-            <article className="bg-[#0B2944] p-7 md:p-8">
+            <article className="bg-[var(--cx-void)] p-7 md:p-8">
               <span className="grid h-12 w-12 place-items-center bg-[#C8A45D] text-[#071E33]">
                 <Gauge className="h-6 w-6" />
               </span>
@@ -75,7 +75,7 @@ export default function EstimatorPage() {
               </a>
             </article>
 
-            <article className="bg-[#071E33] p-7 md:p-8">
+            <article className="bg-[var(--cx-void)] p-7 md:p-8">
               <span className="grid h-12 w-12 place-items-center border border-[#C8A45D]/40 bg-[#C8A45D]/10 text-[#F2B544]">
                 <Layers3 className="h-6 w-6" />
               </span>
@@ -89,7 +89,7 @@ export default function EstimatorPage() {
               </Link>
             </article>
 
-            <article className="bg-[#0B2944] p-7 md:p-8">
+            <article className="bg-[var(--cx-void)] p-7 md:p-8">
               <span className="grid h-12 w-12 place-items-center border border-[#C8A45D]/40 bg-[#C8A45D]/10 text-[#F2B544]">
                 <PackageCheck className="h-6 w-6" />
               </span>
