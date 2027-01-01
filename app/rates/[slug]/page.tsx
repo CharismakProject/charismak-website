@@ -63,7 +63,7 @@ export default async function RateDetailPage({
         : "bg-[#FFF1EA] text-[#8B1E00]";
 
   return (
-    <main className="min-h-screen bg-[#04121F] pt-20">
+    <main className="cx-flip min-h-screen bg-[var(--cx-void)] pt-20">
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", path: "/" },

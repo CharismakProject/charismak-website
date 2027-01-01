@@ -18,7 +18,9 @@ import {
 import { company } from "./site-data";
 import { CxSection } from "@/components/ui/cx";
 import ProjectStatusBadge from "@/components/projects/project-status-badge";
+import { FestiveGreeting } from "@/components/festive/festive";
 import HeroSlider, { type HeroSlide } from "@/components/home/hero-slider";
+import { isFestive } from "@/lib/festive";
 import { selectSliderPictures } from "@/lib/content/site-pictures";
 import { createSeoMetadata } from "@/lib/seo";
 import {
@@ -194,11 +196,12 @@ export default async function HomePage() {
   const sideSlides: HeroSlide[] = [...siteSlides, ...gallerySlides].slice(0, 24);
 
   return (
-    <main className="cx-page overflow-hidden pt-20">
+    <main className="cx-page cx-flip overflow-hidden pt-20">
       {/* ===== HERO ===== */}
       <section className="relative overflow-hidden bg-[var(--cx-void)] text-white">
         {/* Header: one large still project picture, a different one on each visit; no overlay. */}
         <HeroSlider slides={headerSlides} randomStart={false} alwaysCover ariaLabel="Charismak project pictures" />
+        <FestiveGreeting initial={isFestive()} />
 
         <div className="relative mx-auto flex max-w-7xl flex-col justify-between px-5 pb-10 pt-12 md:px-8 md:pt-16">
           <div className="grid items-center gap-12 lg:grid-cols-[1fr_0.9fr]">
@@ -269,7 +272,7 @@ export default async function HomePage() {
                   <p className="cx-mono text-xs uppercase tracking-[0.2em] text-[var(--cx-gold)]">{project.role}</p>
                   <h3 className="mt-3 text-lg font-semibold leading-snug text-white">{project.title}</h3>
                   <p className="mt-2 text-xs text-white/75">{project.location}</p>
-                  <div className="mt-4"><ProjectStatusBadge status={project.status} tone="dark" /></div>
+                  <div className="mt-4"><ProjectStatusBadge status={project.status} /></div>
                   <div className="cx-link mt-6 text-xs">View Project <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" /></div>
                 </div>
               </Link>
@@ -289,7 +292,7 @@ export default async function HomePage() {
           <div className="grid grid-cols-2 gap-px overflow-hidden border border-white/10 bg-white/10">
             {strengths.map(({ title, text, icon: Icon }) => (
               <article key={title} className="bg-[var(--cx-deep)] p-4 transition hover:bg-[var(--cx-panel)] sm:p-8">
-                <Icon className="h-6 w-6 text-[var(--cx-gold)]" />
+                <Icon className="h-6 w-6 text-[#1F6FB2]" />
                 <h3 className="mt-4 text-sm font-semibold text-white sm:mt-8 sm:text-base">{title}</h3>
                 <p className="mt-2 text-xs leading-5 text-white/75 sm:mt-3 sm:text-sm sm:leading-6">{text}</p>
               </article>
@@ -317,7 +320,7 @@ export default async function HomePage() {
                 <article key={service.id} className="group relative bg-[var(--cx-void)] p-4 transition hover:bg-[var(--cx-panel)] sm:p-7">
                   <span className="absolute inset-x-0 top-0 h-px origin-left scale-x-0 bg-[var(--cx-gold)] transition duration-500 group-hover:scale-x-100" />
                   <div className="flex items-center">
-                    <Icon className="h-6 w-6 text-[var(--cx-gold)]" />
+                    <Icon className="h-6 w-6 text-[#1F6FB2]" />
                   </div>
                   <h3 className="mt-4 text-sm font-semibold text-white sm:mt-8 sm:text-base">{service.title}</h3>
                   <p className="mt-3 hidden text-sm leading-6 text-white/75 sm:block">{service.description}</p>

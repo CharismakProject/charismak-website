@@ -468,19 +468,19 @@ export default function SpacePlanner() {
   };
 
   const toolBtn = (id: Tool, label: string, Icon: typeof Square) => (
-    <button key={id} type="button" onClick={() => { setTool(id); setDraftStart(null); setCursor(null); }} aria-pressed={tool === id} className={`${btn} ${tool === id ? "bg-[var(--cx-gold)] text-[#0A1A2F]" : "bg-white/5 text-white hover:bg-white/10"}`}><Icon className="h-4 w-4" />{label}</button>
+    <button key={id} type="button" onClick={() => { setTool(id); setDraftStart(null); setCursor(null); }} aria-pressed={tool === id} className={`${btn} ${tool === id ? "bg-[var(--cx-gold)] text-[var(--cx-void)]" : "bg-white/5 text-white hover:bg-white/10"}`}><Icon className="h-4 w-4" />{label}</button>
   );
 
   const priceField = (own: number | null | undefined, market: number | null, onChange: (v: number | null) => void, perNote?: string) => (
     <div>
       <label className="text-xs font-bold text-white/80">Price (₦)</label>
       <input className={field} inputMode="numeric" placeholder={market !== null ? `Market: ${market.toLocaleString("en-NG")}` : "Enter your price"} value={own ?? ""} onChange={(e) => { const v = e.target.value.replace(/[^0-9]/g, ""); onChange(v ? Number(v) : null); }} />
-      <p className="mt-1 text-[11px] text-white/60">{own !== undefined && own !== null ? "Your price" : market !== null ? `Using market price${perNote ? ` (${perNote})` : ""}. Type to use your own.` : "No market price for this item — enter your own."}</p>
+      <p className="mt-1 text-[11px] text-white/70">{own !== undefined && own !== null ? "Your price" : market !== null ? `Using market price${perNote ? ` (${perNote})` : ""}. Type to use your own.` : "No market price for this item — enter your own."}</p>
     </div>
   );
 
   return (
-    <main className="min-h-screen bg-[var(--cx-void)] pt-20 text-white">
+    <main className="cx-flip min-h-screen bg-[var(--cx-void)] pt-20 text-white">
       <div className="mx-auto max-w-[1500px] px-3 pb-6 md:px-6">
         <div className="flex flex-wrap items-center justify-between gap-3 py-4">
           <div>
@@ -488,7 +488,7 @@ export default function SpacePlanner() {
             <h1 className="text-2xl font-semibold md:text-3xl">Space Planner</h1>
           </div>
           <nav className="flex flex-wrap gap-1 rounded-xl bg-white/5 p-1" aria-label="Steps">
-            {STEPS.map((s) => <button key={s.id} type="button" onClick={() => goto(s.id)} aria-current={step === s.id ? "step" : undefined} className={`rounded-lg px-3 py-2 text-xs font-bold md:text-sm ${step === s.id ? "bg-[var(--cx-gold)] text-[#0A1A2F]" : "text-white/75 hover:bg-white/10"}`}>{s.label}</button>)}
+            {STEPS.map((s) => <button key={s.id} type="button" onClick={() => goto(s.id)} aria-current={step === s.id ? "step" : undefined} className={`rounded-lg px-3 py-2 text-xs font-bold md:text-sm ${step === s.id ? "bg-[var(--cx-gold)] text-[var(--cx-void)]" : "text-white/75 hover:bg-white/10"}`}>{s.label}</button>)}
           </nav>
         </div>
         {message ? <p className="mb-3 rounded-lg border border-[var(--cx-gold)]/40 bg-[var(--cx-gold)]/10 px-3 py-2 text-sm text-white">{message}</p> : null}
@@ -503,7 +503,7 @@ export default function SpacePlanner() {
         {step === "start" ? (
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--cx-gold)]/40 bg-[var(--cx-gold)]/10 p-4">
             <p className="text-sm"><b>New here?</b> Open a finished example — a kitchen in a 2-bedroom apartment in Mpape — and see how it works.</p>
-            <button type="button" onClick={loadExample} className={`${btn} bg-[var(--cx-gold)] text-[#0A1A2F]`}><Lightbulb className="h-4 w-4" />Load example</button>
+            <button type="button" onClick={loadExample} className={`${btn} bg-[var(--cx-gold)] text-[var(--cx-void)]`}><Lightbulb className="h-4 w-4" />Load example</button>
           </div>
         ) : null}
         {step === "start" ? (
@@ -512,7 +512,7 @@ export default function SpacePlanner() {
               <FileUp className="h-7 w-7 text-[var(--cx-gold)]" />
               <h2 className="mt-3 text-xl font-semibold">Upload a plan</h2>
               <p className="mt-2 text-sm text-white/75">A PDF, photo or screenshot of your floor plan. Next you set its scale using one known dimension, then trace the walls over it.</p>
-              <label className={`${btn} mt-5 cursor-pointer bg-[var(--cx-gold)] text-[#0A1A2F]`}>
+              <label className={`${btn} mt-5 cursor-pointer bg-[var(--cx-gold)] text-[var(--cx-void)]`}>
                 <FileUp className="h-4 w-4" />{busy ? "Reading…" : "Choose plan file"}
                 <input type="file" accept=".pdf,image/png,image/jpeg,image/webp" className="sr-only" onChange={(e) => void onUpload(e.target.files?.[0])} />
               </label>
@@ -521,14 +521,14 @@ export default function SpacePlanner() {
               <Square className="h-7 w-7 text-[var(--cx-gold)]" />
               <h2 className="mt-3 text-xl font-semibold">Start with a room size</h2>
               <p className="mt-2 text-sm text-white/75">No plan? Pick a shape and type the overall size in millimetres. You can add more rooms and join them in the next step.</p>
-              <div className="mt-4 flex flex-wrap gap-1">{SHAPES.map((sh) => <button key={sh} type="button" onClick={() => setRoom({ ...room, shape: sh })} aria-pressed={room.shape === sh} className={`rounded-full px-3 py-1 text-xs font-bold ${room.shape === sh ? "bg-white text-[#0A1A2F]" : "bg-white/5 text-white/80"}`}>{SHAPE_LABEL[sh]}</button>)}</div>
+              <div className="mt-4 flex flex-wrap gap-1">{SHAPES.map((sh) => <button key={sh} type="button" onClick={() => setRoom({ ...room, shape: sh })} aria-pressed={room.shape === sh} className={`rounded-full px-3 py-1 text-xs font-bold ${room.shape === sh ? "bg-[var(--cx-text)] text-[var(--cx-void)]" : "bg-white/5 text-white/80"}`}>{SHAPE_LABEL[sh]}</button>)}</div>
               <div className="mt-3 grid grid-cols-3 gap-2">
                 <label className="text-xs font-bold text-white/80">Width<input className={field} inputMode="numeric" value={room.w} onChange={(e) => setRoom({ ...room, w: e.target.value })} /></label>
                 <label className="text-xs font-bold text-white/80">Length<input className={field} inputMode="numeric" value={room.l} onChange={(e) => setRoom({ ...room, l: e.target.value })} /></label>
                 <label className="text-xs font-bold text-white/80">Height<input className={field} inputMode="numeric" value={plan.height} onChange={(e) => setPlan({ ...plan, height: Number(e.target.value.replace(/\D/g, "")) || 0 })} /></label>
               </div>
               <div className="mt-5 flex flex-wrap gap-2">
-                <button type="button" onClick={startRoom} className={`${btn} bg-[var(--cx-gold)] text-[#0A1A2F]`}>Draw the room</button>
+                <button type="button" onClick={startRoom} className={`${btn} bg-[var(--cx-gold)] text-[var(--cx-void)]`}>Draw the room</button>
                 <button type="button" onClick={() => { setStep("build"); setTool("wall"); setMessage("Tap where a wall starts, then tap where it ends. Keep tapping to continue; press Done when finished."); }} className={`${btn} bg-white/5 text-white hover:bg-white/10`}>Blank canvas</button>
               </div>
             </div>
@@ -546,7 +546,7 @@ export default function SpacePlanner() {
             <p className="text-sm text-white/80">Find a line on your plan with a dimension written on it. Tap both ends, type that dimension, then press Apply. You can also skip this and draw to typed sizes.</p>
             <div className="mt-2 flex flex-wrap items-center gap-2">
               <input aria-label="Real length in millimetres" inputMode="numeric" placeholder="Length in mm, e.g. 3000" value={calibLength} onChange={(e) => setCalibLength(e.target.value.replace(/\D/g, ""))} className="w-48 rounded-lg bg-white px-3 py-2 text-sm text-[#0A1A2F] outline-none" />
-              <button type="button" onClick={applyScale} disabled={calib.length !== 2 || !calibLength} className={`${btn} bg-[var(--cx-gold)] text-[#0A1A2F]`}>Apply scale</button>
+              <button type="button" onClick={applyScale} disabled={calib.length !== 2 || !calibLength} className={`${btn} bg-[var(--cx-gold)] text-[var(--cx-void)]`}>Apply scale</button>
               <button type="button" onClick={() => setCalib([])} className={`${btn} bg-white/10`}>Clear points</button>
               <button type="button" onClick={() => { setStep("build"); setTool("wall"); }} className={`${btn} bg-white/5 text-white/80`}>Skip</button>
             </div>
@@ -556,15 +556,15 @@ export default function SpacePlanner() {
           <div className="mb-3 rounded-2xl border border-[var(--cx-gold)]/40 bg-[var(--cx-panel)] p-3 md:p-4">
             <div className="flex flex-wrap gap-1.5">
               {steps.map((x, i) => (
-                <span key={x.id} className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold ${x === current ? "bg-[var(--cx-gold)] text-[#0A1A2F]" : x.done ? "bg-white/10 text-white" : "bg-white/5 text-white/50"}`}>{x.done ? <Check className="h-3 w-3" /> : `${i + 1}.`} {x.label}</span>
+                <span key={x.id} className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold ${x === current ? "bg-[var(--cx-gold)] text-[var(--cx-void)]" : x.done ? "bg-white/10 text-white" : "bg-white/5 text-white/65"}`}>{x.done ? <Check className="h-3 w-3" /> : `${i + 1}.`} {x.label}</span>
               ))}
             </div>
             <p className="mt-2 text-sm font-semibold">Next: {current.label}</p>
             <p className="text-sm text-white/80">{current.hint}</p>
             <div className="mt-2 flex flex-wrap gap-2">
-              {current.tools.map(([label, t]) => <button key={label} type="button" onClick={() => { setTool(t); setDraftStart(null); setArcEnd(null); setCursor(null); }} className={`${btn} ${tool === t ? "bg-[var(--cx-gold)] text-[#0A1A2F]" : "bg-white/10"}`}>{label}</button>)}
+              {current.tools.map(([label, t]) => <button key={label} type="button" onClick={() => { setTool(t); setDraftStart(null); setArcEnd(null); setCursor(null); }} className={`${btn} ${tool === t ? "bg-[var(--cx-gold)] text-[var(--cx-void)]" : "bg-white/10"}`}>{label}</button>)}
               {current.id === "items" ? <button type="button" onClick={() => document.getElementById("items-card")?.scrollIntoView({ behavior: "smooth", block: "center" })} className={`${btn} bg-white/10`}>Show items</button> : null}
-              {current.id === "report" || current.id === "rooms" ? <button type="button" onClick={() => goto("report")} className={`${btn} ${current.id === "report" ? "bg-[var(--cx-gold)] text-[#0A1A2F]" : "bg-white/5 text-white/80"}`}><FileText className="h-4 w-4" />{current.id === "report" ? "See report" : "Skip to report"}</button> : null}
+              {current.id === "report" || current.id === "rooms" ? <button type="button" onClick={() => goto("report")} className={`${btn} ${current.id === "report" ? "bg-[var(--cx-gold)] text-[var(--cx-void)]" : "bg-white/5 text-white/80"}`}><FileText className="h-4 w-4" />{current.id === "report" ? "See report" : "Skip to report"}</button> : null}
             </div>
           </div>
         ) : null}
@@ -581,7 +581,7 @@ export default function SpacePlanner() {
                     {toolBtn("door", "Door", DoorOpen)}
                     {toolBtn("window", "Window", AppWindow)}
                     {toolBtn("section", "Section line", Scissors)}
-                    {tool === "wall" || (tool === "arc" && !arcEnd) ? <button type="button" onClick={() => setOrtho((o) => !o)} aria-pressed={ortho} title="Ortho: keep walls straight (off = 15° steps)" className={`${btn} ${ortho ? "bg-white/20 text-white" : "bg-white/5 text-white/60"}`}>Ortho {ortho ? "on" : "off"}</button> : null}
+                    {tool === "wall" || (tool === "arc" && !arcEnd) ? <button type="button" onClick={() => setOrtho((o) => !o)} aria-pressed={ortho} title="Ortho: keep walls straight (off = 15° steps)" className={`${btn} ${ortho ? "bg-white/20 text-white" : "bg-white/5 text-white/70"}`}>Ortho {ortho ? "on" : "off"}</button> : null}
                     {(tool === "wall" || tool === "arc") && draftStart ? (
                       <>
                         <label className="flex items-center gap-1 rounded-lg bg-white/10 px-2 text-xs font-bold">{tool === "arc" ? (arcEnd ? "Radius" : "Chord") : "Length"}
@@ -633,7 +633,7 @@ export default function SpacePlanner() {
                   </ol>
                   <label className="mt-3 block text-xs font-bold text-white/80">Real length (mm)<input className={field} inputMode="numeric" placeholder="e.g. 3000" value={calibLength} onChange={(e) => setCalibLength(e.target.value.replace(/\D/g, ""))} /></label>
                   <div className="mt-3 flex gap-2">
-                    <button type="button" onClick={applyScale} className={`${btn} flex-1 bg-[var(--cx-gold)] text-[#0A1A2F]`}>Apply scale</button>
+                    <button type="button" onClick={applyScale} className={`${btn} flex-1 bg-[var(--cx-gold)] text-[var(--cx-void)]`}>Apply scale</button>
                     <button type="button" onClick={() => setCalib([])} className={`${btn} bg-white/5`}>Clear</button>
                   </div>
                   {plan.backdrop ? <label className="mt-4 block text-xs font-bold text-white/80">Plan visibility<input type="range" min={0.15} max={1} step={0.05} value={plan.backdrop.opacity} onChange={(e) => setPlan({ ...plan, backdrop: { ...plan.backdrop!, opacity: Number(e.target.value) } })} className="w-full" /></label> : null}
@@ -653,7 +653,7 @@ export default function SpacePlanner() {
                     <div className="space-y-3">
                       <h2 className="font-semibold">Room · {selRoom.area.toFixed(1)} m²</h2>
                       <label className="block text-xs font-bold text-white/80">Name<input className={field} value={selRoom.name} onChange={(e) => renameRoom(e.target.value)} /></label>
-                      <p className="text-[11px] text-white/60">Rooms are found automatically from closed walls. Move or add walls to change a room; its area updates by itself.</p>
+                      <p className="text-[11px] text-white/70">Rooms are found automatically from closed walls. Move or add walls to change a room; its area updates by itself.</p>
                     </div>
                   ) : null}
                   {selWall ? (
@@ -702,7 +702,7 @@ export default function SpacePlanner() {
                           </select>
                         </label>
                       ) : null}
-                      <label className="block text-xs font-bold text-white/80">Specification<textarea rows={3} className={field} placeholder={defaultSpec(selItem)} value={selItem.spec ?? ""} onChange={(e) => setPlan((pl) => ({ ...pl, items: pl.items.map((i) => (i.id === selItem.id ? { ...i, spec: e.target.value } : i)) }))} /><span className="text-[11px] font-normal text-white/60">Leave empty to use the suggested wording.</span></label>
+                      <label className="block text-xs font-bold text-white/80">Specification<textarea rows={3} className={field} placeholder={defaultSpec(selItem)} value={selItem.spec ?? ""} onChange={(e) => setPlan((pl) => ({ ...pl, items: pl.items.map((i) => (i.id === selItem.id ? { ...i, spec: e.target.value } : i)) }))} /><span className="text-[11px] font-normal text-white/70">Leave empty to use the suggested wording.</span></label>
                       {priceField(selItem.price, marketPrice(catalogItem(selItem.type)?.priceId)?.rate ?? null, (v) => commit((pl) => ({ ...pl, items: pl.items.map((i) => (i.id === selItem.id ? { ...i, price: v } : i)) })))}
                       <button type="button" onClick={rotateSelected} className={`${btn} w-full bg-white/5`}><RotateCw className="h-4 w-4" />Turn 90°</button>
                     </div>
@@ -737,11 +737,11 @@ export default function SpacePlanner() {
                 <div id="items-card" className="rounded-2xl border border-white/10 bg-[var(--cx-panel)] p-4">
                   <h2 className="font-semibold">Add items</h2>
                   <p className="mt-1 text-xs text-white/65">Pick an item, then tap the plan to place it. Drag to move; select to resize, turn or price it.</p>
-                  <div className="mt-3 flex flex-wrap gap-1">{CATEGORIES.map((c) => <button key={c} type="button" onClick={() => setCategory(c)} className={`rounded-full px-3 py-1 text-xs font-bold ${category === c ? "bg-white text-[#0A1A2F]" : "bg-white/5 text-white/80"}`}>{c}</button>)}</div>
+                  <div className="mt-3 flex flex-wrap gap-1">{CATEGORIES.map((c) => <button key={c} type="button" onClick={() => setCategory(c)} className={`rounded-full px-3 py-1 text-xs font-bold ${category === c ? "bg-[var(--cx-text)] text-[var(--cx-void)]" : "bg-white/5 text-white/80"}`}>{c}</button>)}</div>
                   <div className="mt-3 grid grid-cols-2 gap-2">
                     {CATALOG.filter((c) => c.category === category).map((c) => (
                       <button key={c.type} type="button" onClick={() => { setTool(`item:${c.type}`); setMessage(`Tap the plan to place: ${c.name}`); }} aria-pressed={tool === `item:${c.type}`} className={`rounded-lg border px-2 py-2 text-left text-xs font-bold ${tool === `item:${c.type}` ? "border-[var(--cx-gold)] bg-[var(--cx-gold)]/15" : "border-white/10 bg-white/5 hover:bg-white/10"}`}>
-                        {c.name}<span className="block text-[10px] font-normal text-white/60">{c.point ? "point" : `${c.w} × ${c.d}`}{marketPrice(c.priceId) ? " · market price" : ""}</span>
+                        {c.name}<span className="block text-[10px] font-normal text-white/70">{c.point ? "point" : `${c.w} × ${c.d}`}{marketPrice(c.priceId) ? " · market price" : ""}</span>
                       </button>
                     ))}
                   </div>
@@ -753,7 +753,7 @@ export default function SpacePlanner() {
                   <label className="block text-xs font-bold text-white/80">Project name<input className={field} value={plan.title} onChange={(e) => setPlan({ ...plan, title: e.target.value })} /></label>
                   <p className="mt-3 text-white/75">{rooms.length ? `${rooms.length} room${rooms.length > 1 ? "s" : ""} · ` : ""}{plan.walls.length} walls · {plan.openings.length} doors/windows · {plan.items.length} items{area ? ` · ${area.toFixed(1)} m²` : ""}</p>
                   <p className="mt-1 font-bold text-[var(--cx-gold)]">Estimated: {naira(sched.total)}{sched.unpriced ? ` (+${sched.unpriced} unpriced)` : ""}</p>
-                  <button type="button" onClick={() => goto("report")} className={`${btn} mt-3 w-full bg-[var(--cx-gold)] text-[#0A1A2F]`}><FileText className="h-4 w-4" />See report</button>
+                  <button type="button" onClick={() => goto("report")} className={`${btn} mt-3 w-full bg-[var(--cx-gold)] text-[var(--cx-void)]`}><FileText className="h-4 w-4" />See report</button>
                 </div>
               ) : null}
             </aside>
@@ -763,7 +763,7 @@ export default function SpacePlanner() {
         {step === "report" ? (
           <section className="space-y-4">
             <div className="flex flex-wrap gap-2">
-              <button type="button" onClick={() => void downloadPdf()} disabled={busy} className={`${btn} bg-[var(--cx-gold)] text-[#0A1A2F]`}><Download className="h-4 w-4" />{busy ? "Working…" : "Download PDF"}</button>
+              <button type="button" onClick={() => void downloadPdf()} disabled={busy} className={`${btn} bg-[var(--cx-gold)] text-[var(--cx-void)]`}><Download className="h-4 w-4" />{busy ? "Working…" : "Download PDF"}</button>
               <button type="button" onClick={() => void downloadPng()} disabled={busy} className={`${btn} bg-white/5`}><ImageIcon className="h-4 w-4" />Plan picture (PNG)</button>
               <button type="button" onClick={() => goto("build")} className={`${btn} bg-white/5`}>Back to build</button>
             </div>

@@ -23,26 +23,35 @@
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; background: #ffffff; }
 body { margin: 0; background: var(--background); color: var(--foreground); font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif; text-rendering: optimizeLegibility; }
-::selection { background: #c8a45d; color: #071e33; }
+::selection { background: var(--cx-gold); color: #fff; }
 main h1, main h2, main h3, footer h2, footer h3 { letter-spacing: -0.025em; }
 main h1, main h2 { text-wrap-style: balance; }
 main p { text-wrap-style: pretty; } /* style only: keeps Tailwind truncate (nowrap) working */
 button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
 button, a { transition-property: color, background-color, border-color, opacity, transform, box-shadow; transition-duration: 180ms; transition-timing-function: ease; }
 
-/* Legacy brand colours are mapped into the new site system while older functional components are progressively rebuilt. */
-[class*="bg-[#A82B05]"], [class*="bg-[#C8320A]"] { background-color: #0d3b66 !important; }
-[class*="bg-[#8B1E00]"] { background-color: #c8a45d !important; color: #071e33 !important; }
-[class*="bg-[#081B36]"] { background-color: #071e33 !important; }
-[class*="bg-[#10233A]"] { background-color: #0d3b66 !important; }
-[class*="text-[#A82B05]"], [class*="text-[#8B1E00]"], [class*="text-[#C8320A]"], [class*="text-[#175FC4]"] { color: #0d3b66 !important; }
-[class*="text-[#081B36]"] { color: #071e33 !important; }
-[class*="text-[#E7B34B]"] { color: #c8a45d !important; }
-[class*="border-[#A82B05]"], [class*="border-[#8B1E00]"], [class*="border-[#C8320A]"] { border-color: #c8a45d !important; }
-[class*="hover:bg-[#A82B05]"]:hover, [class*="hover:bg-[#8B1E00]"]:hover, [class*="hover:bg-[#C8320A]"]:hover { background-color: #c8a45d !important; color: #071e33 !important; }
-[class*="hover:text-[#A82B05]"]:hover, [class*="hover:text-[#8B1E00]"]:hover, [class*="hover:text-[#C8320A]"]:hover { color: #c8a45d !important; }
-[class*="hover:border-[#A82B05]"]:hover, [class*="hover:border-[#8B1E00]"]:hover { border-color: #c8a45d !important; }
-[class*="bg-[#F5F7FA]"], [class*="bg-[#F5F8FB]"] { background-color: #f7f8fa !important; }
+/* Dark themes only (see lib/theme.ts). Legacy brand colours are mapped into the new site system while older functional components are progressively rebuilt. */
+:where([data-cx-tone="dark"]) [class*="bg-[#A82B05]"], :where([data-cx-tone="dark"]) [class*="bg-[#C8320A]"] { background-color: #0d3b66 !important; }
+:where([data-cx-tone="dark"]) [class*="bg-[#8B1E00]"] { background-color: #c8a45d !important; color: #071e33 !important; }
+:where([data-cx-tone="dark"]) [class*="bg-[#081B36]"] { background-color: #071e33 !important; }
+:where([data-cx-tone="dark"]) [class*="bg-[#10233A]"] { background-color: #0d3b66 !important; }
+:where([data-cx-tone="dark"]) [class*="text-[#A82B05]"], :where([data-cx-tone="dark"]) [class*="text-[#8B1E00]"], :where([data-cx-tone="dark"]) [class*="text-[#C8320A]"], :where([data-cx-tone="dark"]) [class*="text-[#175FC4]"] { color: #0d3b66 !important; }
+:where([data-cx-tone="dark"]) [class*="text-[#081B36]"] { color: #071e33 !important; }
+:where([data-cx-tone="dark"]) [class*="text-[#E7B34B]"] { color: #c8a45d !important; }
+:where([data-cx-tone="dark"]) [class*="border-[#A82B05]"], :where([data-cx-tone="dark"]) [class*="border-[#8B1E00]"], :where([data-cx-tone="dark"]) [class*="border-[#C8320A]"] { border-color: #c8a45d !important; }
+:where([data-cx-tone="dark"]) [class*="hover:bg-[#A82B05]"]:hover, :where([data-cx-tone="dark"]) [class*="hover:bg-[#8B1E00]"]:hover, :where([data-cx-tone="dark"]) [class*="hover:bg-[#C8320A]"]:hover { background-color: #c8a45d !important; color: #071e33 !important; }
+:where([data-cx-tone="dark"]) [class*="hover:text-[#A82B05]"]:hover, :where([data-cx-tone="dark"]) [class*="hover:text-[#8B1E00]"]:hover, :where([data-cx-tone="dark"]) [class*="hover:text-[#C8320A]"]:hover { color: #c8a45d !important; }
+:where([data-cx-tone="dark"]) [class*="hover:border-[#A82B05]"]:hover, :where([data-cx-tone="dark"]) [class*="hover:border-[#8B1E00]"]:hover { border-color: #c8a45d !important; }
+:where([data-cx-tone="dark"]) [class*="bg-[#F5F7FA]"], :where([data-cx-tone="dark"]) [class*="bg-[#F5F8FB]"] { background-color: #f7f8fa !important; }
+
+/* White theme (default): the older gold accents become Charismak red on light surfaces and pale blue on navy ones. */
+:where([data-cx-tone="light"]) :is([class~="text-[#C8A45D]"], [class~="text-[#C09543]"], [class~="text-[#A77B28]"]) { color: var(--cx-gold) !important; }
+:where([data-cx-tone="light"]) :is([class~="text-[#F2B544]"], [class~="text-[#E7B34B]"], [class~="text-[#E8C77F]"]) { color: var(--cx-sky) !important; }
+:where([data-cx-tone="light"]) :is([class~="bg-[#C8A45D]"], [class~="bg-[#F2B544]"], [class~="bg-[#E7B34B]"], [class~="bg-[#E8C77F]"]) { background-color: var(--cx-gold) !important; color: #fff !important; }
+:where([data-cx-tone="light"]) :is([class~="bg-[#C8A45D]"], [class~="bg-[#F2B544]"], [class~="bg-[#E7B34B]"]) * { color: inherit !important; }
+:where([data-cx-tone="light"]) :is([class~="hover:bg-[#C8A45D]"], [class~="hover:bg-[#F2B544]"], [class~="hover:bg-[#E8C77F]"], [class~="hover:bg-[#E7B34B]"]):hover { background-color: var(--cx-gold-bright) !important; color: #fff !important; }
+:where([data-cx-tone="light"]) :is([class~="border-[#C8A45D]"], [class~="border-[#F2B544]"], [class~="border-[#C8A45D]/35"], [class~="hover:border-[#C8A45D]"]:hover, [class~="hover:border-[#F2B544]"]:hover) { border-color: color-mix(in srgb, var(--cx-gold) 60%, transparent) !important; }
+:where([data-cx-tone="light"]) :is([class~="hover:text-[#C8A45D]"]:hover) { color: var(--cx-gold) !important; }
 
 main h1.font-black, main h2.font-black { font-weight: 650 !important; letter-spacing: -0.045em !important; }
 
@@ -102,18 +111,50 @@ main article[class*="border-[#0D3B66]/10"]:hover { border-color: rgba(13, 59, 10
   [data-estimator-app] .estimator-mobile-nav { gap: 0; padding-left: 0.25rem; padding-right: 0.25rem; }
 }
 
-/* ===== Charismak "CX" design system: dark, technical, premium (rolled out page by page) ===== */
+/* ===== Charismak "CX" design system: white with the logo's blue and red. Colours can be changed in Admin → Website Colours. ===== */
 :root {
-  --cx-void: #0A1A2F;      /* page background: rich Charismak navy (from the logo) */
-  --cx-deep: #0F2440;      /* section background */
-  --cx-panel: #16304F;     /* raised panel */
-  --cx-line: rgba(255, 255, 255, 0.12);
-  --cx-line-strong: rgba(255, 255, 255, 0.22);
-  --cx-text: #F4F7FA;
-  --cx-muted: rgba(244, 247, 250, 0.82);
-  --cx-gold: #E3B95F;
-  --cx-gold-bright: #F5CF7A;
+  --cx-void: #FFFFFF;      /* page background */
+  --cx-deep: #F3F7FB;      /* section background: faint blue */
+  --cx-panel: #E4EDF6;     /* raised panel */
+  --cx-gold: #B3230C;      /* accent: Charismak red (name kept from the earlier gold theme) */
+  --cx-gold-bright: #7A1A05; /* accent hover: the logo's dark red */
+  --cx-text: #0D3352;      /* the logo's blue */
+  --cx-muted: color-mix(in srgb, var(--cx-text) 82%, transparent);
+  --cx-line: color-mix(in srgb, var(--cx-text) 14%, transparent);
+  --cx-line-strong: color-mix(in srgb, var(--cx-text) 30%, transparent);
+  --cx-sky: #A9CBEB;       /* accent text on navy blocks */
 }
+/* Text, borders and tints written as "white" follow the theme's text colour inside these areas,
+   so they read correctly on white as well as on the dark presets. */
+.cx-flip, [data-cx-tone="light"] main > section[class~="bg-[#071E33]"]:not(:has(> img)), [data-cx-tone="light"] article > header[class~="bg-[#071E33]"], [data-cx-tone="light"] main :is(section, div)[class*="#04121F)"], [data-cx-tone="light"] main div[class~="bg-[#04121F]"] { --color-white: var(--cx-text); }
+.cx-flip .bg-white, [data-cx-tone="light"] main :is(section[class*="#04121F)"], div[class~="bg-[#04121F]"]) .bg-white { background-color: #fff; }
+/* Blocks that stay dark or coloured keep real white text. */
+.cx-flip :is([class~="bg-[#0D3352]"], [class~="bg-[#0A1A2F]/85"]),
+[data-cx-tone="light"] main :is([class~="bg-[#0D3B66]"], [class~="bg-[#0A2A49]"], [class~="bg-[#081B36]"], [class~="bg-[#197447]"], [class~="bg-[#04121F]/80"], [class~="bg-[#04121F]/95"]),
+[data-cx-tone="light"] main > section :is(div, a, button, span, aside)[class~="bg-[#071E33]"], [data-cx-tone="light"] main :is(div, a, button, span, article)[class~="bg-[#071E33]"] { --color-white: #fff; }
+/* White theme: plain navy bands and panels become pale blue with navy text. Photo headers keep their dark overlay. */
+[data-cx-tone="light"] main > section[class~="bg-[#071E33]"]:not(:has(> img)), [data-cx-tone="light"] article > header[class~="bg-[#071E33]"], [data-cx-tone="light"] main :is(section, div)[class*="#04121F)"], [data-cx-tone="light"] main div[class~="bg-[#04121F]"] { background: var(--cx-deep); }
+[data-cx-tone="light"] main > section[class~="bg-[#071E33]"]:first-child { border-bottom: 3px solid var(--cx-gold); }
+[data-cx-tone="light"] main > section[class~="bg-[#071E33]"]:not(:has(> img)) > [class*="radial-gradient"], [data-cx-tone="light"] article > header[class~="bg-[#071E33]"] > [class*="radial-gradient"] { display: none; }
+[data-cx-tone="light"] :is(.cx-flip, main > section[class~="bg-[#071E33]"]:not(:has(> img)), article > header[class~="bg-[#071E33]"], main :is(section, div)[class*="#04121F)"], main div[class~="bg-[#04121F]"]) { --cx-sky: var(--cx-gold); }
+[data-cx-tone="light"] main :is([class~="bg-[#0D3B66]"], [class~="bg-[#0A2A49]"], [class~="bg-[#081B36]"], [class~="bg-[#071E33]"]:not(section, header)) { --cx-sky: #A9CBEB; }
+[data-cx-tone="light"] :is([class~="text-[#9BE7C4]"]) { color: #197447; }
+[data-cx-tone="light"] :is([class~="text-[#F7D58C]"]) { color: #8A5A00; }
+[data-cx-tone="light"] :is([class~="bg-[#0E3B2E]"]) { background-color: #E7F6EE; }
+[data-cx-tone="light"] :is([class~="bg-[#3A2A0B]"]) { background-color: #FFF4D8; }
+/* A gradient, because these fields set their tint with Tailwind's "!important" form. */
+[data-cx-tone="light"] main :is(section[class*="#04121F)"], div[class~="bg-[#04121F]"]) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select), [data-cx-tone="light"] main.cx-flip :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea) { background-image: linear-gradient(#fff, #fff); }
+[data-cx-tone="light"] :is(.cx-flip, main section[class*="#04121F)"], main div[class~="bg-[#04121F]"]) select option { background-color: #fff; color: #0D3352; }
+[data-cx-tone="light"] main [class*="rgba(4,18,31,0.9)"] { background: #fff; box-shadow: none; }
+[data-cx-tone="light"] main div[class~="bg-[#04121F]"] [class~="bg-black/20"] { background-color: color-mix(in srgb, var(--cx-text) 5%, transparent); }
+/* Captions over a darkened photo inside a flipped band. */
+[data-cx-tone="light"] main > section [class*="bg-gradient-to-t"] ~ * { --color-white: #fff; --cx-sky: #A9CBEB; }
+/* Remaining navy blocks use the logo's blue. */
+[data-cx-tone="light"] main :is(div, a, button, span, aside, article)[class~="bg-[#071E33]"], [data-cx-tone="light"] main > :not(section) section[class~="bg-[#071E33]"], [data-cx-tone="light"] main [class~="bg-[#081B36]"] { background-color: #0D3352; }
+/* The footer stays in the logo's blue. */
+[data-cx-tone="light"] .cx-footer { --cx-void: #0D3352; --cx-text: #FFFFFF; --cx-gold: var(--cx-sky); --color-white: #fff; }
+[data-cx-tone="light"] .cx-footer .cx-btn-primary { background: #B3230C; color: #fff; }
+[data-cx-tone="light"] .cx-footer .cx-btn-primary:hover { background: #7A1A05; }
 .cx-page { background: var(--cx-void); color: var(--cx-text); }
 .cx-page ::selection { background: var(--cx-gold); color: var(--cx-void); }
 .cx-section { position: relative; padding: 4rem 1.25rem; }
@@ -123,24 +164,24 @@ main article[class*="border-[#0D3B66]/10"]:hover { border-color: rgba(13, 59, 10
 .cx-grid-bg {
   background-image:
     radial-gradient(ellipse 60% 50% at 80% 0%, color-mix(in srgb, var(--cx-gold) 8%, transparent), transparent 70%),
-    radial-gradient(ellipse 50% 60% at 0% 100%, rgba(13, 59, 102, 0.35), transparent 70%),
-    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    radial-gradient(ellipse 50% 60% at 0% 100%, rgba(13, 59, 102, 0.08), transparent 70%),
+    linear-gradient(color-mix(in srgb, var(--cx-text) 4%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--cx-text) 4%, transparent) 1px, transparent 1px);
   background-size: auto, auto, 56px 56px, 56px 56px;
 }
 .cx-eyebrow { font-family: var(--font-geist-mono), ui-monospace, monospace; font-size: 14px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--cx-gold); }
 .cx-eyebrow::before { content: ""; display: inline-block; width: 28px; height: 1px; background: currentColor; vertical-align: middle; margin-right: 12px; opacity: .8; }
-.cx-title { font-weight: 600; letter-spacing: -0.045em; line-height: 1.02; color: #fff; }
+.cx-title { font-weight: 600; letter-spacing: -0.045em; line-height: 1.02; color: var(--cx-text); }
 .cx-lead { color: var(--cx-muted); line-height: 1.85; }
 .cx-mono { font-family: var(--font-geist-mono), ui-monospace, monospace; }
-.cx-card { background: linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.015)); border: 1px solid var(--cx-line); backdrop-filter: blur(14px); transition: border-color .3s ease, transform .3s ease, background .3s ease; }
+.cx-card { background: color-mix(in srgb, var(--cx-text) 2%, var(--cx-void)); border: 1px solid var(--cx-line); backdrop-filter: blur(14px); transition: border-color .3s ease, transform .3s ease, background .3s ease; }
 .cx-card:hover { border-color: color-mix(in srgb, var(--cx-gold) 45%, transparent); }
 .cx-btn { display: inline-flex; align-items: center; gap: .6rem; padding: 1rem 1.6rem; font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
 .cx-btn-primary { background: var(--cx-gold); color: var(--cx-void); }
 .cx-btn-primary:hover { background: var(--cx-gold-bright); }
-.cx-btn-ghost { border: 1px solid var(--cx-line-strong); color: #fff; background: rgba(255,255,255,0.03); }
-.cx-btn-ghost:hover { border-color: #fff; background: #fff; color: var(--cx-void); }
-.cx-link { display: inline-flex; align-items: center; gap: .5rem; font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #fff; }
+.cx-btn-ghost { border: 1px solid var(--cx-line-strong); color: var(--cx-text); background: color-mix(in srgb, var(--cx-text) 3%, transparent); }
+.cx-btn-ghost:hover { border-color: var(--cx-text); background: var(--cx-text); color: var(--cx-void); }
+.cx-link { display: inline-flex; align-items: center; gap: .5rem; font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--cx-text); }
 .cx-link:hover { color: var(--cx-gold-bright); }
 .cx-hairline { height: 1px; background: linear-gradient(90deg, transparent, var(--cx-line-strong), transparent); }
 /* Gentle fade-up as sections scroll into view (modern browsers; others simply show the content). */
@@ -154,54 +195,54 @@ main article[class*="border-[#0D3B66]/10"]:hover { border-color: rgba(13, 59, 10
 .cx-scroll-cue { animation: cx-scroll-cue 2.2s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .cx-scroll-cue { animation: none; } }
 
-/* ===== CX dark skin: switches the site's existing light colours to the dark design on pages that opt in (class="cx-skin"). ===== */
-.cx-skin { background: var(--cx-void) !important; color: var(--cx-text); }
-.cx-skin h1, .cx-skin h2 { letter-spacing: -0.04em; }
+/* ===== CX dark skin: switches the site's existing light colours to the dark design on pages that opt in (class="cx-skin"), only while a dark colour preset is saved. ===== */
+:where([data-cx-tone="dark"]) .cx-skin { background: var(--cx-void) !important; color: var(--cx-text); }
+:where([data-cx-tone="dark"]) .cx-skin h1, :where([data-cx-tone="dark"]) .cx-skin h2 { letter-spacing: -0.04em; }
 /* Surfaces */
-.cx-skin :not(img)[class~="bg-white"], .cx-skin [class~="bg-white/95"], .cx-skin [class~="bg-white/90"] { background-color: rgba(255,255,255,0.035) !important; }
-.cx-skin [class~="bg-[#F7F8FA]"], .cx-skin [class~="bg-[#F5F7FA]"], .cx-skin [class~="bg-[#F8FAFC]"], .cx-skin [class~="bg-[#F4F7FA]"], .cx-skin [class~="bg-[#F6F8FA]"], .cx-skin [class~="bg-[#EEF2F6]"], .cx-skin [class~="bg-[#F5F8FB]"], .cx-skin [class~="bg-[#F3F6F4]"] { background-color: var(--cx-deep) !important; }
-.cx-skin [class~="bg-[#FFF9ED]"] { background-color: color-mix(in srgb, var(--cx-gold) 8%, transparent) !important; }
-.cx-skin [class~="bg-[#FFF4F1]"] { background-color: rgba(220,80,60,0.10) !important; }
-.cx-skin [class~="bg-[#EAF2FF]"] { background-color: rgba(80,140,255,0.10) !important; }
-.cx-skin [class~="bg-[#071E33]"], .cx-skin [class~="bg-[#081B36]"], .cx-skin [class~="bg-[#0A2A49]"] { background-color: var(--cx-panel) !important; }
+:where([data-cx-tone="dark"]) .cx-skin :not(img)[class~="bg-white"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-white/95"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-white/90"] { background-color: rgba(255,255,255,0.035) !important; }
+:where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#F7F8FA]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#F5F7FA]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#F8FAFC]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#F4F7FA]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#F6F8FA]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#EEF2F6]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#F5F8FB]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#F3F6F4]"] { background-color: var(--cx-deep) !important; }
+:where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#FFF9ED]"] { background-color: color-mix(in srgb, var(--cx-gold) 8%, transparent) !important; }
+:where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#FFF4F1]"] { background-color: rgba(220,80,60,0.10) !important; }
+:where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#EAF2FF]"] { background-color: rgba(80,140,255,0.10) !important; }
+:where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#071E33]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#081B36]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#0A2A49]"] { background-color: var(--cx-panel) !important; }
 /* Text */
-.cx-skin [class~="text-[#071E33]"], .cx-skin [class~="text-[#151B22]"], .cx-skin [class~="text-[#081B36]"], .cx-skin [class~="text-[#0B2942]"] { color: #fff !important; }
-.cx-skin [class~="text-[#0D3B66]"], .cx-skin [class~="text-[#175FC4]"] { color: #9CC3EA !important; }
-.cx-skin [class~="text-[#3A4653]"], .cx-skin [class~="text-[#617286]"], .cx-skin [class~="text-[#526579]"], .cx-skin [class~="text-[#556475]"], .cx-skin [class~="text-[#6B7D90]"], .cx-skin [class~="text-[#7A8B9E]"], .cx-skin [class~="text-[#3A4653]/70"], .cx-skin [class~="text-[#3A4653]/65"] { color: var(--cx-muted) !important; }
-.cx-skin [class~="text-[#C8A45D]"], .cx-skin [class~="text-[#E7B34B]"] { color: var(--cx-gold) !important; }
-.cx-skin [class~="text-[#A82B05]"], .cx-skin [class~="text-[#8B1E00]"], .cx-skin [class~="text-[#C8320A]"] { color: #F2C879 !important; }
+:where([data-cx-tone="dark"]) .cx-skin [class~="text-[#071E33]"], :where([data-cx-tone="dark"]) .cx-skin [class~="text-[#151B22]"], :where([data-cx-tone="dark"]) .cx-skin [class~="text-[#081B36]"], :where([data-cx-tone="dark"]) .cx-skin [class~="text-[#0B2942]"] { color: #fff !important; }
+:where([data-cx-tone="dark"]) .cx-skin [class~="text-[#0D3B66]"], :where([data-cx-tone="dark"]) .cx-skin [class~="text-[#175FC4]"] { color: #9CC3EA !important; }
+:where([data-cx-tone="dark"]) .cx-skin [class~="text-[#3A4653]"], :where([data-cx-tone="dark"]) .cx-skin [class~="text-[#617286]"], :where([data-cx-tone="dark"]) .cx-skin [class~="text-[#526579]"], :where([data-cx-tone="dark"]) .cx-skin [class~="text-[#556475]"], :where([data-cx-tone="dark"]) .cx-skin [class~="text-[#6B7D90]"], :where([data-cx-tone="dark"]) .cx-skin [class~="text-[#7A8B9E]"], :where([data-cx-tone="dark"]) .cx-skin [class~="text-[#3A4653]/70"], :where([data-cx-tone="dark"]) .cx-skin [class~="text-[#3A4653]/65"] { color: var(--cx-muted) !important; }
+:where([data-cx-tone="dark"]) .cx-skin [class~="text-[#C8A45D]"], :where([data-cx-tone="dark"]) .cx-skin [class~="text-[#E7B34B]"] { color: var(--cx-gold) !important; }
+:where([data-cx-tone="dark"]) .cx-skin [class~="text-[#A82B05]"], :where([data-cx-tone="dark"]) .cx-skin [class~="text-[#8B1E00]"], :where([data-cx-tone="dark"]) .cx-skin [class~="text-[#C8320A]"] { color: #F2C879 !important; }
 /* Gold / light buttons keep dark text */
-.cx-skin [class~="bg-[#C8A45D]"], .cx-skin [class~="bg-[#F2B544]"], .cx-skin [class~="bg-[#E8C77F]"] { color: var(--cx-void) !important; background-color: var(--cx-gold) !important; }
-.cx-skin [class~="bg-[#C8A45D]"] *, .cx-skin [class~="bg-[#F2B544]"] * { color: inherit !important; }
-.cx-skin [class~="bg-[#0D3B66]"] { background-color: #0F4C82 !important; }
+:where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#C8A45D]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#F2B544]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#E8C77F]"] { color: var(--cx-void) !important; background-color: var(--cx-gold) !important; }
+:where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#C8A45D]"] *, :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#F2B544]"] * { color: inherit !important; }
+:where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#0D3B66]"] { background-color: #0F4C82 !important; }
 /* Lines */
-.cx-skin [class~="border-[#DCE4EC]"], .cx-skin [class~="border-[#0D3B66]/10"], .cx-skin [class~="border-[#0D3B66]/15"], .cx-skin [class~="border-[#0D3B66]/20"], .cx-skin [class~="border-[#d6dfe9]"], .cx-skin [class~="border-[#CCD7E3]"], .cx-skin [class~="border-[#CAD5E0]"], .cx-skin [class~="border-[#C9D5E1]"], .cx-skin [class~="border-[#B8C7D6]"], .cx-skin [class~="border-[#DFE6EE]"] { border-color: var(--cx-line) !important; }
-.cx-skin [class~="border-[#0D3B66]"] { border-color: var(--cx-line-strong) !important; }
-.cx-skin [class*="divide-"] > * { border-color: var(--cx-line) !important; }
-.cx-skin [class*="shadow-"] { box-shadow: 0 20px 50px rgba(0,0,0,0.35) !important; }
-.cx-skin [class~="bg-[#0D3B66]/10"] { background-color: var(--cx-line) !important; }
+:where([data-cx-tone="dark"]) .cx-skin [class~="border-[#DCE4EC]"], :where([data-cx-tone="dark"]) .cx-skin [class~="border-[#0D3B66]/10"], :where([data-cx-tone="dark"]) .cx-skin [class~="border-[#0D3B66]/15"], :where([data-cx-tone="dark"]) .cx-skin [class~="border-[#0D3B66]/20"], :where([data-cx-tone="dark"]) .cx-skin [class~="border-[#d6dfe9]"], :where([data-cx-tone="dark"]) .cx-skin [class~="border-[#CCD7E3]"], :where([data-cx-tone="dark"]) .cx-skin [class~="border-[#CAD5E0]"], :where([data-cx-tone="dark"]) .cx-skin [class~="border-[#C9D5E1]"], :where([data-cx-tone="dark"]) .cx-skin [class~="border-[#B8C7D6]"], :where([data-cx-tone="dark"]) .cx-skin [class~="border-[#DFE6EE]"] { border-color: var(--cx-line) !important; }
+:where([data-cx-tone="dark"]) .cx-skin [class~="border-[#0D3B66]"] { border-color: var(--cx-line-strong) !important; }
+:where([data-cx-tone="dark"]) .cx-skin [class*="divide-"] > * { border-color: var(--cx-line) !important; }
+:where([data-cx-tone="dark"]) .cx-skin [class*="shadow-"] { box-shadow: 0 20px 50px rgba(0,0,0,0.35) !important; }
+:where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#0D3B66]/10"] { background-color: var(--cx-line) !important; }
 /* Forms */
-.cx-skin input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), .cx-skin select, .cx-skin textarea { background-color: rgba(255,255,255,0.04) !important; color: #fff !important; border-color: var(--cx-line-strong) !important; }
-.cx-skin input::placeholder, .cx-skin textarea::placeholder { color: rgba(234,240,246,0.38) !important; }
-.cx-skin select option { background: var(--cx-deep); color: #fff; }
-.cx-skin input:focus, .cx-skin select:focus, .cx-skin textarea:focus { border-color: var(--cx-gold) !important; box-shadow: 0 0 0 3px color-mix(in srgb, var(--cx-gold) 15%, transparent) !important; }
+:where([data-cx-tone="dark"]) .cx-skin input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), :where([data-cx-tone="dark"]) .cx-skin select, :where([data-cx-tone="dark"]) .cx-skin textarea { background-color: rgba(255,255,255,0.04) !important; color: #fff !important; border-color: var(--cx-line-strong) !important; }
+:where([data-cx-tone="dark"]) .cx-skin input::placeholder, :where([data-cx-tone="dark"]) .cx-skin textarea::placeholder { color: rgba(234,240,246,0.38) !important; }
+:where([data-cx-tone="dark"]) .cx-skin select option { background: var(--cx-deep); color: #fff; }
+:where([data-cx-tone="dark"]) .cx-skin input:focus, :where([data-cx-tone="dark"]) .cx-skin select:focus, :where([data-cx-tone="dark"]) .cx-skin textarea:focus { border-color: var(--cx-gold) !important; box-shadow: 0 0 0 3px color-mix(in srgb, var(--cx-gold) 15%, transparent) !important; }
 /* Tables */
-.cx-skin table thead, .cx-skin th { background-color: var(--cx-deep) !important; color: rgba(234,240,246,0.7) !important; }
-.cx-skin td, .cx-skin th, .cx-skin tr { border-color: var(--cx-line) !important; }
+:where([data-cx-tone="dark"]) .cx-skin table thead, :where([data-cx-tone="dark"]) .cx-skin th { background-color: var(--cx-deep) !important; color: rgba(234,240,246,0.7) !important; }
+:where([data-cx-tone="dark"]) .cx-skin td, :where([data-cx-tone="dark"]) .cx-skin th, :where([data-cx-tone="dark"]) .cx-skin tr { border-color: var(--cx-line) !important; }
 /* Small gold label text above headings gets the technical look */
-.cx-skin p[class~="uppercase"][class~="text-[#C8A45D]"], .cx-skin p[class~="uppercase"][class~="text-[#F2B544]"] { font-family: var(--font-geist-mono), ui-monospace, monospace; letter-spacing: 0.3em !important; }
+:where([data-cx-tone="dark"]) .cx-skin p[class~="uppercase"][class~="text-[#C8A45D]"], :where([data-cx-tone="dark"]) .cx-skin p[class~="uppercase"][class~="text-[#F2B544]"] { font-family: var(--font-geist-mono), ui-monospace, monospace; letter-spacing: 0.3em !important; }
 /* All light neutral surfaces */
-.cx-skin [class~="bg-[#DCE4EA]"], .cx-skin [class~="bg-[#DCE7F0]"], .cx-skin [class~="bg-[#E7EDF3]"], .cx-skin [class~="bg-[#E7F6EE]"], .cx-skin [class~="bg-[#E8EDF2]"], .cx-skin [class~="bg-[#E9EEF3]"], .cx-skin [class~="bg-[#E9F8F1]"], .cx-skin [class~="bg-[#EAF0F5]"], .cx-skin [class~="bg-[#EAF0F6]"], .cx-skin [class~="bg-[#EAF1F7]"], .cx-skin [class~="bg-[#EAF2FF]"], .cx-skin [class~="bg-[#EAF4EF]"], .cx-skin [class~="bg-[#EAF7EF]"], .cx-skin [class~="bg-[#EAF8F0]"], .cx-skin [class~="bg-[#EDF9F2]"], .cx-skin [class~="bg-[#EEF2F5]"], .cx-skin [class~="bg-[#EEF2F6]"], .cx-skin [class~="bg-[#EEF3F7]"], .cx-skin [class~="bg-[#EEF3F8]"], .cx-skin [class~="bg-[#EEF4FA]"], .cx-skin [class~="bg-[#EEF5FB]"], .cx-skin [class~="bg-[#EEF5FC]"], .cx-skin [class~="bg-[#F0FAF4]"], .cx-skin [class~="bg-[#F1ECFF]"], .cx-skin [class~="bg-[#F1F3F5]"], .cx-skin [class~="bg-[#F1F4F7]"], .cx-skin [class~="bg-[#F1F5F8]"], .cx-skin [class~="bg-[#F1F6FB]"], .cx-skin [class~="bg-[#F2F3F5]"], .cx-skin [class~="bg-[#F2F5F8]"], .cx-skin [class~="bg-[#F2F7FC]"], .cx-skin [class~="bg-[#F3F5F7]"], .cx-skin [class~="bg-[#F3F6F4]"], .cx-skin [class~="bg-[#F3F6F9]"], .cx-skin [class~="bg-[#F3F8FC]"], .cx-skin [class~="bg-[#F3FBF6]"], .cx-skin [class~="bg-[#F4F6F8]"], .cx-skin [class~="bg-[#F4F7FA]"], .cx-skin [class~="bg-[#F4F8FC]"], .cx-skin [class~="bg-[#F4F9FE]"], .cx-skin [class~="bg-[#F5F7F9]"], .cx-skin [class~="bg-[#F5F7FA]"], .cx-skin [class~="bg-[#F5F8FB]"], .cx-skin [class~="bg-[#F6F8FA]"], .cx-skin [class~="bg-[#F6F8FB]"], .cx-skin [class~="bg-[#F7F8FA]"], .cx-skin [class~="bg-[#F7F9FA]"], .cx-skin [class~="bg-[#F7F9FB]"], .cx-skin [class~="bg-[#F7FAFD]"], .cx-skin [class~="bg-[#F8FAFB]"], .cx-skin [class~="bg-[#F8FAFC]"], .cx-skin [class~="bg-[#F8FAFD]"], .cx-skin [class~="bg-[#FBFCFD]"], .cx-skin [class~="bg-[#FBFCFE]"], .cx-skin [class~="bg-[#FDECEA]"], .cx-skin [class~="bg-[#FFE8E2]"], .cx-skin [class~="bg-[#FFF0E9]"], .cx-skin [class~="bg-[#FFF0EB]"], .cx-skin [class~="bg-[#FFF0EC]"], .cx-skin [class~="bg-[#FFF1EA]"], .cx-skin [class~="bg-[#FFF1EC]"], .cx-skin [class~="bg-[#FFF1EE]"], .cx-skin [class~="bg-[#FFF4D8]"], .cx-skin [class~="bg-[#FFF4DA]"], .cx-skin [class~="bg-[#FFF4E4]"], .cx-skin [class~="bg-[#FFF4E5]"], .cx-skin [class~="bg-[#FFF4EF]"], .cx-skin [class~="bg-[#FFF4F1]"], .cx-skin [class~="bg-[#FFF6DD]"], .cx-skin [class~="bg-[#FFF6F3]"], .cx-skin [class~="bg-[#FFF7E3]"], .cx-skin [class~="bg-[#FFF7E7]"], .cx-skin [class~="bg-[#FFF7F5]"], .cx-skin [class~="bg-[#FFF8DD]"], .cx-skin [class~="bg-[#FFF8E7]"], .cx-skin [class~="bg-[#FFF8F5]"], .cx-skin [class~="bg-[#FFF9E7]"], .cx-skin [class~="bg-[#FFF9E9]"], .cx-skin [class~="bg-[#FFF9EA]"], .cx-skin [class~="bg-[#FFF9ED]"], .cx-skin [class~="bg-[#FFFDF8]"], .cx-skin [class~="bg-[#f5f8fc]"] { background-color: var(--cx-deep) !important; }
-.cx-skin [class*="hover:bg-[#F"]:hover, .cx-skin [class*="hover:bg-[#E"]:hover { background-color: var(--cx-panel) !important; }
-.cx-skin tr { background-color: transparent !important; }
-@media (max-width: 767px) { .cx-skin tr { background-color: var(--cx-deep) !important; } }
-/* gold stays gold */ .cx-skin [class~="bg-[#C8A45D]"], .cx-skin [class~="bg-[#F2B544]"], .cx-skin [class~="bg-[#E8C77F]"] { color: var(--cx-void) !important; background-color: var(--cx-gold) !important; }
+:where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#DCE4EA]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#DCE7F0]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#E7EDF3]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#E7F6EE]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#E8EDF2]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#E9EEF3]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#E9F8F1]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#EAF0F5]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#EAF0F6]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#EAF1F7]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#EAF2FF]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#EAF4EF]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#EAF7EF]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#EAF8F0]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#EDF9F2]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#EEF2F5]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#EEF2F6]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#EEF3F7]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#EEF3F8]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#EEF4FA]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#EEF5FB]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#EEF5FC]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#F0FAF4]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#F1ECFF]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#F1F3F5]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#F1F4F7]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#F1F5F8]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#F1F6FB]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#F2F3F5]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#F2F5F8]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#F2F7FC]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#F3F5F7]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#F3F6F4]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#F3F6F9]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#F3F8FC]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#F3FBF6]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#F4F6F8]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#F4F7FA]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#F4F8FC]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#F4F9FE]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#F5F7F9]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#F5F7FA]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#F5F8FB]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#F6F8FA]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#F6F8FB]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#F7F8FA]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#F7F9FA]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#F7F9FB]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#F7FAFD]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#F8FAFB]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#F8FAFC]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#F8FAFD]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#FBFCFD]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#FBFCFE]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#FDECEA]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#FFE8E2]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#FFF0E9]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#FFF0EB]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#FFF0EC]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#FFF1EA]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#FFF1EC]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#FFF1EE]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#FFF4D8]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#FFF4DA]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#FFF4E4]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#FFF4E5]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#FFF4EF]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#FFF4F1]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#FFF6DD]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#FFF6F3]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#FFF7E3]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#FFF7E7]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#FFF7F5]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#FFF8DD]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#FFF8E7]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#FFF8F5]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#FFF9E7]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#FFF9E9]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#FFF9EA]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#FFF9ED]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#FFFDF8]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#f5f8fc]"] { background-color: var(--cx-deep) !important; }
+:where([data-cx-tone="dark"]) .cx-skin [class*="hover:bg-[#F"]:hover, :where([data-cx-tone="dark"]) .cx-skin [class*="hover:bg-[#E"]:hover { background-color: var(--cx-panel) !important; }
+:where([data-cx-tone="dark"]) .cx-skin tr { background-color: transparent !important; }
+@media (max-width: 767px) { :where([data-cx-tone="dark"]) .cx-skin tr { background-color: var(--cx-deep) !important; } }
+/* gold stays gold */ :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#C8A45D]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#F2B544]"], :where([data-cx-tone="dark"]) .cx-skin [class~="bg-[#E8C77F]"] { color: var(--cx-void) !important; background-color: var(--cx-gold) !important; }
 
 /* Extra light-theme colours used on the MD profile */
-.cx-skin [class~="text-[#17212B]"], .cx-skin [class~="text-[#334150]"], .cx-skin [class~="text-[#394754]"] { color: #fff !important; }
-.cx-skin [class~="text-[#52606D]"], .cx-skin [class~="text-[#44515E]"], .cx-skin [class~="text-[#6B7784]"], .cx-skin [class~="text-[#7A8793]"] { color: var(--cx-muted) !important; }
-.cx-skin [class~="text-[#C09543]"], .cx-skin [class~="text-[#A77B28]"] { color: var(--cx-gold) !important; }
-.cx-skin [class~="border-[#0D3B66]/12"], .cx-skin [class~="border-[#0D3B66]/8"], .cx-skin [class~="border-[#D9C49C]"] { border-color: var(--cx-line) !important; }
+:where([data-cx-tone="dark"]) .cx-skin [class~="text-[#17212B]"], :where([data-cx-tone="dark"]) .cx-skin [class~="text-[#334150]"], :where([data-cx-tone="dark"]) .cx-skin [class~="text-[#394754]"] { color: #fff !important; }
+:where([data-cx-tone="dark"]) .cx-skin [class~="text-[#52606D]"], :where([data-cx-tone="dark"]) .cx-skin [class~="text-[#44515E]"], :where([data-cx-tone="dark"]) .cx-skin [class~="text-[#6B7784]"], :where([data-cx-tone="dark"]) .cx-skin [class~="text-[#7A8793]"] { color: var(--cx-muted) !important; }
+:where([data-cx-tone="dark"]) .cx-skin [class~="text-[#C09543]"], :where([data-cx-tone="dark"]) .cx-skin [class~="text-[#A77B28]"] { color: var(--cx-gold) !important; }
+:where([data-cx-tone="dark"]) .cx-skin [class~="border-[#0D3B66]/12"], :where([data-cx-tone="dark"]) .cx-skin [class~="border-[#0D3B66]/8"], :where([data-cx-tone="dark"]) .cx-skin [class~="border-[#D9C49C]"] { border-color: var(--cx-line) !important; }
 
 /* Homepage header slider: slow zoom on the active photo, caption slide-in. */
 @keyframes cx-kenburns { from { transform: scale(1) translate3d(0, 0, 0); } to { transform: scale(1.09) translate3d(-1.2%, -1%, 0); } }
@@ -214,3 +255,32 @@ main article[class*="border-[#0D3B66]/10"]:hover { border-color: rgba(13, 59, 10
 @keyframes cx-fade-in { from { opacity: 0; } to { opacity: 1; } }
 .cx-header-in { animation: cx-fade-in 900ms ease-out both, cx-kenburns 14s ease-out both; will-change: transform; }
 @media (prefers-reduced-motion: reduce) { .cx-header-in { animation: none; } }
+
+/* ===== Festive season layer (components/festive). Only present while lib/festive.ts says so. ===== */
+.cx-festive-strip { position: absolute; inset: 5rem 0 auto; z-index: 30; height: 3.5rem; overflow: hidden; background: #FFF8F1; border-bottom: 1px solid rgba(179, 35, 12, 0.18); text-align: center; }
+.cx-festive-strip p { margin: 0; padding: 0 0.75rem; font-size: 14px; line-height: 1.4; font-weight: 600; color: #B3230C; white-space: nowrap; }
+.cx-festive-strip p span { color: #0D3352; }
+@media (max-width: 479px) { .cx-festive-strip p { font-size: 12px; letter-spacing: -0.01em; } }
+.cx-lights { display: block; }
+body:has(.cx-festive-strip) main[class~="pt-20"] { padding-top: 8.5rem; }
+.cx-greeting { position: relative; overflow: hidden; padding: 2.75rem 1.25rem; background: #FFF8F1; border-bottom: 1px solid rgba(179, 35, 12, 0.18); text-align: center; }
+.cx-greeting > div:not(.cx-confetti) { position: relative; max-width: 42rem; margin: 0 auto; }
+.cx-greeting h2 { margin: 0; font-size: clamp(2.25rem, 6vw, 3.75rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.04em; color: #B3230C; }
+.cx-greeting p { margin: 1rem 0 0; font-size: 1.0625rem; line-height: 1.7; color: #0D3352; }
+.cx-greeting a { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 1.25rem; font-weight: 600; color: #0D3352; text-decoration: underline; text-underline-offset: 5px; }
+.cx-greeting a:hover { color: #B3230C; }
+.cx-burst { position: absolute; top: 50%; width: 13rem; height: 13rem; margin-top: -6.5rem; }
+.cx-burst-left { left: 4%; }
+.cx-burst-right { right: 4%; }
+@media (max-width: 1023px) { .cx-burst { width: 6rem; height: 6rem; margin: 0; opacity: 0.35; } .cx-burst-left { top: -1.5rem; left: -1.5rem; } .cx-burst-right { top: auto; bottom: -1.5rem; right: -1.5rem; } }
+.cx-confetti { position: fixed; inset: 0; z-index: 110; overflow: hidden; pointer-events: none; }
+.cx-confetti i { position: absolute; top: -16px; width: 8px; height: 13px; opacity: 0; animation: cx-confetti-fall linear both; }
+@keyframes cx-confetti-fall { 0% { opacity: 1; transform: none; } 85% { opacity: 1; } 100% { opacity: 0; transform: translate3d(var(--drift), 102vh, 0) rotate(680deg); } }
+@media (prefers-reduced-motion: no-preference) {
+  .cx-bulb { animation: cx-twinkle 2.4s ease-in-out infinite; }
+  .cx-bulb-1 { animation-delay: 0.8s; }
+  .cx-bulb-2 { animation-delay: 1.6s; }
+  .cx-burst { animation: cx-burst-in 900ms ease-out both; }
+}
+@keyframes cx-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+@keyframes cx-burst-in { from { opacity: 0; transform: scale(0.3); } }

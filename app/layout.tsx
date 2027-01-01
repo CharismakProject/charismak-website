@@ -15,7 +15,8 @@ import {
 import SiteChrome from "./components/SiteChrome";
 import Footer from "./components/Footer";
 import { loadWebsiteContent } from "@/lib/content/website-cms";
-import { cleanTheme, isDefaultTheme, themeCss } from "@/lib/theme";
+import { isFestive } from "@/lib/festive";
+import { cleanTheme, isDefaultTheme, themeCss, themeTone } from "@/lib/theme";
 
 // IBM Plex: drawn for engineering work, reads like a well-kept drawing sheet. Variable names kept to avoid touching other files.
 const geistSans = IBM_Plex_Sans({ variable: "--font-geist-sans", subsets: ["latin"], weight: ["400", "500", "600", "700"], display: "swap" });
@@ -100,11 +101,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const themeRecord = (await loadWebsiteContent("theme")).find((record) => record.contentKey === "theme.colors");
   const theme = cleanTheme(themeRecord?.value);
   return (
-    <html lang="en-NG" className={`${geistSans.variable} ${geistMono.variable}`}>
+    <html lang="en-NG" data-cx-tone={themeTone(theme)} className={`${geistSans.variable} ${geistMono.variable}`}>
       <body className="bg-white text-[#151B22] antialiased">
         {!isDefaultTheme(theme) ? <style id="cx-theme">{themeCss(theme)}</style> : null}
         <JsonLd data={[organizationJsonLd, websiteJsonLd]} />
-        <SiteChrome footer={<Footer />}>{children}</SiteChrome>
+        <SiteChrome festive={isFestive()} footer={<Footer />}>{children}</SiteChrome>
         <Analytics />
       </body>
     </html>

@@ -24,14 +24,14 @@ export default async function Footer() {
   const whatsappLink = `https://wa.me/${whatsappDigits}?text=Hello%20Charismak%20Project%2C%20I%20would%20like%20to%20discuss%20a%20construction%20project.`;
 
   return (
-    <footer className="border-t border-white/10 bg-[var(--cx-void)] text-white">
+    <footer className="cx-footer border-t border-white/10 bg-[var(--cx-void)] text-white">
       <section className="border-b border-white/10 px-5 py-16 md:px-8 lg:py-20">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
           <div>
             <h2 className="cx-title max-w-4xl text-4xl md:text-7xl">
               Let’s build something that works well and lasts.
             </h2>
-            <p className="mt-6 max-w-2xl text-base leading-8 text-white/65">
+            <p className="mt-6 max-w-2xl text-base leading-8 text-white/80">
               Construction, renovation, engineering and project management with clear planning, close site supervision and practical attention to cost.
             </p>
           </div>
@@ -58,12 +58,12 @@ export default async function Footer() {
           <div>
             <h3 className="text-xl font-black tracking-[0.08em]">CHARISMAK</h3>
             <p className="mt-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--cx-gold)]">Project Nigeria Limited</p>
-            <p className="mt-6 max-w-md text-sm leading-7 text-white/55">{about}</p>
-            <p className="mt-5 text-xs font-semibold uppercase tracking-[0.14em] text-white/60">{company.rcNumber}</p>
+            <p className="mt-6 max-w-md text-sm leading-7 text-white/75">{about}</p>
+            <p className="mt-5 text-xs font-semibold uppercase tracking-[0.14em] text-white/75">{company.rcNumber}</p>
           </div>
           <div>
             <h4 className="text-xs font-bold uppercase tracking-[0.22em] text-[var(--cx-gold)]">Company</h4>
-            <div className="mt-6 flex flex-col gap-3 text-sm text-white/58">
+            <div className="mt-6 flex flex-col gap-3 text-sm text-white/75">
               <Link className="hover:text-white" href="/about">About</Link>
               <Link className="hover:text-white" href="/services">Services</Link>
               <Link className="hover:text-white" href="/projects">Projects</Link>
@@ -73,7 +73,7 @@ export default async function Footer() {
           </div>
           <div>
             <h4 className="text-xs font-bold uppercase tracking-[0.22em] text-[var(--cx-gold)]">Digital Tools</h4>
-            <div className="mt-6 flex flex-col gap-3 text-sm text-white/58">
+            <div className="mt-6 flex flex-col gap-3 text-sm text-white/75">
               <Link className="hover:text-white" href="/estimator">Estimator</Link>
               <Link className="hover:text-white" href="/prices">Prices & Suppliers</Link>
               <Link className="hover:text-white" href="/rates">Construction Rate Bank</Link>
@@ -86,7 +86,7 @@ export default async function Footer() {
           </div>
           <div>
             <h4 className="text-xs font-bold uppercase tracking-[0.22em] text-[var(--cx-gold)]">Contact</h4>
-            <div className="mt-6 space-y-5 text-sm text-white/58">
+            <div className="mt-6 space-y-5 text-sm text-white/75">
               <Link href={`mailto:${email}`} className="flex gap-3 hover:text-white">
                 <Mail className="h-4 w-4 shrink-0 text-[var(--cx-gold)]" />
                 <span>{email}</span>
@@ -105,7 +105,7 @@ export default async function Footer() {
       </section>
 
       <section className="border-t border-white/10 px-5 py-6 md:px-8">
-        <div className="mx-auto flex max-w-7xl flex-col justify-between gap-3 text-xs text-white/60 md:flex-row">
+        <div className="mx-auto flex max-w-7xl flex-col justify-between gap-3 text-xs text-white/75 md:flex-row">
           <p>© {new Date().getFullYear()} Charismak Project Nigeria Limited. All rights reserved.</p>
           <p>RC 1982890 · Maitama, Abuja</p>
         </div>

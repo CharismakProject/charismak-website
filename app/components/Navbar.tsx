@@ -45,7 +45,7 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="fixed left-0 top-0 z-[120] w-full border-b border-white/10 bg-[var(--cx-void)]/85 backdrop-blur-xl backdrop-saturate-150">
+      <header className="cx-flip fixed left-0 top-0 z-[120] w-full border-b border-white/10 bg-[var(--cx-void)]/95 backdrop-blur-xl backdrop-saturate-150">
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 md:px-8">
           <Link href="/" className="flex items-center gap-3">
             <div className="relative h-11 w-11 overflow-hidden rounded-md bg-white p-1">
@@ -91,12 +91,12 @@ export default function Navbar() {
               </button>
               {toolsOpen ? (
                 <div className="absolute left-1/2 top-full w-72 -translate-x-1/2 pt-3">
-                  <ul className="border border-white/10 bg-[var(--cx-deep)]/95 p-2 shadow-[0_24px_60px_rgba(0,0,0,0.5)] backdrop-blur-xl">
+                  <ul className="border border-white/10 bg-[var(--cx-deep)]/95 p-2 shadow-[0_24px_60px_rgba(7,30,51,0.18)] backdrop-blur-xl">
                     {toolItems.map((item) => (
                       <li key={item.href}>
                         <Link href={item.href} onClick={() => setToolsOpen(false)} className="block px-3 py-2.5 transition hover:bg-white/5 focus:bg-white/5 focus:outline-none">
                           <span className="block text-sm font-semibold text-white">{item.label}</span>
-                          <span className="block text-xs text-white/50">{item.description}</span>
+                          <span className="block text-xs text-white/70">{item.description}</span>
                         </Link>
                       </li>
                     ))}
@@ -138,7 +138,7 @@ export default function Navbar() {
       </header>
 
       {mobileOpen && (
-        <div className="fixed inset-0 z-[200] overflow-y-auto bg-[var(--cx-void)] text-white xl:hidden">
+        <div className="cx-flip fixed inset-0 z-[200] overflow-y-auto bg-[var(--cx-void)] text-white xl:hidden">
           <div className="flex items-center justify-between border-b border-white/10 px-5 py-5">
             <Link href="/" onClick={() => setMobileOpen(false)} className="flex items-center gap-3">
               <div className="relative h-10 w-10 bg-white">
@@ -174,18 +174,18 @@ export default function Navbar() {
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="border-b border-white/10 py-4 text-lg text-white/82 transition hover:text-[#F2B544]"
+                className="border-b border-white/10 py-4 text-lg text-white/82 transition hover:text-[var(--cx-gold)]"
               >
                 {item.label}
               </Link>
             ))}
-            <p className="pb-2 pt-6 text-xs font-bold uppercase tracking-[0.2em] text-[#F2B544]">Construction Tools</p>
+            <p className="pb-2 pt-6 text-xs font-bold uppercase tracking-[0.2em] text-[var(--cx-gold)]">Construction Tools</p>
             {toolItems.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="border-b border-white/10 py-3 text-base text-white/82 transition hover:text-[#F2B544]"
+                className="border-b border-white/10 py-3 text-base text-white/82 transition hover:text-[var(--cx-gold)]"
               >
                 {item.label}
               </Link>
@@ -202,7 +202,7 @@ export default function Navbar() {
               <Link
                 href="/quote"
                 onClick={() => setMobileOpen(false)}
-                className="inline-flex items-center justify-center bg-[#C8A45D] px-5 py-4 text-base font-bold text-[#071E33]"
+                className="inline-flex items-center justify-center bg-[var(--cx-gold)] px-5 py-4 text-base font-bold text-[var(--cx-void)]"
               >
                 Get a Quote
               </Link>

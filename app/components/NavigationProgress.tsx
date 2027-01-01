@@ -66,8 +66,8 @@ export default function NavigationProgress() {
   if (!active) return null;
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 top-0 z-[260] h-[3px] overflow-hidden bg-[#F2B544]/20" role="progressbar" aria-label="Opening page">
-      <div className="h-full w-1/3 bg-[#F2B544] shadow-[0_0_10px_rgba(242,181,68,0.65)]" />
+    <div className="pointer-events-none fixed inset-x-0 top-0 z-[260] h-[3px] overflow-hidden bg-[var(--cx-gold)]/20" role="progressbar" aria-label="Opening page">
+      <div className="h-full w-1/3 bg-[var(--cx-gold)] shadow-[0_0_10px_rgba(179,35,12,0.5)]" />
       <style jsx>{`
         div > div {
           animation: charismak-navigation-progress 0.95s ease-in-out infinite;
