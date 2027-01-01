@@ -12,7 +12,7 @@ export const metadata = createSeoMetadata({
 export default function MarketplaceSafetyPage() {
   return (
     <main className="min-h-screen bg-[#F5F7FA] pt-20">
-      <div className="mx-auto max-w-5xl px-4 py-10 md:px-8 md:py-14">
+      <div className="mx-auto max-w-7xl px-4 py-10 md:px-8 md:py-14">
         <Link href="/marketplace" className="inline-flex items-center gap-2 text-sm font-black text-[#0D3B66]">
           <ArrowLeft className="h-4 w-4" /> Back to marketplace
         </Link>

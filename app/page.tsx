@@ -200,7 +200,7 @@ export default async function HomePage() {
       {/* ===== HERO ===== */}
       <section className="relative overflow-hidden bg-[var(--cx-void)] text-white">
         {/* Header: one large still project picture, a different one on each visit; no overlay. */}
-        <HeroSlider slides={headerSlides} randomStart={false} alwaysCover ariaLabel="Charismak project pictures" />
+        <HeroSlider slides={headerSlides} className="h-[38vh] min-h-[240px] max-h-[520px] md:h-[46vh]" randomStart={false} alwaysCover ariaLabel="Charismak project pictures" />
         <FestiveGreeting initial={isFestive()} />
 
         <div className="relative mx-auto flex max-w-7xl flex-col justify-between px-5 pb-10 pt-12 md:px-8 md:pt-16">

@@ -481,7 +481,7 @@ export default function SpacePlanner() {
 
   return (
     <main className="cx-flip min-h-screen bg-[var(--cx-void)] pt-20 text-white">
-      <div className="mx-auto max-w-[1500px] px-3 pb-6 md:px-6">
+      <div className="mx-auto max-w-7xl px-3 pb-6 md:px-6">
         <div className="flex flex-wrap items-center justify-between gap-3 py-4">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--cx-gold)]">Construction Studio</p>

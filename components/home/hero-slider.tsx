@@ -66,9 +66,10 @@ export default function HeroSlider({ slides, className = "h-[52vh] min-h-[300px]
   const slide = slides[active];
   const isVideo = Boolean(slide?.video);
 
-  // Photo timer (videos advance when they end).
+  // Photo timer (videos advance when they end). It also runs when the device asks for less
+  // motion: only the slow zoom is dropped there, and the pause button stays available.
   useEffect(() => {
-    if (!ready || count <= 1 || paused || reduced || isVideo) return;
+    if (!ready || count <= 1 || paused || isVideo) return;
     const started = performance.now() - progress * PHOTO_MS;
     let raf = 0;
     const tick = () => {
@@ -80,7 +81,7 @@ export default function HeroSlider({ slides, className = "h-[52vh] min-h-[300px]
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ready, active, paused, reduced, isVideo, count, go]);
+  }, [ready, active, paused, isVideo, count, go]);
 
   // Only the active video plays; others are paused and rewound.
   useEffect(() => {
