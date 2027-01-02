@@ -24,7 +24,6 @@ import HeroSlider, { type HeroSlide } from "@/components/home/hero-slider";
 import { isFestive } from "@/lib/festive";
 import { selectSliderPictures } from "@/lib/content/site-pictures";
 import { createSeoMetadata } from "@/lib/seo";
-import { ENERGY_SERVICE_PATH } from "@/lib/energy-service";
 import {
   loadPublishedProjects,
   loadPublishedSitePictures,
@@ -115,6 +114,7 @@ const serviceIconMap = {
   wrench: Wrench,
   drafting: DraftingCompass,
   home: Home,
+  sun: Sun,
 };
 
 export default async function HomePage() {
@@ -315,29 +315,24 @@ export default async function HomePage() {
               <Link href="/services" className="cx-btn cx-btn-primary mt-7">Explore Our Services <ArrowRight className="h-4 w-4" /></Link>
             </div>
           </div>
-          <div className="grid grid-cols-2 gap-px overflow-hidden border border-white/10 bg-white/10 lg:grid-cols-4">
-            {managedServices.slice(0, 8).map((service) => {
+          <div className="grid grid-cols-2 gap-px overflow-hidden border border-white/10 bg-white/10 lg:grid-cols-3">
+            {managedServices.slice(0, 9).map((service) => {
               const Icon = serviceIconMap[service.iconKey as keyof typeof serviceIconMap] || Building2;
               return (
-                <article key={service.id} className="group relative bg-[var(--cx-void)] p-4 transition hover:bg-[var(--cx-panel)] sm:p-7">
+                <article key={service.id} className="group relative bg-[var(--cx-void)] p-4 transition last:odd:col-span-2 hover:bg-[var(--cx-panel)] sm:p-7 lg:last:odd:col-span-1">
                   <span className="absolute inset-x-0 top-0 h-px origin-left scale-x-0 bg-[var(--cx-gold)] transition duration-500 group-hover:scale-x-100" />
                   <div className="flex items-center">
                     <Icon className="h-6 w-6 text-[#1F6FB2]" />
                   </div>
-                  <h3 className="mt-4 text-sm font-semibold text-white sm:mt-8 sm:text-base">{service.title}</h3>
+                  <h3 className="mt-4 text-sm font-semibold text-white sm:mt-8 sm:text-base">
+                    {service.href ? <Link href={service.href} className="after:absolute after:inset-0">{service.title}</Link> : service.title}
+                  </h3>
                   <p className="mt-3 hidden text-sm leading-6 text-white/75 sm:block">{service.description}</p>
+                  {service.href ? <span className="mt-3 inline-flex items-center gap-2 text-xs font-bold text-[var(--cx-gold)]">See how it works <ArrowRight className="h-3.5 w-3.5" /></span> : null}
                 </article>
               );
             })}
           </div>
-          <Link href={ENERGY_SERVICE_PATH} className="group mt-5 flex flex-col gap-4 border border-white/10 bg-[var(--cx-deep)] p-5 transition hover:bg-[var(--cx-panel)] sm:flex-row sm:items-center sm:p-7">
-            <Sun className="h-7 w-7 shrink-0 text-[var(--cx-gold)]" />
-            <span className="flex-1">
-              <strong className="block text-base font-semibold text-white sm:text-lg">Solar power and energy-efficient homes</strong>
-              <span className="mt-1 block text-sm leading-6 text-white/75">Cooler homes that need less electricity, with solar sized to match.</span>
-            </span>
-            <span className="cx-link">See How It Works <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" /></span>
-          </Link>
         </div>
       </CxSection>
 
