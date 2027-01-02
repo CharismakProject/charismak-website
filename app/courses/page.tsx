@@ -6,6 +6,7 @@ import { loadPublishedBlogArticles } from "@/lib/content/blog-data";
 import { LEVEL_LABEL, loadPublishedCourses } from "@/lib/content/courses-data";
 import { isNewsArticle } from "@/lib/content/news";
 import { createSeoMetadata } from "@/lib/seo";
+import PageHeaderPhoto from "@/components/ui/page-header-photo";
 
 export const revalidate = 300;
 export const metadata = createSeoMetadata({
@@ -21,7 +22,7 @@ export default async function CoursesPage() {
   return (
     <main className="cx-skin overflow-hidden bg-white pt-20">
       <section className="relative overflow-hidden bg-[#071E33] px-5 py-20 text-white md:px-8 lg:py-24">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_15%,rgba(200,164,93,0.15),transparent_28rem)]" />
+        <PageHeaderPhoto src="/Images/Projects/Jahi/04.jpg" />
         <div className="relative mx-auto max-w-7xl">
           <p className="mb-5 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.32em] text-[#F2B544]"><GraduationCap className="h-4 w-4" /> Learning</p>
           <h1 className="max-w-4xl text-5xl font-semibold leading-[1.02] tracking-[-0.04em] sm:text-6xl">Courses & study guides</h1>
