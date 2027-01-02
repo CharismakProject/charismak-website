@@ -141,7 +141,7 @@ export default function MDProfilePage() {
                     Project Director | Managing Director
                   </p>
                   <p className="mt-1 text-sm text-[#52606D]">
-                    Quantity surveyor, construction project manager and cost consultant
+                    Quantity Surveyor · Construction Project Manager · Cost Consultant
                   </p>
                 </div>
                 <ProfileActions />
@@ -171,7 +171,7 @@ export default function MDProfilePage() {
               </div>
               <div className="mt-5 space-y-6">
                 {career.map((item) => (
-                  <article key={item.organisation} className="career-entry">
+                  <article key={item.organisation} className="career-entry border-l-2 border-[#D9C49C] pl-5">
                     <div className="flex flex-col justify-between gap-1 sm:flex-row sm:items-start">
                       <div>
                         <h2 className="text-[15px] font-semibold text-[#071E33]">{item.organisation}</h2>
@@ -252,7 +252,7 @@ export default function MDProfilePage() {
                 <GraduationCap className="h-4 w-4 text-[#C09543]" />
                 <SectionLabel>Education</SectionLabel>
               </div>
-              <div className="mt-4">
+              <div className="mt-4 border-l-2 border-[#D9C49C] pl-5">
                 <h2 className="text-[14px] font-semibold text-[#071E33]">B.Tech, Quantity Surveying</h2>
                 <p className="mt-1 text-[12px] text-[#52606D]">Federal University of Technology, Akure</p>
               </div>

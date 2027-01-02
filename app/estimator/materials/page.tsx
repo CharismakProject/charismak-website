@@ -19,7 +19,8 @@ export default function MaterialEstimatePage() {
       <section className="bg-[#071E33] px-5 py-12 text-white md:px-8">
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
-            <h1 className="mt-3 text-3xl font-semibold tracking-[-0.03em] md:text-5xl">Work out material quantities</h1>
+            <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#C8A45D]">Charismak Cost Planner</p>
+            <h1 className="mt-3 text-3xl font-semibold tracking-[-0.03em] md:text-5xl">Material Quantity Estimate</h1>
             <p className="mt-4 max-w-3xl text-sm leading-7 text-white/65">
               How much to buy for structural work, finishes, plumbing, electrical and more. Each result shows how it was worked out, the waste allowed and what it does not cover.
             </p>

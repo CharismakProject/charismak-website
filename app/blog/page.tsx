@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, ImageIcon } from "lucide-react";
+import { ArrowRight, ImageIcon, Newspaper } from "lucide-react";
 
 import BlogAdminLink from "@/components/blog/blog-admin-link";
 import { blogArticles, type BlogArticle } from "@/lib/content/blog";
@@ -33,7 +33,8 @@ export default async function BlogPage() {
       <section className="border-b border-black/10 bg-white px-5 py-12 md:px-8 md:py-16">
         <div className="mx-auto flex max-w-7xl flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <h1 className="max-w-3xl text-4xl font-semibold tracking-[-0.04em] text-[#071E33] md:text-6xl">Constru News Channel</h1>
+            <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.25em] text-[#A82B05]"><Newspaper className="h-4 w-4" /> Constru News Channel</p>
+            <h1 className="mt-4 max-w-3xl text-4xl font-semibold tracking-[-0.04em] text-[#071E33] md:text-6xl">Construction news, Nigeria and worldwide.</h1>
             <p className="mt-4 max-w-2xl text-base leading-7 text-[#3A4653]">Construction news from Nigeria and elsewhere: projects, materials, prices and regulation.</p>
           </div>
           <div className="flex flex-wrap gap-3"><Link href="/courses" className="inline-flex items-center gap-2 border border-black/15 px-5 py-3 text-sm font-bold text-[#071E33] hover:bg-[#071E33] hover:text-white">Courses &amp; study guides <ArrowRight className="h-4 w-4" /></Link><BlogAdminLink /></div>
@@ -56,7 +57,7 @@ export default async function BlogPage() {
                   <p className="text-[11px] font-bold uppercase tracking-[0.15em] text-[#A82B05]">{lead.category}</p>
                   <h2 className="mt-3 text-3xl font-semibold leading-tight text-[#071E33]"><Link href={`/blog/${lead.slug}`} className="hover:text-[#A82B05]">{lead.title}</Link></h2>
                   <p className="mt-3 text-base leading-7 text-[#3A4653]">{lead.excerpt}</p>
-                  <p className="mt-4 text-xs text-[#3A4653]/70">{formattedDate(lead.publishedAt)}, {lead.readTime}</p>
+                  <p className="mt-4 text-xs text-[#3A4653]/70">{formattedDate(lead.publishedAt)} · {lead.readTime}</p>
                 </div>
               </article>
               {rest.length ? (
@@ -68,7 +69,7 @@ export default async function BlogPage() {
                         <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-[#A82B05]">{article.category}</p>
                         <h3 className="mt-2 text-lg font-semibold leading-7 text-[#071E33]"><Link href={`/blog/${article.slug}`} className="hover:text-[#A82B05]">{article.title}</Link></h3>
                         <p className="mt-2 line-clamp-3 text-sm leading-6 text-[#3A4653]">{article.excerpt}</p>
-                        <p className="mt-4 text-[11px] text-[#3A4653]/70">{formattedDate(article.publishedAt)}, {article.readTime}</p>
+                        <p className="mt-4 text-[11px] text-[#3A4653]/70">{formattedDate(article.publishedAt)} · {article.readTime}</p>
                       </div>
                     </article>
                   ))}

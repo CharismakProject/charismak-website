@@ -3,12 +3,12 @@
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { useMemo, useState } from "react";
-import { ArrowRight, ArrowUpDown, Layers, Search, ShieldCheck } from "lucide-react";
+import { ArrowRight, ArrowUpDown, Layers, Search, ShieldCheck, Sparkles } from "lucide-react";
 
 import LocationPicker from "@/components/rates/location-picker";
 import AnimatedNaira from "@/components/ui/animated-naira";
 import { RATE_BANK_ITEMS, calculateRate } from "@/lib/rates/defaults";
-import { localiseLines } from "@/lib/rates/locations";
+import { RATE_LOCATIONS, localiseLines } from "@/lib/rates/locations";
 import { useRateLocation } from "@/lib/rates/use-rate-location";
 
 const PAGE = 18;
@@ -64,18 +64,34 @@ export default function RateBankBrowser() {
   return (
     <div className="space-y-6" data-theme="dark">
       <section className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-[radial-gradient(circle_at_85%_0%,rgba(242,181,68,0.18),transparent_32rem),radial-gradient(circle_at_0%_100%,rgba(56,189,168,0.12),transparent_28rem),linear-gradient(160deg,#071E33,#04121F)] p-5 md:p-8">
+        <div className="pointer-events-none absolute inset-0 opacity-[0.07] [background-image:linear-gradient(rgba(255,255,255,.6)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.6)_1px,transparent_1px)] [background-size:36px_36px]" />
         <div className="relative grid gap-8 lg:grid-cols-[1.25fr_0.75fr] lg:items-start">
           <div>
-            <h1 className="max-w-3xl text-4xl font-black leading-[1.05] text-white md:text-6xl">
-              Construction rates for {location.name}
+            <p className="inline-flex items-center gap-2 rounded-full border border-[#F2B544]/30 bg-[#F2B544]/10 px-3 py-1 text-[11px] font-black uppercase tracking-[0.16em] text-[#F2B544]">
+              <Sparkles className="h-3.5 w-3.5" /> Charismak Rate Bank
+            </p>
+            <h1 className="mt-4 max-w-3xl text-4xl font-black leading-[1.05] text-white md:text-6xl">
+              Live construction rates for <span className="text-[#F2B544]">{location.name}</span>.
             </h1>
             <p className="mt-4 max-w-2xl text-sm leading-7 text-white/70 md:text-base">
-              {RATE_BANK_ITEMS.length} rates, each broken down into materials, labour, plant and allowances. Contractor’s profit is not included. Pick a state on the map to change the prices, or open a rate to see it in 3D, edit it, save it or download a PDF.
+              {RATE_BANK_ITEMS.length} transparent build-ups — materials, labour, plant and allowances, no contractor profit. Pick a state on the map and every rate re-prices instantly. Open any rate to see it in 3D, edit it, save it and download a PDF.
             </p>
 
+            <div className="mt-6 flex flex-wrap gap-2 text-[11px]">
+              {[
+                ["Build-ups", String(RATE_BANK_ITEMS.length)],
+                ["States", String(RATE_LOCATIONS.length)],
+                ["3D", "on every rate"],
+                ["Public O/P", "0%"],
+              ].map(([label, value]) => (
+                <span key={label} className="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-white/60">
+                  <strong className="mr-1 text-base text-white">{value}</strong> {label}
+                </span>
+              ))}
+            </div>
 
             <label className="relative mt-6 block">
-              <Search className="pointer-events-none absolute left-4 top-1/2 z-10 h-5 w-5 -translate-y-1/2 text-white/80" />
+              <Search className="pointer-events-none absolute left-4 top-1/2 z-10 h-5 w-5 -translate-y-1/2 text-white/60" />
               <input
                 value={query}
                 onChange={(event) => { setQuery(event.target.value); resetPaging(); }}
@@ -91,7 +107,7 @@ export default function RateBankBrowser() {
       </section>
 
       <Link href="/construction-explorer" className="flex items-center justify-between gap-4 rounded-2xl border border-[#F2B544]/25 bg-[#F2B544]/5 px-5 py-4 text-sm text-white hover:border-[#F2B544]/60">
-        <span><strong className="block text-[#F2B544]">Explore how construction works</strong><span className="mt-1 block text-xs text-white/80">Six interactive models: buildings, complex structures, steelwork, plumbing and electrical. Bungalow quantities and rates are included separately.</span></span><ArrowRight className="h-5 w-5 shrink-0 text-[#F2B544]" />
+        <span><strong className="block text-[#F2B544]">Explore how construction works</strong><span className="mt-1 block text-xs text-white/65">Six interactive models: buildings, complex structures, steelwork, plumbing and electrical. Bungalow quantities and rates are included separately.</span></span><ArrowRight className="h-5 w-5 shrink-0 text-[#F2B544]" />
       </Link>
 
       <section className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
@@ -110,7 +126,7 @@ export default function RateBankBrowser() {
             ))}
           </div>
         </div>
-        <label className="flex items-center gap-2 text-xs text-white/80">
+        <label className="flex items-center gap-2 text-xs text-white/60">
           <ArrowUpDown className="h-4 w-4" />
           <select
             value={sort}
@@ -127,7 +143,7 @@ export default function RateBankBrowser() {
       </section>
 
       <section aria-live="polite">
-        <p className="mb-3 text-xs text-white/80">
+        <p className="mb-3 text-xs text-white/50">
           {results.length} rate{results.length === 1 ? "" : "s"} · priced for {location.name}
           {location.status === "provisional" ? " (provisional regional adjustment)" : " (Abuja base)"}
         </p>
@@ -146,19 +162,19 @@ export default function RateBankBrowser() {
                 <div className="flex items-center justify-between gap-2 text-[10px] font-black uppercase tracking-[0.12em]">
                   <span className="text-[#F2B544]">{item.section}</span>
                   <span className="flex items-center gap-1.5">
-                    <span className={`rounded-full px-2 py-0.5 ${item.status === "verified" ? "bg-[#9BE7C4]/15 text-[#9BE7C4]" : "bg-white/10 text-white/80"}`}>
+                    <span className={`rounded-full px-2 py-0.5 ${item.status === "verified" ? "bg-[#9BE7C4]/15 text-[#9BE7C4]" : "bg-white/10 text-white/55"}`}>
                       {item.status === "verified" ? "Verified" : "Validating"}
                     </span>
                   </span>
                 </div>
                 <h3 className="mt-3 font-black leading-6 text-white group-hover:text-[#F2B544]">{item.shortTitle}</h3>
-                <p className="mt-1 line-clamp-2 text-xs leading-5 text-white/80">{item.specification}</p>
+                <p className="mt-1 line-clamp-2 text-xs leading-5 text-white/50">{item.specification}</p>
 
                 <div className="mt-auto pt-4">
                   <div className="flex items-end justify-between gap-3">
                     <div>
                       <AnimatedNaira value={total} className="text-2xl font-black text-white" />
-                      <span className="ml-1 text-xs text-white/80">/ {item.unit}</span>
+                      <span className="ml-1 text-xs text-white/50">/ {item.unit}</span>
                     </div>
                     <ArrowRight className="h-5 w-5 text-white/30 transition group-hover:translate-x-1 group-hover:text-[#F2B544]" />
                   </div>
@@ -174,7 +190,7 @@ export default function RateBankBrowser() {
         </ul>
 
         {!results.length ? (
-          <div className="rounded-2xl border border-dashed border-white/20 p-10 text-center text-white/80">
+          <div className="rounded-2xl border border-dashed border-white/20 p-10 text-center text-white/60">
             <Search className="mx-auto h-7 w-7" />
             <p className="mt-3 font-bold text-white">No matching rate yet</p>
             <p className="mt-1 text-sm">Try a broader word, or <Link href="/contact" className="text-[#F2B544] underline">ask Charismak to price it</Link>.</p>
@@ -191,7 +207,7 @@ export default function RateBankBrowser() {
           </button>
         ) : null}
 
-        <div className="mt-4 flex flex-wrap items-center gap-4 text-[11px] text-white/80">
+        <div className="mt-4 flex flex-wrap items-center gap-4 text-[11px] text-white/50">
           <span className="flex items-center gap-1.5"><i className="h-2 w-4 rounded bg-[#F2B544]" /> Materials</span>
           <span className="flex items-center gap-1.5"><i className="h-2 w-4 rounded bg-[#38BDA8]" /> Labour</span>
           <span className="flex items-center gap-1.5"><i className="h-2 w-4 rounded bg-[#7C9CFF]" /> Plant &amp; logistics</span>
@@ -203,7 +219,7 @@ export default function RateBankBrowser() {
           <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#9BE7C4]" />
           <div>
             <h2 className="font-black text-white">How these rates are built</h2>
-            <p className="mt-1 max-w-3xl text-xs leading-6 text-white/80">
+            <p className="mt-1 max-w-3xl text-xs leading-6 text-white/60">
               Abuja rates are built from current market prices, standard material consumption and labour outputs, and checked against recent priced bills; every rate stays marked <em>validating</em> until it passes quantity, material, labour and market checks. Other states apply provisional material, labour and plant adjustments to the Abuja build-up until local quotations confirm them. Allowances: material fluctuation 5%, labour fluctuation 1.5%, risk 5%, public O/P 0%.
             </p>
           </div>

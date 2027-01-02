@@ -110,9 +110,11 @@ export default async function BlogArticlePage({ params }: Props) {
       />
       <article>
         <header className="relative overflow-hidden bg-[#071E33] text-white">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_82%_18%,rgba(200,164,93,0.15),transparent_28rem)]" />
           <div className="relative mx-auto max-w-7xl px-5 py-12 md:px-8 md:py-16">
             <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5">
               <Link href="/blog" className="inline-flex items-center gap-2 text-sm font-semibold text-white/68 transition hover:text-[#F2B544]"><ArrowLeft className="h-4 w-4" />Constru News Channel</Link>
+              <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.15em] text-white/45"><span>{author}</span><span>•</span><span>Nigeria</span></div>
             </div>
 
             <div className="mt-9 max-w-5xl">
@@ -130,17 +132,18 @@ export default async function BlogArticlePage({ params }: Props) {
           <div className="space-y-10 bg-white p-7 shadow-[0_12px_40px_rgba(7,30,51,0.06)] md:p-12">
             {article.sections.map((section, index) => (
               <section key={`${section.heading}-${index}`} className="border-t border-[#0D3B66]/10 pt-8 first:border-t-0 first:pt-0">
+                <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#C8A45D]">Section {String(index + 1).padStart(2, "0")}</p>
                 <h2 className="mt-3 text-2xl font-semibold tracking-[-0.02em] text-[#071E33] md:text-3xl">{section.heading}</h2>
                 {section.paragraphs.map((paragraph, paragraphIndex) => <p key={`${index}-${paragraphIndex}`} className="mt-5 text-base leading-8 text-[#3A4653]">{paragraph}</p>)}
-                {section.points ? <ul className="mt-6 space-y-3 bg-[#F3F7FB] p-6 text-sm leading-7 text-[#3A4653]">{section.points.map((point, pointIndex) => <li key={`${index}-${pointIndex}`} className="flex gap-3"><span className="font-bold text-[#C8A45D]">•</span><span>{point}</span></li>)}</ul> : null}
+                {section.points ? <ul className="mt-6 space-y-3 border-l-2 border-[#C8A45D] bg-[#FFF9ED] p-6 text-sm leading-7 text-[#5D4A20]">{section.points.map((point, pointIndex) => <li key={`${index}-${pointIndex}`} className="flex gap-3"><span className="font-bold text-[#C8A45D]">•</span><span>{point}</span></li>)}</ul> : null}
               </section>
             ))}
 
-            <aside className="bg-[#071E33] p-7 text-white md:p-8"><h2 className="text-2xl font-semibold">Working on something like this?</h2><p className="mt-3 text-sm leading-7 text-white/68">Check material prices or get an early cost range with our free tools.</p><div className="mt-6 flex flex-wrap gap-3"><Link href="/estimator" className="inline-flex items-center gap-2 bg-[#C8A45D] px-5 py-3 text-sm font-bold text-[#071E33] transition hover:bg-white">Open estimator <ArrowRight className="h-4 w-4" /></Link><Link href="/prices" className="inline-flex items-center gap-2 border border-white/20 px-5 py-3 text-sm font-bold text-white">Check prices</Link></div></aside>
+            <aside className="bg-[#071E33] p-7 text-white md:p-8"><p className="text-xs font-bold uppercase tracking-[0.22em] text-[#F2B544]">Put The Information To Work</p><h2 className="mt-4 text-2xl font-semibold">Turn the article into a project decision.</h2><p className="mt-3 text-sm leading-7 text-white/68">Check material prices or get an early cost range with our free tools.</p><div className="mt-6 flex flex-wrap gap-3"><Link href="/estimator" className="inline-flex items-center gap-2 bg-[#C8A45D] px-5 py-3 text-sm font-bold text-[#071E33] transition hover:bg-white">Open estimator <ArrowRight className="h-4 w-4" /></Link><Link href="/prices" className="inline-flex items-center gap-2 border border-white/20 px-5 py-3 text-sm font-bold text-white">Check prices</Link></div></aside>
           </div>
 
           <aside className="space-y-6 lg:sticky lg:top-28 lg:self-start">
-            <section className="border border-[#0D3B66]/10 bg-white p-6"><h2 className="text-xl font-semibold text-[#071E33]">Constru News Channel</h2><p className="mt-3 text-sm leading-7 text-[#3A4653]">News and guides on building in Nigeria, from Charismak Project.</p></section>
+            <section className="border border-[#0D3B66]/10 bg-white p-6"><p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#C8320A]">About this desk</p><h2 className="mt-3 text-xl font-semibold text-[#071E33]">Constru News Channel</h2><p className="mt-3 text-sm leading-7 text-[#3A4653]">News and guides on building in Nigeria, from Charismak Project.</p></section>
             {related.length ? <section className="border border-[#0D3B66]/10 bg-white p-6"><p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#C8A45D]">Continue reading</p><div className="mt-3 divide-y divide-[#0D3B66]/10">{related.map((item) => <Link key={item.slug} href={`/blog/${item.slug}`} className="group grid grid-cols-[64px_1fr] gap-3 py-4"><div className="h-14 overflow-hidden bg-[#EEF2F6]">{item.imageUrl ? <img src={item.imageUrl} alt="" className="h-full w-full object-cover" /> : <div className="grid h-full place-items-center"><ImageIcon className="h-4 w-4 text-[#9AA8B6]" /></div>}</div><div><p className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#3A4653]/50">{item.category}</p><h3 className="mt-1 text-sm font-semibold leading-5 text-[#071E33] transition group-hover:text-[#0D3B66]">{item.title}</h3><span className="mt-2 inline-flex items-center gap-1 text-[10px] font-bold text-[#0D3B66]">Read <ArrowRight className="h-3 w-3" /></span></div></Link>)}</div></section> : null}
           </aside>
         </div>

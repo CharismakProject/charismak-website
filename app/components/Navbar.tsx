@@ -14,12 +14,12 @@ const navItems = [
 ];
 
 const toolItems = [
-  { label: "Construction Studio", href: "/construction-studio/design", description: "Upload a plan, place items, get a priced PDF" },
-  { label: "Cost estimator", href: "/estimator", description: "An early budget range" },
-  { label: "Material prices", href: "/prices", description: "Abuja prices with source, date and suppliers" },
-  { label: "Rate bank", href: "/rates", description: "How each rate is built up" },
-  { label: "Constru News Channel", href: "/blog", description: "Construction news" },
-  { label: "Courses and study guides", href: "/courses", description: "Free lessons and PDF guides for students" },
+  { label: "Construction Studio", href: "/construction-studio/design", description: "Space Planner: upload a plan, place items, get a priced PDF" },
+  { label: "Cost Estimator", href: "/estimator", description: "Early budget range for your project" },
+  { label: "Material Prices", href: "/prices", description: "Abuja prices with source, date and suppliers" },
+  { label: "Rate Bank", href: "/rates", description: "Build-ups for common construction work" },
+  { label: "Constru News Channel", href: "/blog", description: "Construction news, Nigeria and worldwide" },
+  { label: "Courses & Study Guides", href: "/courses", description: "Free lessons and PDF guides for students" },
 ];
 
 export default function Navbar() {
@@ -45,8 +45,8 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="cx-flip fixed left-0 top-0 z-[120] w-full border-b border-white/10 bg-[var(--cx-void)]">
-        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 md:px-8 xl:px-12">
+      <header className="cx-flip fixed left-0 top-0 z-[120] w-full border-b border-white/10 bg-[var(--cx-void)]/95 backdrop-blur-xl backdrop-saturate-150">
+        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 md:px-8">
           <Link href="/" className="flex items-center gap-3">
             <div className="relative h-11 w-11 overflow-hidden rounded-md bg-white p-1">
               <Image
@@ -68,12 +68,12 @@ export default function Navbar() {
             </div>
           </Link>
 
-          <nav className="hidden items-center gap-7 xl:flex">
+          <nav className="hidden items-center gap-5 xl:flex">
             {navItems.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="text-base font-medium text-white/85 transition hover:text-white"
+                className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/75 transition hover:text-white"
               >
                 {item.label}
               </Link>
@@ -85,13 +85,13 @@ export default function Navbar() {
                 aria-haspopup="true"
                 onClick={(event) => setToolsOpen((open) => (event.detail === 0 ? !open : true))}
                 onMouseEnter={() => setToolsOpen(true)}
-                className="inline-flex items-center gap-1 text-base font-medium text-white/85 transition hover:text-white"
+                className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/75 transition hover:text-white"
               >
-                Tools <ChevronDown className={`h-3.5 w-3.5 transition ${toolsOpen ? "rotate-180" : ""}`} />
+                Construction Tools <ChevronDown className={`h-3.5 w-3.5 transition ${toolsOpen ? "rotate-180" : ""}`} />
               </button>
               {toolsOpen ? (
                 <div className="absolute left-1/2 top-full w-72 -translate-x-1/2 pt-3">
-                  <ul className="border border-white/10 bg-[var(--cx-void)] p-2 shadow-[0_8px_24px_rgba(7,30,51,0.14)]">
+                  <ul className="border border-white/10 bg-[var(--cx-deep)]/95 p-2 shadow-[0_24px_60px_rgba(7,30,51,0.18)] backdrop-blur-xl">
                     {toolItems.map((item) => (
                       <li key={item.href}>
                         <Link href={item.href} onClick={() => setToolsOpen(false)} className="block px-3 py-2.5 transition hover:bg-white/5 focus:bg-white/5 focus:outline-none">
@@ -104,7 +104,7 @@ export default function Navbar() {
                 </div>
               ) : null}
             </div>
-            <Link href="/contact" className="text-base font-medium text-white/85 transition hover:text-white">
+            <Link href="/contact" className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/75 transition hover:text-white">
               Contact
             </Link>
           </nav>
@@ -112,9 +112,9 @@ export default function Navbar() {
           <div className="hidden items-center gap-3 lg:flex">
             <Link
               href="/quote"
-              className="inline-flex items-center gap-2 bg-[var(--cx-gold)] px-5 py-3 text-base font-semibold text-[var(--cx-void)] transition hover:bg-[var(--cx-gold-bright)]"
+              className="inline-flex items-center gap-2 bg-[var(--cx-gold)] px-5 py-3 text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--cx-void)] transition hover:bg-[var(--cx-gold-bright)]"
             >
-              Get a quote
+              Get a Quote
             </Link>
             <Link
               href={whatsappLink}
@@ -179,7 +179,7 @@ export default function Navbar() {
                 {item.label}
               </Link>
             ))}
-            <p className="pb-2 pt-6 text-xs font-bold uppercase tracking-[0.2em] text-[var(--cx-gold)]">Tools</p>
+            <p className="pb-2 pt-6 text-xs font-bold uppercase tracking-[0.2em] text-[var(--cx-gold)]">Construction Tools</p>
             {toolItems.map((item) => (
               <Link
                 key={item.href}
@@ -204,7 +204,7 @@ export default function Navbar() {
                 onClick={() => setMobileOpen(false)}
                 className="inline-flex items-center justify-center bg-[var(--cx-gold)] px-5 py-4 text-base font-bold text-[var(--cx-void)]"
               >
-                Get a quote
+                Get a Quote
               </Link>
               <Link
                 href={whatsappLink}

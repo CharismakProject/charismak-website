@@ -21,6 +21,7 @@ export default function MarketplaceSafetyPage() {
           <div className="flex items-start gap-4">
             <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-[#F2B544] text-[#071E33]"><ShieldCheck className="h-6 w-6" /></span>
             <div>
+              <p className="text-[10px] font-black uppercase tracking-[0.18em] text-[#F2B544]">Marketplace safety</p>
               <h1 className="mt-2 text-3xl font-black tracking-[-0.03em] md:text-5xl">Verify before you pay, deliver or release goods.</h1>
               <p className="mt-4 max-w-3xl text-sm leading-7 text-white/70 md:text-base">Charismak helps buyers discover construction prices, suppliers and artisans. The final transaction remains between the buyer and seller, so both parties should independently confirm the important details before committing.</p>
             </div>

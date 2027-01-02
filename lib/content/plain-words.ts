@@ -28,21 +28,32 @@ const TEXT: Record<string, string> = {
     "Screeding, tiling, painting, ceilings, facade details and fittings.",
   "Residential projects planned and built around practical layouts, durable materials, good workmanship and long-term use.":
     "Homes with practical layouts and durable materials, planned and built by one team.",
-  // Projects: one-line introductions are dropped where the description already says it
-  "Renovation and completion of a multi-use commercial facility in Gwarimpa, Abuja.": "",
-  "Specialist construction delivery for a residential development in Jahi, Abuja.": "",
-  "Interior renovation and finishing for a contemporary wellness environment.": "",
-  "International quantity surveying and construction delivery experience in Djibouti.": "",
-  "Quantity surveying and project coordination experience across structural steel fabrication and installation.": "",
-  "Office renovation and completion supported by cost management and site coordination.": "",
-  "Residential cost management and construction coordination experience.": "",
-  "Residential project experience covering cost planning, measurement and construction monitoring.": "",
-  "Cost management and project coordination experience on building developments in Maitama.": "",
-  "Institutional building experience supported by quantity surveying and cost control.": "",
-  "Residential quantity surveying and cost management experience.": "",
-  "Residential quantity surveying and project coordination in Asokoro, Abuja.": "",
-  // Projects: names and descriptions
-  "2 Bedroom Residential Apartment": "Two-bedroom home, Mpape",
+  // Projects: one-line introductions
+  "Renovation and completion of a multi-use commercial facility in Gwarimpa, Abuja.":
+    "A showroom, an office and a workshop in Gwarimpa, Abuja.",
+  "Specialist construction delivery for a residential development in Jahi, Abuja.":
+    "A residential development in Jahi, Abuja. We are on site now.",
+  "Interior renovation and finishing for a contemporary wellness environment.":
+    "The inside of a spa in Abuja, renovated and finished.",
+  "International quantity surveying and construction delivery experience in Djibouti.":
+    "A housing estate in Djibouti, East Africa.",
+  "Quantity surveying and project coordination experience across structural steel fabrication and installation.":
+    "Steelwork measured, made and installed.",
+  "Office renovation and completion supported by cost management and site coordination.":
+    "An office renovated and completed in Abuja.",
+  "Residential cost management and construction coordination experience.":
+    "Measurement and cost control on a block of flats.",
+  "Residential project experience covering cost planning, measurement and construction monitoring.":
+    "Large private homes in Abuja.",
+  "Cost management and project coordination experience on building developments in Maitama.":
+    "Two developments in Maitama, Abuja.",
+  "Institutional building experience supported by quantity surveying and cost control.":
+    "A teaching building, measured and costed.",
+  "Residential quantity surveying and cost management experience.":
+    "A private residence, measured and costed.",
+  "Residential quantity surveying and project coordination in Asokoro, Abuja.":
+    "A block of flats in Asokoro, Abuja.",
+  // Projects: descriptions
   "Renovation and completion works for a combined showroom, office and workshop facility in Gwarimpa. Charismak coordinated the remaining building works, finishes, services interfaces and close-out activities required to bring the facility into operational use.":
     "A showroom, an office and a workshop on one site in Gwarimpa. As main contractor we renovated and completed it: the remaining building work, the finishes, coordination with building services, and the last items needed before it could open.",
   "Specialist construction works within an ongoing residential development in Jahi, including masonry, temporary works, ceiling and tiling activities, plumbing coordination, finishing works and quality monitoring.":
@@ -86,36 +97,14 @@ const TEXT: Record<string, string> = {
 
 export const plain = (text: string) => TEXT[text] ?? TEXT[text.trim()] ?? text;
 
-/** "Professional Project Reference" and similar say nothing to a visitor; keep only a real status. */
-const plainStatus = (status: string) =>
-  /reference/i.test(status) ? (/complet/i.test(status) ? "Completed" : "") : status.trim();
-
 export const plainProject = <T extends Project>(project: T): T => ({
   ...project,
-  title: plain(project.title).trim(),
-  heroTitle: project.heroTitle ? plain(project.heroTitle) || undefined : undefined,
+  heroTitle: project.heroTitle ? plain(project.heroTitle) : undefined,
   summary: plain(project.summary),
-  status: plainStatus(project.status),
 });
 
 export const plainPerson = <T extends Person>(person: T): T => ({ ...person, bio: plain(person.bio) });
 
-/** "Gwarimpa, Abuja. Completed, main contractor." */
-export function jobLine(project: Project): string {
-  const place = project.location.replace(/,\s*Nigeria$/, "");
-  const detail = [project.status, project.role].filter(Boolean).join(", ");
-  return detail ? `${place}. ${detail.charAt(0)}${detail.slice(1).toLowerCase()}.` : place;
-}
-
-/** Site photo captions: phone file numbers and repeated project names are replaced by the saved note. */
-export function plainCaption(title: string, note: string, projectTitle: string): string {
-  const clean = title.replace(/[.,\s]+$/, "").trim();
-  const nameOnly = clean.replace(/\s*\(\d+\)$/, "").toLowerCase();
-  const useless = !clean || /^\d{5,}$/.test(clean) || /progress update/i.test(clean) || projectTitle.toLowerCase().startsWith(nameOnly);
-  // "Marking Levels" reads as "Marking levels". Capitals such as POP and words from the job's own name stay as typed.
-  if (!useless) {
-    const names = new Set([...projectTitle.split(/\W+/), "Abuja", "Nigeria"]);
-    return clean.replace(/ ([A-Z][a-z]+)/g, (all, word: string) => (names.has(word) ? all : ` ${word.toLowerCase()}`));
-  }
-  return note && note.length <= 60 ? note : "Site photo";
-}
+/** Site photo captions that are only a phone file number are replaced by the saved note. */
+export const plainCaption = (title: string, note: string) =>
+  /^\d{5,}$/.test(title.trim()) ? (note && note.length <= 60 ? note : "Site photo") : title;

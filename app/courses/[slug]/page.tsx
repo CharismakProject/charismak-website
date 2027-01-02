@@ -22,7 +22,7 @@ export default async function CoursePage({ params }: Props) {
       <section className="bg-[#071E33] px-5 py-16 text-white md:px-8">
         <div className="mx-auto max-w-5xl">
           <Link href="/courses" className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-white/60 hover:text-white"><ArrowLeft className="h-4 w-4" /> Courses</Link>
-          <p className="mt-8 text-xs font-bold uppercase tracking-[0.3em] text-[#F2B544]">{LEVEL_LABEL[course.level]}{course.audience ? `, ${course.audience}` : ""}, {lessons.length} lesson{lessons.length === 1 ? "" : "s"}</p>
+          <p className="mt-8 text-xs font-bold uppercase tracking-[0.3em] text-[#F2B544]">{LEVEL_LABEL[course.level]}{course.audience ? ` · ${course.audience}` : ""} · {lessons.length} lesson{lessons.length === 1 ? "" : "s"}</p>
           <h1 className="mt-4 text-4xl font-semibold leading-[1.05] tracking-[-0.04em] sm:text-5xl">{course.title}</h1>
           <p className="mt-5 max-w-3xl leading-8 text-white/72">{course.summary}</p>
           <div className="mt-8 flex flex-wrap gap-3">
@@ -36,7 +36,7 @@ export default async function CoursePage({ params }: Props) {
           {lessons.map((lesson) => (
             <li key={lesson.id}>
               <Link href={`/courses/${course.slug}/${lesson.position}`} className="group flex items-start gap-5 p-6 hover:bg-[#F7F8FA]">
-                <span className="text-sm font-bold tracking-[0.2em] text-[#C8A45D]">{lesson.position}</span>
+                <span className="text-sm font-bold tracking-[0.2em] text-[#C8A45D]">{String(lesson.position).padStart(2, "0")}</span>
                 <span className="flex-1">
                   <span className="block text-lg font-semibold text-[#071E33] group-hover:text-[#0D3B66]">{lesson.title}</span>
                   {lesson.summary ? <span className="mt-1 block text-sm leading-7 text-[#3A4653]">{lesson.summary}</span> : null}

@@ -4,7 +4,7 @@ import { createClient } from "@supabase/supabase-js";
 import { people, services, type Person, type Project } from "@/app/site-data";
 import { publicProjects as fallbackProjects } from "@/lib/content/public-projects";
 import { plain, plainPerson, plainProject } from "@/lib/content/plain-words";
-import { withRealPictures, withRealPortrait } from "@/lib/content/real-pictures";
+import { withRealPictures } from "@/lib/content/real-pictures";
 import { rowToSitePicture, type SitePicture } from "@/lib/content/site-pictures";
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim() || "https://mxjtxcajzopjahzqwwvf.supabase.co";
@@ -128,7 +128,7 @@ export async function loadPublishedProject(slug: string): Promise<Project | null
 }
 
 export async function loadPublishedPeople(): Promise<Person[]> {
-  return (await cachedPublishedPeople()).map((person) => plainPerson(withRealPortrait(person)));
+  return (await cachedPublishedPeople()).map((person) => plainPerson(person));
 }
 
 export async function loadWebsiteContent(section?: string): Promise<ManagedWebsiteContent[]> {
