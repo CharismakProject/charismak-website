@@ -15,6 +15,7 @@ const staticRoutes: Array<{
   { path: "/", changeFrequency: "weekly", priority: 1 },
   { path: "/about", changeFrequency: "monthly", priority: 0.8 },
   { path: "/services", changeFrequency: "monthly", priority: 0.9 },
+  { path: "/services/solar-energy", changeFrequency: "monthly", priority: 0.9 },
   { path: "/projects", changeFrequency: "weekly", priority: 0.9 },
   { path: "/leadership", changeFrequency: "monthly", priority: 0.6 },
   { path: "/vision", changeFrequency: "monthly", priority: 0.55 },

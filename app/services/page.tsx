@@ -10,10 +10,12 @@ import {
   HardHat,
   Home,
   ShieldCheck,
+  Sun,
   Wrench,
 } from "lucide-react";
 import { loadPublishedServices } from "@/lib/content/website-cms";
 import { createSeoMetadata } from "@/lib/seo";
+import { ENERGY_SERVICE_PATH } from "@/lib/energy-service";
 
 export const metadata = createSeoMetadata({
   title: "Construction Services in Abuja & Across Nigeria",
@@ -149,6 +151,15 @@ export default async function ServicesPage() {
               );
             })}
           </div>
+
+          <Link href={ENERGY_SERVICE_PATH} className="group mt-5 flex flex-col gap-5 bg-white p-7 shadow-[0_10px_35px_rgba(7,30,51,0.06)] transition duration-300 hover:shadow-[0_20px_50px_rgba(7,30,51,0.12)] md:flex-row md:items-center">
+            <span className="grid h-13 w-13 shrink-0 place-items-center rounded-full bg-[#F7F8FA] text-[#0D3B66]"><Sun className="h-6 w-6" /></span>
+            <span className="flex-1">
+              <strong className="block text-xl font-semibold text-[#071E33]">Solar & Energy-Efficient Buildings</strong>
+              <span className="mt-2 block max-w-3xl text-sm leading-7 text-[#3A4653]">Solar power for homes, new energy-efficient houses, and upgrades that keep existing buildings cooler on less electricity.</span>
+            </span>
+            <span className="inline-flex items-center gap-2 text-sm font-bold text-[#0D3B66] transition group-hover:text-[#C8A45D]">See How It Works <ArrowRight className="h-4 w-4" /></span>
+          </Link>
         </div>
       </section>
 

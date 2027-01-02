@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
   CheckCircle2,
@@ -11,10 +11,19 @@ import {
   XCircle,
 } from "lucide-react";
 import { projects, services } from "../site-data";
+import { ENERGY_SERVICE_TITLE } from "@/lib/energy-service";
 
 export default function QuotePage() {
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
+  const serviceRef = useRef<HTMLSelectElement>(null);
+
+  // A link such as /quote?service=... opens the form with that service already chosen.
+  useEffect(() => {
+    const wanted = new URLSearchParams(window.location.search).get("service");
+    const select = serviceRef.current;
+    if (wanted && select && Array.from(select.options).some((option) => option.value === wanted)) select.value = wanted;
+  }, []);
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -141,9 +150,10 @@ export default function QuotePage() {
               <input name="email" required type="email" placeholder="Email address" className="border border-[#0D3B66]/15 bg-white px-4 py-4 outline-none" />
 
               <div className="grid gap-5 sm:grid-cols-2">
-                <select name="service" required defaultValue="" className="border border-[#0D3B66]/15 bg-white px-4 py-4 outline-none">
+                <select ref={serviceRef} name="service" required defaultValue="" className="border border-[#0D3B66]/15 bg-white px-4 py-4 outline-none">
                   <option value="" disabled>Select a service</option>
                   {services.map((service) => <option key={service.title}>{service.title}</option>)}
+                  <option>{ENERGY_SERVICE_TITLE}</option>
                 </select>
 
                 <select name="referenceProject" defaultValue="" className="border border-[#0D3B66]/15 bg-white px-4 py-4 outline-none">

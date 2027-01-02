@@ -12,6 +12,7 @@ import {
   HardHat,
   Home,
   ShieldCheck,
+  Sun,
   Wrench,
 } from "lucide-react";
 
@@ -23,6 +24,7 @@ import HeroSlider, { type HeroSlide } from "@/components/home/hero-slider";
 import { isFestive } from "@/lib/festive";
 import { selectSliderPictures } from "@/lib/content/site-pictures";
 import { createSeoMetadata } from "@/lib/seo";
+import { ENERGY_SERVICE_PATH } from "@/lib/energy-service";
 import {
   loadPublishedProjects,
   loadPublishedSitePictures,
@@ -328,6 +330,14 @@ export default async function HomePage() {
               );
             })}
           </div>
+          <Link href={ENERGY_SERVICE_PATH} className="group mt-5 flex flex-col gap-4 border border-white/10 bg-[var(--cx-deep)] p-5 transition hover:bg-[var(--cx-panel)] sm:flex-row sm:items-center sm:p-7">
+            <Sun className="h-7 w-7 shrink-0 text-[var(--cx-gold)]" />
+            <span className="flex-1">
+              <strong className="block text-base font-semibold text-white sm:text-lg">Solar power and energy-efficient homes</strong>
+              <span className="mt-1 block text-sm leading-6 text-white/75">Cooler homes that need less electricity, with solar sized to match.</span>
+            </span>
+            <span className="cx-link">See How It Works <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" /></span>
+          </Link>
         </div>
       </CxSection>
 
