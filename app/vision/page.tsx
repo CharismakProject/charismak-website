@@ -29,10 +29,10 @@ const textValue = (value: unknown, fallback: string) => {
 };
 
 const deliveryProcess = [
-  { title: "Understand", text: "We clarify the brief, priorities, constraints, site conditions and the result the client wants to achieve.", icon: SearchCheck },
-  { title: "Plan", text: "Scope, sequence, responsibilities, procurement needs and reporting expectations are defined before execution.", icon: ClipboardCheck },
-  { title: "Deliver", text: "Construction is coordinated through practical supervision, quality checks and disciplined project control.", icon: HardHat },
-  { title: "Handover", text: "Completed work is reviewed, documented and prepared for an organised, professional handover.", icon: ShieldCheck },
+  { title: "Understand", text: "We visit the site and ask what you want, what you can spend and when you need it.", icon: SearchCheck },
+  { title: "Plan", text: "We agree what is included, who does what, what to buy first and how we will report to you.", icon: ClipboardCheck },
+  { title: "Deliver", text: "We supervise the work and check the quality and the cost as it goes on.", icon: HardHat },
+  { title: "Handover", text: "We inspect the finished work, fix what is outstanding and hand it over with its records.", icon: ShieldCheck },
 ];
 
 export default async function VisionPage() {
@@ -48,7 +48,7 @@ export default async function VisionPage() {
         <div className="relative mx-auto max-w-7xl">
           <p className="mb-5 text-xs font-bold uppercase tracking-[0.32em] text-[#F2B544]">Vision, mission & values</p>
           <h1 className="max-w-5xl text-5xl font-semibold leading-[1.02] tracking-[-0.04em] sm:text-6xl lg:text-7xl">Building a company known for<span className="mt-2 block text-[#E8C77F]">trust, control and lasting value.</span></h1>
-          <p className="mt-7 max-w-3xl text-base leading-8 text-white/72 md:text-lg">Our vision, mission and values shape how we work with clients, manage projects and make decisions on site.</p>
+          <p className="mt-7 max-w-3xl text-base leading-8 text-white/72 md:text-lg">What we want to be known for, and how we try to work with every client.</p>
         </div>
       </section>
 
@@ -62,7 +62,7 @@ export default async function VisionPage() {
       <section className="bg-[#F7F8FA] px-5 py-20 md:px-8">
         <div className="mx-auto max-w-7xl">
           <p className="mb-4 text-xs font-bold uppercase tracking-[0.28em] text-[#C8A45D]">Core Values</p>
-          <div className="grid gap-8 lg:grid-cols-[0.55fr_1.45fr] lg:items-end"><h2 className="text-3xl font-semibold leading-tight tracking-[-0.03em] text-[#071E33] md:text-5xl">The principles behind the work.</h2><p className="max-w-2xl text-base leading-8 text-[#3A4653] lg:justify-self-end">These values guide our relationships, technical decisions, communication and responsibility on every project.</p></div>
+          <div className="grid gap-8 lg:grid-cols-[0.55fr_1.45fr] lg:items-end"><h2 className="text-3xl font-semibold leading-tight tracking-[-0.03em] text-[#071E33] md:text-5xl">The principles behind the work.</h2><p className="max-w-2xl text-base leading-8 text-[#3A4653] lg:justify-self-end">This is what you can hold us to on any job.</p></div>
           <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">{company.values.map((value, index) => <article key={value} className="bg-white p-6 shadow-[0_8px_28px_rgba(7,30,51,0.06)]"><div className="flex items-center justify-between"><CheckCircle2 className="h-6 w-6 text-[#0D3B66]" /><span className="text-xs font-bold tracking-[0.18em] text-[#C8A45D]">0{index + 1}</span></div><h3 className="mt-8 text-lg font-semibold text-[#071E33]">{value}</h3></article>)}</div>
         </div>
       </section>

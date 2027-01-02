@@ -138,7 +138,7 @@ export default function MarketPriceBrowser() {
             Check prices in the units people actually buy.
           </h1>
           <p className="mt-5 max-w-3xl text-sm leading-7 text-white/70 md:text-base">
-            Search materials, labour and equipment in the units people buy. Every price shows its source and when it was last checked — prices still vary by supplier, location, quantity, delivery and date, so confirm before you buy.
+            Look up materials, labour and equipment by the bag, length, trip or day. Each price shows where it came from and when it was last checked. Prices change with supplier, place and quantity, so confirm before you buy.
           </p>
 
           <div className="mt-7 grid overflow-hidden rounded-2xl bg-white sm:grid-cols-[1fr_220px]">

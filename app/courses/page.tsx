@@ -25,7 +25,7 @@ export default async function CoursesPage() {
         <div className="relative mx-auto max-w-7xl">
           <p className="mb-5 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.32em] text-[#F2B544]"><GraduationCap className="h-4 w-4" /> Learning</p>
           <h1 className="max-w-4xl text-5xl font-semibold leading-[1.02] tracking-[-0.04em] sm:text-6xl">Courses & study guides</h1>
-          <p className="mt-6 max-w-3xl text-base leading-8 text-white/72 md:text-lg">Step-by-step lessons and downloadable study guides on quantity surveying, building technology and site practice — written for students and early-career professionals in Nigeria.</p>
+          <p className="mt-6 max-w-3xl text-base leading-8 text-white/72 md:text-lg">Free lessons and PDF guides on quantity surveying, building technology and site work, for students and people starting out in Nigeria.</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/blog" className="inline-flex items-center gap-2 border border-white/25 px-5 py-3 text-sm font-bold text-white hover:border-white">Constru News Channel <ArrowRight className="h-4 w-4" /></Link>
             <Link href="/construction-explorer" className="inline-flex items-center gap-2 border border-white/25 px-5 py-3 text-sm font-bold text-white hover:border-white">Learn construction in 3D <ArrowRight className="h-4 w-4" /></Link>

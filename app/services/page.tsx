@@ -27,22 +27,22 @@ export const metadata = createSeoMetadata({
 const deliveryProcess = [
   {
     title: "Understand the project",
-    text: "We review the brief, site conditions, priorities, budget and what the client needs the finished work to achieve.",
+    text: "We visit the site, look at your drawings or BOQ, and ask what you want and what you can spend.",
     icon: ClipboardCheck,
   },
   {
     title: "Plan the work",
-    text: "We define the scope, responsibilities, sequence, procurement needs and programme before execution.",
+    text: "We write down what is included, who does what, what to buy first and how long it should take.",
     icon: Building2,
   },
   {
     title: "Build and supervise",
-    text: "The work is coordinated on site with regular checks on materials, workmanship, safety and progress.",
+    text: "We supervise the work and check the materials, workmanship and safety as it goes on.",
     icon: HardHat,
   },
   {
     title: "Inspect and hand over",
-    text: "Completed work is checked, outstanding items are closed and the project is prepared for handover.",
+    text: "We go round the finished job, fix what is outstanding and hand it over to you.",
     icon: ShieldCheck,
   },
 ];
@@ -73,7 +73,7 @@ export default async function ServicesPage() {
             <span className="mt-2 block text-[#E8C77F]">the needs of your project.</span>
           </h1>
           <p className="mt-7 max-w-3xl text-base leading-8 text-white/72 md:text-lg">
-            New construction, renovation, project management, fabrication and technical support — handled as part of one coordinated project team where required.
+            Take us on for one part of a job or for all of it. We work in Abuja and elsewhere in Nigeria.
           </p>
           <div className="mt-9 flex flex-wrap gap-4">
             <Link
@@ -118,7 +118,7 @@ export default async function ServicesPage() {
               </h2>
             </div>
             <p className="max-w-2xl text-base leading-8 text-[#3A4653] lg:justify-self-end">
-              Services can be provided individually or combined where a project needs one team to coordinate more of the work.
+              You can ask for just one of these, or have us run the whole job.
             </p>
           </div>
 
@@ -163,7 +163,7 @@ export default async function ServicesPage() {
               Good construction starts with a clear scope and a workable plan.
             </h2>
             <p className="mt-6 text-base leading-8 text-white/68">
-              Early decisions about scope, drawings, procurement and sequence reduce avoidable changes once work is underway.
+              Changing your mind on paper costs little. Changing it after the blocks are laid costs a lot. That is why we settle the drawings, the scope and the buying first.
             </p>
           </div>
 

@@ -53,7 +53,7 @@ export default function ProjectsClient({ initialProjects }: { initialProjects: P
             <span className="mt-2 block text-[#E8C77F]">across different project environments.</span>
           </h1>
           <p className="mt-7 max-w-3xl text-base leading-8 text-white/72 md:text-lg">
-            A selection of Charismak contracts and professional project experience across construction, renovation, specialist works, quantity surveying and project delivery.
+            Jobs Charismak has done or is doing now, followed by work our managing director did for other companies.
           </p>
         </div>
       </section>
@@ -74,7 +74,7 @@ export default function ProjectsClient({ initialProjects }: { initialProjects: P
               <h2 className="text-3xl font-semibold leading-tight tracking-[-0.03em] text-[#071E33] md:text-5xl">Selected Projects &amp; Professional Experience</h2>
             </div>
             <p className="max-w-2xl text-base leading-8 text-[#3A4653] lg:justify-self-end">
-              Projects delivered by Charismak Project Nigeria Limited are listed first. Separately, we show assignments our Managing Director carried out while working with other organisations — these are professional experience, not Charismak company projects.
+              Charismak’s own jobs come first. Below them is work our managing director did while employed by other companies. Those were not Charismak contracts.
             </p>
           </div>
 
@@ -127,7 +127,7 @@ export default function ProjectsClient({ initialProjects }: { initialProjects: P
                     Managing Director&apos;s professional experience <span className="text-sm font-normal text-[#3A4653]/70">({professionalFiltered.length})</span>
                   </h3>
                   <p className="mt-2 max-w-4xl text-sm leading-7 text-[#3A4653]">
-                    Assignments delivered by the Managing Director while working with other construction organisations in Nigeria and internationally. Each card names the organisation and the role held. These were not contracts of Charismak Project Nigeria Limited.
+                    Work he did for other construction companies in Nigeria and Djibouti. Each card names the company and the role he held. These were not contracts of Charismak Project Nigeria Limited.
                   </p>
                 </div>
               </div>

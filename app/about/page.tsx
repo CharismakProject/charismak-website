@@ -32,17 +32,17 @@ const textValue = (value: unknown, fallback: string) => {
 const principles = [
   {
     title: "Clear responsibilities",
-    text: "Everyone involved should know what is required, who is responsible and what comes next.",
+    text: "You know who is in charge of the job, and each worker knows what to do and who to answer to.",
     icon: Target,
   },
   {
     title: "Quality on site",
-    text: "Materials, workmanship and completed activities are checked throughout construction, not only at handover.",
+    text: "We check materials and workmanship while the job is going on, because faults are cheaper to fix before they are covered.",
     icon: ShieldCheck,
   },
   {
     title: "Straightforward communication",
-    text: "Clients receive useful updates, clear options and practical recommendations as the work progresses.",
+    text: "We tell you how the work is going, what needs your decision and what the options are.",
     icon: BadgeCheck,
   },
 ];
@@ -132,7 +132,7 @@ export default async function AboutPage() {
             </h2>
             <p className="mt-6 text-base leading-8 text-[#3A4653]">{overview}</p>
             <p className="mt-5 text-base leading-8 text-[#3A4653]">
-              We combine construction management, quantity surveying, site supervision, procurement coordination and quality control so the project is looked at as a whole rather than as separate tasks.
+              Our managing director, Abiodun Christopher Akinola, MNIQS, is a quantity surveyor who has worked on sites in Nigeria and Djibouti. He spent those years measuring work, preparing bills and checking what contractors claimed. Now he does the same from the builder’s side.
             </p>
             <div className="mt-9 grid gap-px overflow-hidden border border-[#0D3B66]/10 bg-[#0D3B66]/10 sm:grid-cols-2">
               {company.values.map((value) => (
@@ -175,7 +175,7 @@ export default async function AboutPage() {
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#F2B544]">Our Capability</p>
                 <p className="mt-4 text-xl font-semibold leading-8">
-                  Construction, renovation, engineering, consultancy, project management and specialist works.
+                  New buildings, renovation, civil and steel work, finishing, and managing projects for owners.
                 </p>
               </div>
             </div>
@@ -193,7 +193,7 @@ export default async function AboutPage() {
               </h2>
             </div>
             <p className="max-w-2xl text-base leading-8 text-[#3A4653] lg:justify-self-end">
-              We organise the work around the agreed scope, practical site decisions and regular communication from mobilisation to handover.
+              We agree the scope and the price first. After that, someone is on site to supervise, and you hear from us until handover.
             </p>
           </div>
 

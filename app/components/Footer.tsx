@@ -32,7 +32,7 @@ export default async function Footer() {
               Let’s build something that works well and lasts.
             </h2>
             <p className="mt-6 max-w-2xl text-base leading-8 text-white/80">
-              Construction, renovation, engineering and project management with clear planning, close site supervision and practical attention to cost.
+              Send us the location and what you have so far. Drawings help, but they are not essential.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">

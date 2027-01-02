@@ -23,6 +23,7 @@ import { FestiveGreeting } from "@/components/festive/festive";
 import HeroSlider, { type HeroSlide } from "@/components/home/hero-slider";
 import { isFestive } from "@/lib/festive";
 import { selectSliderPictures } from "@/lib/content/site-pictures";
+import { plainCaption } from "@/lib/content/plain-words";
 import { createSeoMetadata } from "@/lib/seo";
 import {
   loadPublishedProjects,
@@ -59,25 +60,25 @@ const processSteps = [
   {
     number: "01",
     title: "Plan",
-    text: "We agree the brief, scope, site conditions, priorities and budget before work starts.",
+    text: "Send us the location and what you have: drawings, a BOQ, or only the idea. We look at the site and settle the scope and budget with you before work starts.",
     icon: ClipboardCheck,
   },
   {
     number: "02",
     title: "Coordinate",
-    text: "Drawings, procurement, programme and site activities are brought together around the agreed scope.",
+    text: "We sort out the drawings, order the materials and set the order of work, so each trade knows when to come in.",
     icon: Building2,
   },
   {
     number: "03",
     title: "Build",
-    text: "Work is supervised on site with attention to quality, safety, cost and practical construction decisions.",
+    text: "We supervise the work on site and check the materials and workmanship as it goes on.",
     icon: Hammer,
   },
   {
     number: "04",
     title: "Complete",
-    text: "We inspect the work, close outstanding items and prepare the project for handover.",
+    text: "We inspect the finished job, fix what is outstanding and hand it over.",
     icon: BadgeCheck,
   },
 ];
@@ -85,22 +86,22 @@ const processSteps = [
 const strengths = [
   {
     title: "Planning & coordination",
-    text: "The work, people, information and procurement are organised before they become site problems.",
+    text: "Materials, workers and drawings are arranged before the day they are needed.",
     icon: ClipboardCheck,
   },
   {
     title: "Cost awareness",
-    text: "We consider the cost effect of scope, materials and construction decisions throughout delivery.",
+    text: "Our managing director is a quantity surveyor. The cost is worked out before work starts and checked as the job goes on.",
     icon: Building2,
   },
   {
     title: "Quality supervision",
-    text: "Materials and workmanship are checked at the stages that matter most.",
+    text: "We check the materials when they arrive and the work before the next stage covers it.",
     icon: ShieldCheck,
   },
   {
     title: "Practical solutions",
-    text: "Decisions are made with buildability, durability, use and maintenance in mind.",
+    text: "We choose details that can be built properly here and repaired easily later.",
     icon: Wrench,
   },
 ];
@@ -176,7 +177,7 @@ export default async function HomePage() {
       alt: picture.altText || `${picture.title} — ${project?.title ?? picture.projectTitle}`,
       projectTitle: project?.title ?? picture.projectTitle,
       location: picture.projectLocation || project?.location || "",
-      title: picture.title,
+      title: plainCaption(picture.title, picture.summary),
       date: formatUpdateDate(picture.updateDate),
       href: `/projects/${picture.projectSlug}`,
     };
@@ -213,7 +214,7 @@ export default async function HomePage() {
                 <span className="block text-[var(--cx-gold)]">Built to last.</span>
               </h1>
               <p className="cx-lead mt-8 max-w-2xl text-base md:text-lg">
-                Charismak Project Nigeria Limited is an Abuja-based construction company handling building construction, renovation, engineering, cost planning and project management from planning through completion.
+                We build, renovate and finish homes, showrooms and offices in Abuja. Our managing director is a quantity surveyor, so the cost is worked out before work starts and checked as the job goes on.
               </p>
               <div className="mt-10 flex flex-wrap gap-3">
                 <Link href="/quote" className="cx-btn cx-btn-primary">Start Your Project <ArrowRight className="h-4 w-4" /></Link>
@@ -311,7 +312,7 @@ export default async function HomePage() {
               <h2 className="cx-title text-4xl md:text-6xl">Construction services from planning to handover.</h2>
             </div>
             <div>
-              <p className="cx-lead text-base">Construction, renovation, engineering, project management and finishing services organised around the needs of each project.</p>
+              <p className="cx-lead text-base">Take us on for one part of a job or for all of it. We work in Abuja and elsewhere in Nigeria.</p>
               <Link href="/services" className="cx-btn cx-btn-primary mt-7">Explore Our Services <ArrowRight className="h-4 w-4" /></Link>
             </div>
           </div>
@@ -344,7 +345,7 @@ export default async function HomePage() {
               <h2 className="cx-title text-4xl md:text-6xl">From the first brief to final handover.</h2>
             </div>
             <p className="cx-lead text-base">
-              Every project is different, but the basics stay the same: understand the work, coordinate it properly, supervise construction and close it out well.
+              You need a site and an idea of what you want. Drawings and a BOQ help, but we can start without them.
             </p>
           </div>
           <div className="relative mt-16 grid gap-10 sm:grid-cols-2 xl:grid-cols-4">
@@ -378,7 +379,7 @@ export default async function HomePage() {
           <div className="flex flex-col justify-center bg-[var(--cx-deep)] p-8 md:p-14">
             <h2 className="cx-title text-3xl md:text-5xl">Check your budget and current prices before you start.</h2>
             <p className="cx-lead mt-6 text-base">
-              Use the estimator for an early cost range, then check the price catalogue for current material and supplier references.
+              The estimator gives you an early cost range without an account. The price list shows what materials cost and when each price was last checked.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Link href="/estimator" className="cx-btn cx-btn-primary"><Calculator className="h-4 w-4" /> Estimator</Link>

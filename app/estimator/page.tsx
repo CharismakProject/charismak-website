@@ -36,7 +36,7 @@ export default function EstimatorPage() {
               Estimate a project before you commit.
             </h1>
             <p className="mt-7 max-w-3xl text-base leading-8 text-white/72 md:text-lg">
-              Start with a quick budget, build a more detailed cost estimate, or calculate material quantities for a specific work item.
+              There are three ways to find out the cost, depending on how much you already know.
             </p>
             <div className="mt-9 flex flex-wrap gap-4">
               <a
@@ -68,7 +68,7 @@ export default function EstimatorPage() {
               <p className="mt-8 text-xs font-bold uppercase tracking-[0.2em] text-[#F2B544]">Quick Estimate</p>
               <h2 className="mt-3 text-2xl font-semibold">Early project budget</h2>
               <p className="mt-4 text-sm leading-7 text-white/65">
-                Use the main project details you already know and get a planning cost range.
+                Answer a few questions and get a planning range.
               </p>
               <a href="#quick-estimate" className="mt-7 inline-flex items-center gap-2 text-sm font-bold text-white">
                 Start quick <ArrowRight className="h-4 w-4 text-[#F2B544]" />
@@ -82,7 +82,7 @@ export default function EstimatorPage() {
               <p className="mt-8 text-xs font-bold uppercase tracking-[0.2em] text-[#F2B544]">Detailed Estimate</p>
               <h2 className="mt-3 text-2xl font-semibold">More project detail</h2>
               <p className="mt-4 text-sm leading-7 text-white/65">
-                Use measured quantities, specifications and construction systems when you need a stronger cost plan.
+                Add measured quantities and specifications for a closer figure.
               </p>
               <Link href="/estimator/detailed" className="mt-7 inline-flex items-center gap-2 text-sm font-bold text-white">
                 Open detailed estimate <ArrowRight className="h-4 w-4 text-[#F2B544]" />
@@ -96,7 +96,7 @@ export default function EstimatorPage() {
               <p className="mt-8 text-xs font-bold uppercase tracking-[0.2em] text-[#F2B544]">Material Estimate</p>
               <h2 className="mt-3 text-2xl font-semibold">Material quantities</h2>
               <p className="mt-4 text-sm leading-7 text-white/65">
-                Calculate materials for concrete, blocks, reinforcement, finishes, roofing and other common work items.
+                Work out the concrete, blocks, reinforcement, roofing and finishes for one piece of work.
               </p>
               <Link href="/estimator/materials" className="mt-7 inline-flex items-center gap-2 text-sm font-bold text-white">
                 Estimate materials <ArrowRight className="h-4 w-4 text-[#F2B544]" />
@@ -116,7 +116,7 @@ export default function EstimatorPage() {
               Use more project information when you need more certainty.
             </h2>
             <p className="mt-5 max-w-3xl text-sm leading-7 text-[#3A4653]">
-              Quick estimates are for early planning. Drawings, measured quantities, site conditions and specifications should be reviewed before a construction budget is treated as final.
+              A quick estimate is for early planning. Before you treat a budget as final, have the drawings, quantities, site conditions and specification checked.
             </p>
             <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm text-[#3A4653]">
               {["Drawings review", "Measured quantities", "Specification check", "Current rate check"].map((item) => (
@@ -152,7 +152,7 @@ export default function EstimatorPage() {
             </span>
             <div>
               <h2 className="text-xl font-semibold">Need current material prices too?</h2>
-              <p className="mt-1 text-sm text-white/65">Check the public price catalogue and supplier listings.</p>
+              <p className="mt-1 text-sm text-white/65">See what materials cost and who sells them.</p>
             </div>
           </div>
           <Link href="/prices" className="inline-flex items-center gap-2 text-sm font-bold text-[#F2B544]">

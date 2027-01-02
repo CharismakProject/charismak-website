@@ -37,12 +37,12 @@ export default function DetailedEstimatorPage() {
               Understand your likely
               <span className="mt-2 block text-[#E8C77F]">construction budget in detail.</span>
             </h1>
-            <p className="mt-7 max-w-2xl text-base leading-8 text-white/72 md:text-lg">Answer the questions you know and get a preliminary cost range based on project type, size, accommodation, specification, location and other major construction cost drivers.</p>
+            <p className="mt-7 max-w-2xl text-base leading-8 text-white/72 md:text-lg">Answer the questions you can. You get a preliminary cost range based on the type of project, its size, rooms, specification and location.</p>
             <div className="mt-9 flex flex-wrap gap-4">
               <a href="#quick-building-cost" className="inline-flex items-center gap-3 bg-[#0D3B66] px-7 py-4 text-sm font-bold text-white transition hover:bg-[#C8A45D] hover:text-[#071E33]">Start detailed estimate <ArrowRight className="h-5 w-5" /></a>
               <Link href="/estimator" className="inline-flex items-center gap-3 border border-white/25 bg-white/5 px-7 py-4 text-sm font-bold text-white transition hover:bg-white hover:text-[#071E33]">Estimator home</Link>
             </div>
-            <p className="mt-5 text-xs leading-6 text-white/48">No account is required. For drawings, measured quantities or a formal project estimate, contact our team after reviewing the preliminary result.</p>
+            <p className="mt-5 text-xs leading-6 text-white/48">You do not need an account. If you have drawings or want a proper estimate, contact us after you see the first figure.</p>
           </div>
 
           <div className="border border-white/12 bg-white/[0.055] p-6 shadow-[0_32px_90px_rgba(0,0,0,0.28)] backdrop-blur md:p-8">
@@ -60,7 +60,7 @@ export default function DetailedEstimatorPage() {
                 <article key={label} className="bg-[#071E33]/55 p-5"><Icon className="h-5 w-5 text-[#F2B544]" /><p className="mt-5 text-xs text-white/50">{label}</p><strong className="mt-1 block text-lg font-semibold">{value}</strong></article>
               ))}
             </div>
-            <div className="mt-5 border-l border-[#C8A45D] bg-[#C8A45D]/10 p-4 text-sm leading-6 text-white/72">Use the estimate for feasibility and budget planning. A project-specific commercial figure still requires drawings, measured quantities, specification review and current quotations.</div>
+            <div className="mt-5 border-l border-[#C8A45D] bg-[#C8A45D]/10 p-4 text-sm leading-6 text-white/72">Use the figure for planning only. A price for your own project still needs drawings, measured quantities and current quotations.</div>
           </div>
         </div>
       </section>
@@ -72,7 +72,7 @@ export default function DetailedEstimatorPage() {
           <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#C8A45D]">What You Can Estimate</p>
           <div className="mt-4 grid gap-8 lg:grid-cols-[0.62fr_1.38fr] lg:items-end">
             <h2 className="max-w-3xl text-3xl font-semibold leading-tight tracking-[-0.03em] text-[#071E33] md:text-5xl">One detailed public tool for early construction budget decisions.</h2>
-            <p className="max-w-md text-sm leading-7 text-[#3A4653] lg:justify-self-end">Choose the work you are planning, answer the relevant questions, then add more detail whenever you want a tighter range.</p>
+            <p className="max-w-md text-sm leading-7 text-[#3A4653] lg:justify-self-end">Choose the type of work, answer its questions, and add more detail when you want a closer figure.</p>
           </div>
           <div className="mt-10 grid gap-px overflow-hidden border border-[#0D3B66]/10 bg-[#0D3B66]/10 sm:grid-cols-2 lg:grid-cols-4">
             {modules.map((module, index) => <div key={module} className="bg-white p-6"><span className="text-xs font-bold tracking-[0.18em] text-[#C8A45D]">{String(index + 1).padStart(2, "0")}</span><p className="mt-6 font-semibold text-[#071E33]">{module}</p></div>)}
@@ -82,8 +82,8 @@ export default function DetailedEstimatorPage() {
 
       <section className="bg-white px-5 py-20 md:px-8">
         <div className="mx-auto grid max-w-7xl gap-px overflow-hidden border border-[#0D3B66]/10 bg-[#0D3B66]/10 lg:grid-cols-2">
-          <div className="bg-white p-8 md:p-10"><HardHat className="h-7 w-7 text-[#0D3B66]" /><h2 className="mt-6 text-3xl font-semibold tracking-[-0.03em] text-[#071E33]">Use it for feasibility</h2><p className="mt-4 leading-8 text-[#3A4653]">Test a building idea, compare specification levels, understand the likely cost impact of major choices and establish a sensible early-stage budget before design is complete.</p></div>
-          <div className="bg-[#F7F8FA] p-8 md:p-10"><ContactRound className="h-7 w-7 text-[#0D3B66]" /><h2 className="mt-6 text-3xl font-semibold tracking-[-0.03em] text-[#071E33]">Then involve the project team</h2><p className="mt-4 leading-8 text-[#3A4653]">When you need a more defensible figure, send us the project information, drawings or BOQ. Charismak can review the scope and prepare a project-specific estimate or quotation.</p></div>
+          <div className="bg-white p-8 md:p-10"><HardHat className="h-7 w-7 text-[#0D3B66]" /><h2 className="mt-6 text-3xl font-semibold tracking-[-0.03em] text-[#071E33]">Use it for feasibility</h2><p className="mt-4 leading-8 text-[#3A4653]">Find out roughly what an idea would cost, and what changes if you choose a simpler or a better finish, before you pay for full drawings.</p></div>
+          <div className="bg-[#F7F8FA] p-8 md:p-10"><ContactRound className="h-7 w-7 text-[#0D3B66]" /><h2 className="mt-6 text-3xl font-semibold tracking-[-0.03em] text-[#071E33]">Then involve the project team</h2><p className="mt-4 leading-8 text-[#3A4653]">When you need a firmer figure, send us the drawings or BOQ. We can review the scope and prepare an estimate or quotation for your project.</p></div>
         </div>
       </section>
 

@@ -36,7 +36,7 @@ export default async function ContactPage() {
         <div className="relative mx-auto max-w-7xl">
           <p className="mb-5 text-xs font-bold uppercase tracking-[0.32em] text-[#F2B544]">Contact Charismak · Maitama, Abuja</p>
           <h1 className="max-w-5xl text-5xl font-semibold leading-[1.02] tracking-[-0.04em] sm:text-6xl lg:text-7xl">Tell us what you want to build.</h1>
-          <p className="mt-7 max-w-3xl text-base leading-8 text-white/72 md:text-lg">Share your project brief, location and the stage you are currently at. We can discuss construction, renovation, engineering, project management or specialist works. If you came from the estimator, your project details are carried into the enquiry form automatically.</p>
+          <p className="mt-7 max-w-3xl text-base leading-8 text-white/72 md:text-lg">Call, send a WhatsApp, or fill in the form below. Tell us where the site is and what you want done. If you came from the estimator, your figures are already in the form.</p>
         </div>
       </section>
 
@@ -54,7 +54,7 @@ export default async function ContactPage() {
           <div className="bg-white p-8 shadow-[0_14px_45px_rgba(7,30,51,0.08)] md:p-10">
             <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#C8A45D]">Project Enquiry</p>
             <h2 className="mt-5 text-3xl font-semibold tracking-[-0.03em] text-[#071E33] md:text-4xl">Send us the basics.</h2>
-            <p className="mt-4 max-w-2xl text-sm leading-7 text-[#3A4653]">The more context you provide, the easier it is for us to understand what kind of support you need. PDF drawings, BOQs, images, Excel and Word files can be attached directly.</p>
+            <p className="mt-4 max-w-2xl text-sm leading-7 text-[#3A4653]">Tell us where the site is and what you have so far. You can attach drawings, a BOQ or photos as PDF, image, Excel or Word files.</p>
             <ContactEstimateFromQuery />
           </div>
         </div>

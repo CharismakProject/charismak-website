@@ -20,22 +20,22 @@ const hseItems = [
   {
     title: "Health & Safety",
     icon: HardHat,
-    text: "We promote safe construction behaviour, risk awareness, supervision and responsible work practices across active project locations.",
+    text: "Site work is supervised, and we look at the risks of each activity before people start on it.",
   },
   {
     title: "Quality Assurance",
     icon: ShieldCheck,
-    text: "Workmanship checks, material reviews, finishing inspections and technical supervision support consistent project quality.",
+    text: "We review materials, check the work while it is going on, and inspect the finishes before handover.",
   },
   {
     title: "Environmental Responsibility",
     icon: ClipboardCheck,
-    text: "Clean site operations, waste control and responsible material handling form part of our approach to project delivery.",
+    text: "We keep the site clean, control waste, and handle and store materials with care.",
   },
   {
     title: "Controlled Delivery",
     icon: BadgeCheck,
-    text: "Planning, documentation, cost awareness, supervision and communication keep responsibilities visible and work controlled.",
+    text: "We plan and record the work, so it is clear who is responsible for what.",
   },
 ];
 
@@ -51,7 +51,7 @@ export default function HsePage() {
             <span className="mt-2 block text-[#E8C77F]">Deliver responsibly.</span>
           </h1>
           <p className="mt-7 max-w-3xl text-base leading-8 text-white/72 md:text-lg">
-            Safety, workmanship, environmental responsibility and disciplined site control are treated as part of delivery—not as separate paperwork.
+            Safety and quality are part of the daily work on site, not a form we fill in afterwards.
           </p>
         </div>
       </section>
@@ -66,7 +66,7 @@ export default function HsePage() {
               </h2>
             </div>
             <p className="max-w-2xl text-base leading-8 text-[#3A4653] lg:justify-self-end">
-              We connect safety, quality, environment and project control because each one affects the final outcome.
+              An untidy or unsafe site also produces poor work, so we look after all four together.
             </p>
           </div>
 
@@ -98,7 +98,7 @@ export default function HsePage() {
           </div>
           <div>
             <p className="text-lg leading-8 text-[#3A4653]">
-              Construction quality depends on technical planning, procurement decisions, workmanship, safety, site supervision and proper inspection working together. We focus on keeping those parts aligned throughout delivery.
+              Good work starts with the right drawings and the right materials. It then needs skilled hands, someone supervising, and an inspection before the work is covered up. If one of these is missing, it shows later.
             </p>
             <div className="mt-8 grid gap-px overflow-hidden border border-[#0D3B66]/10 bg-[#0D3B66]/10 sm:grid-cols-2">
               {["Material awareness", "Workmanship control", "Site supervision", "Transparent reporting"].map((item) => (

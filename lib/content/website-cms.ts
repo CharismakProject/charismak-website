@@ -4,6 +4,7 @@ import { createClient } from "@supabase/supabase-js";
 import { ENERGY_SERVICE_PATH, ENERGY_SERVICE_SUMMARY, ENERGY_SERVICE_TITLE } from "@/lib/energy-service";
 import { people, services, type Person, type Project } from "@/app/site-data";
 import { publicProjects as fallbackProjects } from "@/lib/content/public-projects";
+import { plain, plainPerson, plainProject } from "@/lib/content/plain-words";
 import { rowToSitePicture, type SitePicture } from "@/lib/content/site-pictures";
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim() || "https://mxjtxcajzopjahzqwwvf.supabase.co";
@@ -118,19 +119,23 @@ const cachedPublishedServices = unstable_cache(async (): Promise<ManagedWebsiteS
 }, ["website-published-services-v1"], { revalidate: 300, tags: ["website-services"] });
 
 export async function loadPublishedProjects(): Promise<Project[]> {
-  return cachedPublishedProjects();
+  return (await cachedPublishedProjects()).map(plainProject);
 }
 
 export async function loadPublishedProject(slug: string): Promise<Project | null> {
-  return cachedPublishedProject(slug);
+  const project = await cachedPublishedProject(slug);
+  return project ? plainProject(project) : null;
 }
 
 export async function loadPublishedPeople(): Promise<Person[]> {
-  return cachedPublishedPeople();
+  return (await cachedPublishedPeople()).map((person) => plainPerson(person));
 }
 
 export async function loadWebsiteContent(section?: string): Promise<ManagedWebsiteContent[]> {
-  return cachedWebsiteContent(section);
+  return (await cachedWebsiteContent(section)).map((record) => {
+    const text = typeof record.value === "string" ? record.value : (record.value as { text?: unknown } | null)?.text;
+    return typeof text === "string" && plain(text) !== text ? { ...record, value: { text: plain(text) } } : record;
+  });
 }
 
 /** The solar service has its own page. It joins the managed list here; a managed service with the same title takes over its wording and position. */
@@ -142,7 +147,7 @@ function withEnergyService(list: ManagedWebsiteService[]): ManagedWebsiteService
 }
 
 export async function loadPublishedServices(): Promise<ManagedWebsiteService[]> {
-  return withEnergyService(await cachedPublishedServices());
+  return withEnergyService((await cachedPublishedServices()).map((service) => ({ ...service, description: plain(service.description) })));
 }
 
 const cachedPublishedSitePictures = unstable_cache(async (): Promise<SitePicture[]> => {
