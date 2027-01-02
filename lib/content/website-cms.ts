@@ -3,6 +3,8 @@ import { createClient } from "@supabase/supabase-js";
 
 import { people, services, type Person, type Project } from "@/app/site-data";
 import { publicProjects as fallbackProjects } from "@/lib/content/public-projects";
+import { plain, plainPerson, plainProject } from "@/lib/content/plain-words";
+import { withRealPictures, withRealPortrait } from "@/lib/content/real-pictures";
 import { rowToSitePicture, type SitePicture } from "@/lib/content/site-pictures";
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim() || "https://mxjtxcajzopjahzqwwvf.supabase.co";
@@ -117,23 +119,27 @@ const cachedPublishedServices = unstable_cache(async (): Promise<ManagedWebsiteS
 }, ["website-published-services-v1"], { revalidate: 300, tags: ["website-services"] });
 
 export async function loadPublishedProjects(): Promise<Project[]> {
-  return cachedPublishedProjects();
+  return (await cachedPublishedProjects()).map((project) => plainProject(withRealPictures(project)));
 }
 
 export async function loadPublishedProject(slug: string): Promise<Project | null> {
-  return cachedPublishedProject(slug);
+  const project = await cachedPublishedProject(slug);
+  return project ? plainProject(withRealPictures(project)) : null;
 }
 
 export async function loadPublishedPeople(): Promise<Person[]> {
-  return cachedPublishedPeople();
+  return (await cachedPublishedPeople()).map((person) => plainPerson(withRealPortrait(person)));
 }
 
 export async function loadWebsiteContent(section?: string): Promise<ManagedWebsiteContent[]> {
-  return cachedWebsiteContent(section);
+  return (await cachedWebsiteContent(section)).map((record) => {
+    const text = typeof record.value === "string" ? record.value : (record.value as { text?: unknown } | null)?.text;
+    return typeof text === "string" && plain(text) !== text ? { ...record, value: { text: plain(text) } } : record;
+  });
 }
 
 export async function loadPublishedServices(): Promise<ManagedWebsiteService[]> {
-  return cachedPublishedServices();
+  return (await cachedPublishedServices()).map((service) => ({ ...service, description: plain(service.description) }));
 }
 
 const cachedPublishedSitePictures = unstable_cache(async (): Promise<SitePicture[]> => {

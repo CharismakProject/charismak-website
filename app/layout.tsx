@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
+import { IBM_Plex_Sans, IBM_Plex_Sans_Condensed, IBM_Plex_Mono } from "next/font/google";
 
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/react";
@@ -20,6 +20,8 @@ import { cleanTheme, isDefaultTheme, themeCss, themeTone } from "@/lib/theme";
 
 // IBM Plex: drawn for engineering work, reads like a well-kept drawing sheet. Variable names kept to avoid touching other files.
 const geistSans = IBM_Plex_Sans({ variable: "--font-geist-sans", subsets: ["latin"], weight: ["400", "500", "600", "700"], display: "swap" });
+// Headings: the condensed cut, like the lettering on a site signboard. Also used in the company profile.
+const headingFont = IBM_Plex_Sans_Condensed({ variable: "--font-heading", subsets: ["latin"], weight: ["600", "700"], display: "swap" });
 const geistMono = IBM_Plex_Mono({ variable: "--font-geist-mono", subsets: ["latin"], weight: ["400", "600"], display: "swap" });
 
 // Managed website content is intentionally cached and revalidated instead of
@@ -35,7 +37,7 @@ export const metadata: Metadata = {
     template: "%s | Charismak Project Nigeria Limited",
   },
   description:
-    "Abuja construction company for building construction, civil engineering, renovation, steel fabrication, project management, cost planning and architectural finishing across Nigeria.",
+    "Abuja builders run by a quantity surveyor. New buildings, renovation, civil works, steel fabrication, finishing and project management.",
   keywords: [
     "construction company Abuja",
     "construction company Nigeria",
@@ -101,7 +103,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const themeRecord = (await loadWebsiteContent("theme")).find((record) => record.contentKey === "theme.colors");
   const theme = cleanTheme(themeRecord?.value);
   return (
-    <html lang="en-NG" data-cx-tone={themeTone(theme)} className={`${geistSans.variable} ${geistMono.variable}`}>
+    <html lang="en-NG" data-cx-tone={themeTone(theme)} className={`${geistSans.variable} ${headingFont.variable} ${geistMono.variable}`}>
       <body className="bg-white text-[#151B22] antialiased">
         {!isDefaultTheme(theme) ? <style id="cx-theme">{themeCss(theme)}</style> : null}
         <JsonLd data={[organizationJsonLd, websiteJsonLd]} />

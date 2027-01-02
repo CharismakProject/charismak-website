@@ -8,7 +8,6 @@ import {
   Building2,
   Download,
   Factory,
-  Gauge,
   Hammer,
   Layers3,
   Sofa,
@@ -120,13 +119,11 @@ export default function QuickEstimateHome() {
   const perUnit = result.basisQuantity > 0 ? result.midpoint / result.basisQuantity : 0;
 
   return (
-    <section ref={sectionRef} id="quick-estimate" data-theme="dark" className="relative overflow-hidden bg-[radial-gradient(circle_at_80%_0%,rgba(242,181,68,0.14),transparent_34rem),radial-gradient(circle_at_0%_60%,rgba(56,189,168,0.10),transparent_30rem),linear-gradient(180deg,#071E33,#04121F)] px-5 py-16 md:px-8 md:py-24">
-      <div className="pointer-events-none absolute inset-0 opacity-[0.06] [background-image:linear-gradient(rgba(255,255,255,.6)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.6)_1px,transparent_1px)] [background-size:40px_40px]" />
-      <div className="relative mx-auto max-w-7xl">
+    <section ref={sectionRef} id="quick-estimate" data-theme="dark" className="relative overflow-hidden bg-[linear-gradient(180deg,#071E33,#04121F)] px-5 py-16 md:px-8 md:py-24 xl:px-12">
+      <div className="relative">
         <div className="max-w-3xl">
-          <p className="inline-flex items-center gap-2 rounded-full border border-[#F2B544]/30 bg-[#F2B544]/10 px-3 py-1 text-[11px] font-black uppercase tracking-[0.16em] text-[#F2B544]"><Gauge className="h-3.5 w-3.5" /> Live cost meter</p>
-          <h2 className="mt-4 text-4xl font-semibold leading-[1.04] tracking-[-0.04em] text-white md:text-5xl">Watch your budget build as you answer.</h2>
-          <p className="mt-4 text-base leading-8 text-white/65">Every choice re-prices instantly — state, size, rooms, finish level, extras. No button to press. When you are happy, download the BOQ or carry everything into the detailed estimate.</p>
+          <h2 className="text-4xl font-semibold leading-[1.04] tracking-[-0.04em] text-white md:text-5xl">Quick estimate</h2>
+          <p className="mt-4 text-base leading-8 text-white/65">The figure changes as you choose the state, size, rooms, finish and extras. When you are done, download the BOQ or carry it into the detailed estimate.</p>
         </div>
 
         <div className="mt-10 grid gap-6 lg:grid-cols-[1.25fr_0.75fr] lg:items-start">
@@ -170,7 +167,7 @@ export default function QuickEstimateHome() {
             </div>
 
             <div>
-              <StepLabel n={4} text="The details that drive cost" />
+              <StepLabel n={4} text="Size and details" />
               <div className="mt-3"><QuickCategoryFields input={input} update={update} updateNumber={updateNumber} /></div>
             </div>
           </div>
@@ -194,7 +191,7 @@ export default function QuickEstimateHome() {
                   </>
                 ) : (
                   <div className="mt-3">
-                    <p className="text-sm font-bold text-white">Almost there — the meter starts when you add:</p>
+                    <p className="text-sm font-bold text-white">To see a figure, add:</p>
                     <ul className="mt-2 space-y-1">{issues.slice(0, 4).map((item) => <li key={item} className="text-xs leading-5 text-white/65">• {item}</li>)}</ul>
                   </div>
                 )}

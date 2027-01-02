@@ -200,7 +200,7 @@ export default function MarketplaceDirectory() {
                 onClick={() => setType(value)}
                 aria-pressed={type === value}
                 className={`min-h-10 flex-1 rounded-lg px-4 text-xs font-black capitalize transition ${
-                  type === value ? "bg-[#F2B544] text-[#071E33]" : "text-white/65 hover:text-white"
+                  type === value ? "bg-[#F2B544] text-[#071E33]" : "text-white/80 hover:text-white"
                 }`}
               >
                 {value === "all" ? "All" : `${value}s`}
@@ -209,7 +209,7 @@ export default function MarketplaceDirectory() {
           </div>
           <label className="relative">
             <span className="sr-only">Search materials, trades or businesses</span>
-            <Search className="pointer-events-none absolute left-3 top-4 h-4 w-4 text-white/45" />
+            <Search className="pointer-events-none absolute left-3 top-4 h-4 w-4 text-white/80" />
             <input
               value={query}
               onChange={(event) => setQuery(event.target.value)}
@@ -268,11 +268,11 @@ export default function MarketplaceDirectory() {
               {currentGroups.length ? (
                 <TrendingUp className="h-4 w-4 text-[#38BDA8]" />
               ) : (
-                <History className="h-4 w-4 text-white/50" />
+                <History className="h-4 w-4 text-white/80" />
               )}
               {currentGroups.length ? "Live supplier price check" : "Last quoted supplier prices"}
             </h2>
-            <span className="text-[11px] text-white/50">
+            <span className="text-[11px] text-white/80">
               {currentGroups.length ? "Current approved quotes · lowest / middle / highest" : "Expired quotes — reference only"}
             </span>
           </div>
@@ -290,7 +290,7 @@ export default function MarketplaceDirectory() {
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
                     <strong className="block truncate text-sm text-white">{group.name}</strong>
-                    <span className="text-[11px] text-white/50">
+                    <span className="text-[11px] text-white/80">
                       per {group.unit} · {group.count} quote{group.count === 1 ? "" : "s"}
                     </span>
                   </div>
@@ -300,13 +300,13 @@ export default function MarketplaceDirectory() {
                     </Link>
                   ) : null}
                 </div>
-                <div className={`mt-3 text-2xl font-black ${group.expired ? "text-white/60" : "text-white"}`}>
+                <div className={`mt-3 text-2xl font-black ${group.expired ? "text-white/80" : "text-white"}`}>
                   {group.expired ? money(group.mid) : <AnimatedNaira value={group.mid} />}
                 </div>
                 {group.count > 1 ? (
                   <PriceBar low={group.low} mid={group.mid} high={group.high} muted={group.expired} />
                 ) : null}
-                <p className="mt-2 text-[10px] text-white/45">
+                <p className="mt-2 text-[10px] text-white/80">
                   {group.expired ? `Expired · last valid ${formatDate(group.latest)}` : `Valid to ${formatDate(group.latest)}`}
                 </p>
               </article>
@@ -343,7 +343,7 @@ export default function MarketplaceDirectory() {
               </div>
 
               <h2 className="mt-4 text-lg font-black text-white">{profile.businessName}</h2>
-              <p className="mt-1 flex items-start gap-1.5 text-xs text-white/55">
+              <p className="mt-1 flex items-start gap-1.5 text-xs text-white/80">
                 <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#F2B544]" />
                 {state ?? profile.location}
                 {state && profile.location && !profile.location.toLowerCase().startsWith(state.toLowerCase().replace("fct ", ""))
@@ -359,7 +359,7 @@ export default function MarketplaceDirectory() {
                     </span>
                   ))}
                   {profile.categories.length > 3 ? (
-                    <span className="px-1 py-1 text-[10px] font-bold text-white/45">+{profile.categories.length - 3} more</span>
+                    <span className="px-1 py-1 text-[10px] font-bold text-white/80">+{profile.categories.length - 3} more</span>
                   ) : null}
                 </div>
               ) : null}
@@ -370,12 +370,12 @@ export default function MarketplaceDirectory() {
                     {profile.offers.length} current price{profile.offers.length === 1 ? "" : "s"} · from {money(Math.min(...profile.offers.map((o) => o.price)))}
                   </span>
                 ) : lastQuote ? (
-                  <span className="text-white/55">
+                  <span className="text-white/80">
                     <History className="mr-1 inline h-3.5 w-3.5" />
                     Last quoted {money(lastQuote.price)} / {lastQuote.quotedUnit} for {lastQuote.productName} · expired {formatDate(lastQuote.validUntil)}
                   </span>
                 ) : (
-                  <span className="text-white/55">No price listed — ask for a quote</span>
+                  <span className="text-white/80">No price listed — ask for a quote</span>
                 )}
               </div>
 
@@ -404,7 +404,7 @@ export default function MarketplaceDirectory() {
       </section>
 
       {loadState === "loading" ? (
-        <section className="rounded-2xl border border-white/10 bg-white/[0.04] p-8 text-center text-sm text-white/60" role="status">
+        <section className="rounded-2xl border border-white/10 bg-white/[0.04] p-8 text-center text-sm text-white/80" role="status">
           Loading suppliers and artisans…
         </section>
       ) : loadState === "error" ? (
@@ -418,9 +418,9 @@ export default function MarketplaceDirectory() {
         </section>
       ) : !results.length ? (
         <section className="rounded-2xl border border-dashed border-white/20 bg-white/[0.03] p-8 text-center">
-          <PackageSearch className="mx-auto h-7 w-7 text-white/50" />
+          <PackageSearch className="mx-auto h-7 w-7 text-white/80" />
           <h2 className="mt-3 font-bold text-white">{profiles.length ? "No matches found" : "No approved listings yet"}</h2>
-          <p className="mx-auto mt-2 max-w-md text-sm text-white/55">
+          <p className="mx-auto mt-2 max-w-md text-sm text-white/80">
             {profiles.length
               ? `None of the ${profiles.length} listed businesses match this search${stateId ? ` in ${getLocation(stateId).name}` : ""}. Try a broader material, trade or another state.`
               : "No supplier or artisan profiles have been approved yet."}
@@ -443,7 +443,7 @@ export default function MarketplaceDirectory() {
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <span className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-4 text-white/60">
+    <span className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-4 text-white/80">
       <strong className="text-base text-white">{value}</strong> {label}
     </span>
   );
@@ -456,7 +456,7 @@ function PriceBar({ low, mid, high, muted }: { low: number; mid: number; high: n
       <div className={`relative h-1.5 rounded-full ${muted ? "bg-white/10" : "bg-gradient-to-r from-[#38BDA8] via-[#F2B544] to-[#F29644]"}`}>
         <span className="absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#071E33] bg-white" style={{ left: `${pos}%` }} />
       </div>
-      <div className="mt-1 flex justify-between text-[10px] text-white/50">
+      <div className="mt-1 flex justify-between text-[10px] text-white/80">
         <span>{money(low)}</span>
         <span>{money(high)}</span>
       </div>

@@ -26,7 +26,6 @@ export default function PricesPage() {
             <div className="flex min-w-0 items-start gap-4">
               <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#0D3B66] text-[#F2B544]"><Store className="h-5 w-5" /></span>
               <div className="min-w-0">
-                <p className="text-[10px] font-black uppercase tracking-[0.16em] text-[#A82B05]">Supplier register</p>
                 <h2 className="mt-1 text-lg font-black text-[#071E33] md:text-xl">Suppliers and artisans for these materials</h2>
                 <p className="mt-1 text-xs leading-5 text-[#617286]">Registered suppliers, the materials they quote for, their prices and service areas. Each material page also lists its own suppliers.</p>
               </div>

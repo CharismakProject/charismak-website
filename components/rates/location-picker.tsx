@@ -41,12 +41,12 @@ export default function LocationPicker({
       {showMap ? (
         <div className="hidden rounded-2xl border border-white/10 bg-white/[0.03] p-2 sm:block">
           <NigeriaMap selected={location.id} onSelect={onChange} />
-          <div className="mt-1 flex items-center justify-between px-1 text-[10px] text-white/55">
+          <div className="mt-1 flex items-center justify-between px-1 text-[10px] text-white/80">
             <span className="flex items-center gap-1.5"><i className="h-2 w-4 rounded bg-[rgba(56,189,168,0.75)]" /> cheaper</span>
             <span>Abuja = base</span>
             <span className="flex items-center gap-1.5">dearer <i className="h-2 w-4 rounded bg-[rgba(242,150,68,0.8)]" /></span>
           </div>
-          <p className="mt-1 px-1 text-[9px] text-white/35">Map: @svg-maps/nigeria by Michael Chukwu, CC BY 4.0</p>
+          <p className="mt-1 px-1 text-[9px] text-white/80">Map: @svg-maps/nigeria by Michael Chukwu, CC BY 4.0</p>
         </div>
       ) : null}
       <p className={`rounded-xl px-3 py-2 text-[11px] leading-5 ${location.status === "base" ? "bg-[#0E3B2E] text-[#9BE7C4]" : "bg-[#3A2A0B] text-[#F7D58C]"}`}>

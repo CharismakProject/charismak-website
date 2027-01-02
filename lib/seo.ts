@@ -3,7 +3,7 @@ import { COMPANY_PHONE_E164 } from "@/lib/company-phone";
 
 export const SITE_URL = "https://www.charismakproject.com";
 export const SITE_NAME = "Charismak Project Nigeria Limited";
-export const DEFAULT_OG_IMAGE = "/Images/Projects/coco/hero.jpg";
+export const DEFAULT_OG_IMAGE = "/Images/Projects/coco/07.jpg";
 
 export const absoluteUrl = (path = "/") => {
   if (/^https?:\/\//i.test(path)) return path;

@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import {
   ArrowRight,
-  BadgeCheck,
   Boxes,
   Building2,
   CalendarDays,
@@ -128,17 +127,12 @@ export default function MarketPriceBrowser() {
   return (
     <div className="space-y-6">
       <section className="relative overflow-hidden rounded-[2rem] bg-[#071E33] px-5 py-8 text-white md:px-9 md:py-10">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_10%,rgba(200,164,93,0.22),transparent_28rem)]" />
         <div className="relative">
-          <div className="flex flex-wrap items-center gap-2 text-[11px] font-black uppercase tracking-[0.16em] text-[#F2B544]">
-            <BadgeCheck className="h-4 w-4" />
-            Nigeria construction prices
-          </div>
-          <h1 className="mt-3 max-w-3xl text-3xl font-black leading-tight md:text-5xl">
-            Check prices in the units people actually buy.
+          <h1 className="max-w-3xl text-3xl font-black leading-tight md:text-5xl">
+            Building material prices in Nigeria
           </h1>
           <p className="mt-5 max-w-3xl text-sm leading-7 text-white/70 md:text-base">
-            Search materials, labour and equipment in the units people buy. Every price shows its source and when it was last checked — prices still vary by supplier, location, quantity, delivery and date, so confirm before you buy.
+            Look up materials, labour and equipment by the bag, length, trip or day. Each price shows where it came from and when it was last checked. Prices change with supplier, place and quantity, so confirm before you buy.
           </p>
 
           <div className="mt-7 grid overflow-hidden rounded-2xl bg-white sm:grid-cols-[1fr_220px]">
@@ -207,7 +201,7 @@ export default function MarketPriceBrowser() {
                   : "border-[#DCE4EC] bg-white text-[#071E33] hover:border-[#C8A45D]"
               }`}
             >
-              <Icon className={`h-4 w-4 ${category === id ? "text-[#F2B544]" : "text-[#7A8B9E]"}`} />
+              <Icon className={`h-4 w-4 ${category === id ? "text-[#F2B544]" : "text-[#566779]"}`} />
               {label}
             </button>
           ))}
@@ -260,7 +254,7 @@ export default function MarketPriceBrowser() {
                     <p className="mt-0.5 truncate text-xs text-[#617286]">
                       {[spec, categoryLabel(item.category)].filter(Boolean).join(" · ")}
                     </p>
-                    <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-[#7A8B9E]">
+                    <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-[#566779]">
                       <span className="inline-flex items-center gap-1">
                         <MapPin className="h-3 w-3" />
                         {displayLocation}
@@ -286,7 +280,7 @@ export default function MarketPriceBrowser() {
                     </strong>
                     <span className="block text-[11px] font-bold text-[#617286]">per {unit}</span>
                     {market ? (
-                      <span className="block text-[11px] text-[#7A8B9E]">
+                      <span className="block text-[11px] text-[#566779]">
                         {money(market.priceLow)} – {money(market.priceHigh)}
                       </span>
                     ) : null}
@@ -320,7 +314,7 @@ export default function MarketPriceBrowser() {
                           {market?.alternatives?.map((alt) => (
                             <div key={`${alt.label}-${alt.unit}`} className="flex justify-between gap-3">
                               <span className="text-[#3A4653]">
-                                {alt.label} <span className="text-[#7A8B9E]">· {alt.unit}</span>
+                                {alt.label} <span className="text-[#566779]">· {alt.unit}</span>
                               </span>
                               <strong className="text-[#0D3B66]">{money(alt.reference)}</strong>
                             </div>
