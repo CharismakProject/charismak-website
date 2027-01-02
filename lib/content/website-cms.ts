@@ -5,7 +5,6 @@ import { ENERGY_SERVICE_PATH, ENERGY_SERVICE_SUMMARY, ENERGY_SERVICE_TITLE } fro
 import { people, services, type Person, type Project } from "@/app/site-data";
 import { publicProjects as fallbackProjects } from "@/lib/content/public-projects";
 import { plain, plainPerson, plainProject } from "@/lib/content/plain-words";
-import { withRealPictures } from "@/lib/content/real-pictures";
 import { rowToSitePicture, type SitePicture } from "@/lib/content/site-pictures";
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim() || "https://mxjtxcajzopjahzqwwvf.supabase.co";
@@ -120,12 +119,12 @@ const cachedPublishedServices = unstable_cache(async (): Promise<ManagedWebsiteS
 }, ["website-published-services-v1"], { revalidate: 300, tags: ["website-services"] });
 
 export async function loadPublishedProjects(): Promise<Project[]> {
-  return (await cachedPublishedProjects()).map((project) => plainProject(withRealPictures(project)));
+  return (await cachedPublishedProjects()).map(plainProject);
 }
 
 export async function loadPublishedProject(slug: string): Promise<Project | null> {
   const project = await cachedPublishedProject(slug);
-  return project ? plainProject(withRealPictures(project)) : null;
+  return project ? plainProject(project) : null;
 }
 
 export async function loadPublishedPeople(): Promise<Person[]> {

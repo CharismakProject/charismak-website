@@ -24,7 +24,6 @@ import HeroSlider, { type HeroSlide } from "@/components/home/hero-slider";
 import { isFestive } from "@/lib/festive";
 import { selectSliderPictures } from "@/lib/content/site-pictures";
 import { plainCaption } from "@/lib/content/plain-words";
-import { isAiPicture } from "@/lib/content/real-pictures";
 import { createSeoMetadata } from "@/lib/seo";
 import {
   loadPublishedProjects,
@@ -186,7 +185,7 @@ export default async function HomePage() {
   // Side slider: site photos and videos, then each Charismak project's gallery pictures.
   const gallerySlides: HeroSlide[] = directProjects.flatMap((project) =>
     (project.images || [])
-      .filter((image) => image && !isAiPicture(image) && image !== project.cover && !(project.heroImages || []).includes(image))
+      .filter((image) => image && image !== project.cover && !(project.heroImages || []).includes(image))
       .map((image, i) => ({
         id: `gallery-${project.slug}-${i}`,
         image,

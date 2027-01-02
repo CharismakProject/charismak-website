@@ -3,8 +3,7 @@
   "git": {
     "deploymentEnabled": {
       "*": false,
-      "main": true,
-      "less-ai-look": true
+      "main": true
     }
   }
 }
