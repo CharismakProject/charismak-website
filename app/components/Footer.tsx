@@ -66,6 +66,7 @@ export default async function Footer() {
             <div className="mt-6 flex flex-col gap-3 text-sm text-white/75">
               <Link className="hover:text-white" href="/about">About</Link>
               <Link className="hover:text-white" href="/services">Services</Link>
+              <Link className="hover:text-white" href="/services/solar-energy">Solar &amp; Energy Efficiency</Link>
               <Link className="hover:text-white" href="/projects">Projects</Link>
               <Link className="hover:text-white" href="/leadership">Leadership</Link>
               <Link className="hover:text-white" href="/contact">Contact</Link>

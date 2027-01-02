@@ -95,6 +95,9 @@ export const organizationJsonLd = {
     "Renovation",
     "Steel fabrication",
     "Architectural finishing",
+    "Energy-efficient building",
+    "Solar carports and ground-mounted solar",
+    "Residential solar power",
   ],
   contactPoint: {
     "@type": "ContactPoint",
