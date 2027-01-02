@@ -10,6 +10,7 @@ import {
   HardHat,
   Home,
   ShieldCheck,
+  Sun,
   Wrench,
 } from "lucide-react";
 import { loadPublishedServices } from "@/lib/content/website-cms";
@@ -55,6 +56,7 @@ const iconMap = {
   wrench: Wrench,
   drafting: DraftingCompass,
   home: Home,
+  sun: Sun,
 };
 
 export default async function ServicesPage() {
@@ -120,7 +122,7 @@ export default async function ServicesPage() {
             </p>
           </div>
 
-          <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+          <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
             {services.map((service, index) => {
               const Icon = iconMap[service.iconKey as keyof typeof iconMap] || Building2;
               return (
@@ -140,10 +142,10 @@ export default async function ServicesPage() {
                   <div className="mt-4 h-px w-12 bg-[#C8A45D]" />
                   <p className="mt-5 flex-1 text-sm leading-7 text-[#3A4653]">{service.description}</p>
                   <Link
-                    href="/quote"
+                    href={service.href ?? "/quote"}
                     className="mt-7 inline-flex items-center gap-2 text-sm font-bold text-[#0D3B66] transition group-hover:text-[#C8A45D]"
                   >
-                    Discuss This Service <ArrowRight className="h-4 w-4" />
+                    {service.href ? "See How It Works" : "Discuss This Service"} <ArrowRight className="h-4 w-4" />
                   </Link>
                 </article>
               );

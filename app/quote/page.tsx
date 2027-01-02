@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
   CheckCircle2,
@@ -11,10 +11,19 @@ import {
   XCircle,
 } from "lucide-react";
 import { projects, services } from "../site-data";
+import { ENERGY_SERVICE_TITLE } from "@/lib/energy-service";
 
 export default function QuotePage() {
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
+  const serviceRef = useRef<HTMLSelectElement>(null);
+
+  // A link such as /quote?service=... opens the form with that service already chosen.
+  useEffect(() => {
+    const wanted = new URLSearchParams(window.location.search).get("service");
+    const select = serviceRef.current;
+    if (wanted && select && Array.from(select.options).some((option) => option.value === wanted)) select.value = wanted;
+  }, []);
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -79,17 +88,15 @@ export default function QuotePage() {
               <span className="mt-2 block text-[#E8C77F]">We’ll help define the next step.</span>
             </h1>
             <p className="mt-7 max-w-2xl text-base leading-8 text-white/72 md:text-lg">
-              Share the project type, location and what stage you are at. Our team
-              will review the information and respond with the most practical next
-              step, including a site visit where required.
+              Tell us where the site is, what you want done and what you already have. We may need to visit the site before we can price it.
             </p>
           </div>
         </div>
       </section>
 
       <section className="bg-[#F7F8FA] px-5 py-20 md:px-8 lg:py-24">
-        <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.58fr_1.42fr]">
-          <aside className="lg:pt-3">
+        <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[0.58fr_1.42fr]">
+          <aside className="min-w-0 lg:pt-3">
             <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#C8A45D]">
               Before You Submit
             </p>
@@ -117,7 +124,7 @@ export default function QuotePage() {
 
           <form
             onSubmit={handleSubmit}
-            className="bg-white p-6 shadow-[0_16px_50px_rgba(7,30,51,0.08)] md:p-10"
+            className="min-w-0 bg-white p-6 shadow-[0_16px_50px_rgba(7,30,51,0.08)] md:p-10"
           >
             <div className="flex items-start justify-between gap-6 border-b border-[#0D3B66]/10 pb-7">
               <div>
@@ -135,18 +142,19 @@ export default function QuotePage() {
 
             <div className="mt-8 grid gap-5">
               <div className="grid gap-5 sm:grid-cols-2">
-                <input name="name" required placeholder="Full name" className="border border-[#0D3B66]/15 bg-white px-4 py-4 outline-none" />
-                <input name="phone" required placeholder="Phone / WhatsApp" className="border border-[#0D3B66]/15 bg-white px-4 py-4 outline-none" />
+                <input name="name" required placeholder="Full name" className="w-full min-w-0 border border-[#0D3B66]/15 bg-white px-4 py-4 outline-none" />
+                <input name="phone" required placeholder="Phone / WhatsApp" className="w-full min-w-0 border border-[#0D3B66]/15 bg-white px-4 py-4 outline-none" />
               </div>
-              <input name="email" required type="email" placeholder="Email address" className="border border-[#0D3B66]/15 bg-white px-4 py-4 outline-none" />
+              <input name="email" required type="email" placeholder="Email address" className="w-full min-w-0 border border-[#0D3B66]/15 bg-white px-4 py-4 outline-none" />
 
               <div className="grid gap-5 sm:grid-cols-2">
-                <select name="service" required defaultValue="" className="border border-[#0D3B66]/15 bg-white px-4 py-4 outline-none">
+                <select ref={serviceRef} name="service" required defaultValue="" className="w-full min-w-0 border border-[#0D3B66]/15 bg-white px-4 py-4 outline-none">
                   <option value="" disabled>Select a service</option>
                   {services.map((service) => <option key={service.title}>{service.title}</option>)}
+                  <option>{ENERGY_SERVICE_TITLE}</option>
                 </select>
 
-                <select name="referenceProject" defaultValue="" className="border border-[#0D3B66]/15 bg-white px-4 py-4 outline-none">
+                <select name="referenceProject" defaultValue="" className="w-full min-w-0 border border-[#0D3B66]/15 bg-white px-4 py-4 outline-none">
                   <option value="" disabled>Similar project? (optional)</option>
                   {projects.map((project) => <option key={project.slug}>{project.title}</option>)}
                   <option>New Custom Project</option>
@@ -158,7 +166,7 @@ export default function QuotePage() {
                 required
                 placeholder="Site location, rough budget, when you want to start, and what you already have"
                 rows={7}
-                className="border border-[#0D3B66]/15 bg-white px-4 py-4 outline-none"
+                className="w-full min-w-0 border border-[#0D3B66]/15 bg-white px-4 py-4 outline-none"
               />
             </div>
 
