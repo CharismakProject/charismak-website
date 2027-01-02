@@ -3,6 +3,7 @@ import { createSeoMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowRight, Building2, Calculator, CheckCircle2, ClipboardList, ContactRound, HardHat, Layers3 } from "lucide-react";
 import PublicFeasibilityEstimatorV3 from "@/components/public/public-feasibility-estimator-v3";
+import PageHeaderPhoto from "@/components/ui/page-header-photo";
 
 export const metadata: Metadata = createSeoMetadata({
   title: "Detailed Construction Cost Estimator Nigeria",
@@ -26,7 +27,7 @@ export default function DetailedEstimatorPage() {
   return (
     <main className="overflow-hidden bg-[#F7F8FA] pt-20">
       <section className="relative overflow-hidden bg-[#071E33] px-5 py-20 text-white md:px-8 lg:py-28">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_18%,rgba(200,164,93,0.16),transparent_30rem)]" />
+        <PageHeaderPhoto src="/Images/Projects/coco/09.jpg" />
         <div className="relative mx-auto grid max-w-7xl gap-14 lg:grid-cols-[0.88fr_1.12fr] lg:items-center">
           <div>
             <div className="flex flex-wrap items-center gap-3">

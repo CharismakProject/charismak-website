@@ -7,6 +7,7 @@ import { ArrowRight, BriefcaseBusiness, Building2, Filter, MapPin } from "lucide
 import { useMemo, useState } from "react";
 
 import type { EngagementTag, Project } from "../site-data";
+import PageHeaderPhoto from "@/components/ui/page-header-photo";
 
 type FilterValue = "All Projects" | EngagementTag;
 
@@ -45,7 +46,7 @@ export default function ProjectsClient({ initialProjects }: { initialProjects: P
   return (
     <main className="cx-skin overflow-hidden bg-white pt-20">
       <section className="relative overflow-hidden bg-[#071E33] px-5 py-24 text-white md:px-8 lg:py-32">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_82%_18%,rgba(200,164,93,0.15),transparent_30rem)]" />
+        <PageHeaderPhoto src="/Images/Projects/Jahi/07.jpg" />
         <div className="relative mx-auto max-w-7xl">
           <p className="mb-5 text-xs font-bold uppercase tracking-[0.32em] text-[#F2B544]">Selected Projects</p>
           <h1 className="max-w-5xl text-5xl font-semibold leading-[1.02] tracking-[-0.04em] sm:text-6xl lg:text-7xl">

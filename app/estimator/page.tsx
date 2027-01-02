@@ -11,6 +11,7 @@ import {
   PackageCheck,
 } from "lucide-react";
 import QuickEstimateHome from "@/components/public/quick-estimate-home";
+import PageHeaderPhoto from "@/components/ui/page-header-photo";
 
 export const metadata: Metadata = createSeoMetadata({
   title: "Nigeria Construction Cost Estimator",
@@ -23,7 +24,7 @@ export default function EstimatorPage() {
   return (
     <main className="overflow-hidden bg-[#F7F8FA] pt-20">
       <section className="relative overflow-hidden bg-[#071E33] px-5 py-20 text-white md:px-8 lg:py-28">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_78%_18%,rgba(200,164,93,0.17),transparent_30rem)]" />
+        <PageHeaderPhoto src="/Images/Projects/coco/07.jpg" />
         <div className="relative mx-auto max-w-7xl">
           <div className="max-w-4xl">
             <div className="flex flex-wrap items-center gap-3">
@@ -61,7 +62,7 @@ export default function EstimatorPage() {
           </div>
 
           <div className="mt-14 grid gap-px overflow-hidden border border-white/12 bg-white/10 shadow-[0_32px_90px_rgba(0,0,0,0.28)] md:grid-cols-3">
-            <article className="bg-[var(--cx-void)] p-7 md:p-8">
+            <article className="cx-flip bg-[var(--cx-void)] p-7 text-white md:p-8">
               <span className="grid h-12 w-12 place-items-center bg-[#C8A45D] text-[#071E33]">
                 <Gauge className="h-6 w-6" />
               </span>
@@ -75,7 +76,7 @@ export default function EstimatorPage() {
               </a>
             </article>
 
-            <article className="bg-[var(--cx-void)] p-7 md:p-8">
+            <article className="cx-flip bg-[var(--cx-void)] p-7 text-white md:p-8">
               <span className="grid h-12 w-12 place-items-center border border-[#C8A45D]/40 bg-[#C8A45D]/10 text-[#F2B544]">
                 <Layers3 className="h-6 w-6" />
               </span>
@@ -89,7 +90,7 @@ export default function EstimatorPage() {
               </Link>
             </article>
 
-            <article className="bg-[var(--cx-void)] p-7 md:p-8">
+            <article className="cx-flip bg-[var(--cx-void)] p-7 text-white md:p-8">
               <span className="grid h-12 w-12 place-items-center border border-[#C8A45D]/40 bg-[#C8A45D]/10 text-[#F2B544]">
                 <PackageCheck className="h-6 w-6" />
               </span>

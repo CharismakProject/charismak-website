@@ -5,6 +5,7 @@ import { ArrowRight, BriefcaseBusiness, Users } from "lucide-react";
 import { loadPublishedPeople } from "@/lib/content/website-cms";
 import type { Person } from "../site-data";
 import { createSeoMetadata } from "@/lib/seo";
+import PageHeaderPhoto from "@/components/ui/page-header-photo";
 
 export const metadata = createSeoMetadata({
   title: "Leadership & Project Team",
@@ -24,7 +25,7 @@ export default async function LeadershipPage() {
   return (
     <main className="cx-skin overflow-hidden bg-white pt-20">
       <section className="relative overflow-hidden bg-[#071E33] text-white">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,rgba(200,164,93,0.16),transparent_28rem)]" />
+        <PageHeaderPhoto src="https://mxjtxcajzopjahzqwwvf.supabase.co/storage/v1/object/public/content-media/projects/2-bedroom-residential-apartment/gallery-1796461993912-d6edn.jpg" />
         <div className="relative mx-auto grid min-h-[640px] max-w-7xl items-center gap-12 px-5 py-20 md:px-8 lg:grid-cols-[0.9fr_0.7fr]">
           <div className="max-w-4xl">
             <p className="mb-5 text-xs font-bold uppercase tracking-[0.32em] text-[#F2B544]">The people behind the work</p>

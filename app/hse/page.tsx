@@ -7,6 +7,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { createSeoMetadata } from "@/lib/seo";
+import PageHeaderPhoto from "@/components/ui/page-header-photo";
 
 export const metadata = createSeoMetadata({
   title: "Construction Health, Safety & Quality (HSE)",
@@ -43,7 +44,7 @@ export default function HsePage() {
   return (
     <main className="cx-skin overflow-hidden bg-white pt-20">
       <section className="relative overflow-hidden bg-[#071E33] px-5 py-24 text-white md:px-8 lg:py-32">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_15%,rgba(200,164,93,0.15),transparent_28rem)]" />
+        <PageHeaderPhoto src="https://mxjtxcajzopjahzqwwvf.supabase.co/storage/v1/object/public/content-media/projects/2-bedroom-residential-apartment/gallery-1796461927323-uacl3.jpg" />
         <div className="relative mx-auto max-w-7xl">
           <p className="mb-5 text-xs font-bold uppercase tracking-[0.32em] text-[#F2B544]">Health, Safety, Environment & Quality</p>
           <h1 className="max-w-5xl text-5xl font-semibold leading-[1.02] tracking-[-0.04em] sm:text-6xl lg:text-7xl">

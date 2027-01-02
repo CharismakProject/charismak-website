@@ -126,7 +126,7 @@ export default function QuickEstimateHome() {
         <div className="max-w-3xl">
           <p className="inline-flex items-center gap-2 rounded-full border border-[#F2B544]/30 bg-[#F2B544]/10 px-3 py-1 text-[11px] font-black uppercase tracking-[0.16em] text-[#F2B544]"><Gauge className="h-3.5 w-3.5" /> Live cost meter</p>
           <h2 className="mt-4 text-4xl font-semibold leading-[1.04] tracking-[-0.04em] text-white md:text-5xl">Watch your budget build as you answer.</h2>
-          <p className="mt-4 text-base leading-8 text-white/65">Every choice re-prices instantly — state, size, rooms, finish level, extras. No button to press. When you are happy, download the BOQ or carry everything into the detailed estimate.</p>
+          <p className="mt-4 text-base leading-8 text-white/65">The figure changes as you choose the state, size, rooms, finish and extras. When you are done, download the BOQ or carry it into the detailed estimate.</p>
         </div>
 
         <div className="mt-10 grid gap-6 lg:grid-cols-[1.25fr_0.75fr] lg:items-start">
